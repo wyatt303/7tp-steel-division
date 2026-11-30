@@ -21,13 +21,13 @@ import numpy as np
 
 ROOT, OUT = [os.path.abspath(p) for p in sys.argv[sys.argv.index("--") + 1:][:2]]
 os.makedirs(OUT, exist_ok=True)
-CARDS = (("7TP_jednowiezowy_Bofors", "TP7_JW"), ("7TP_dwuwiezowy_wz30", "TP7_DW"), ("TKS20", "TKS20"), ("P11C", "P11C"),
+CARDS = (("../build/generated/TP7_JW", "TP7_JW"), ("../build/generated/TP7_DW", "TP7_DW"), ("TKS20", "TKS20"), ("P11C", "P11C"),
          ("../build/generated/WZ36_BOFORS", "WZ36_BOFORS"), ("PF621L", "PF621L"), ("PF621L_OPEN", "PF621L_OPEN"), ("C2P", "C2P"),
          ("../build/generated/B40WZ36", "B40WZ36"), ("../build/generated/HOW100", "HOW100"),
-         ("../build/generated/LAZIK", "LAZIK"), ("../build/generated/PZL43A", "PZL43A"),
+         ("../build/generated/LAZIK", "LAZIK"), ("../build/generated/LAZIKT", "LAZIKT"), ("../build/generated/PZL43A", "PZL43A"),
          ("../build/generated/R35", "R35"), ("../build/generated/ARM75", "ARM75"),
          ("../build/generated/MOZ81", "MOZ81"), ("../build/generated/FT17", "FT17"),
-         ("../build/generated/MAXIM", "MAXIM"))
+         ("../build/generated/MAXIM", "MAXIM"), ("../build/generated/POL39", "POL39"))
 LUMA = np.array([0.299, 0.587, 0.114], np.float32)
 
 

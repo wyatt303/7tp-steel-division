@@ -27,8 +27,9 @@ Wpis `MAXIM_POL` w `data/units.toml`.
 | Co | Wartość |
 |---|---|
 | Dane jednostki | polski Vickers (`HMG_Vickers_POL`) |
-| Wygląd, obsługa, animacje | Browning M1919A3 (`weapon_base = MMG_M1919_FR`), polska obsługa |
+| Wygląd, obsługa, animacje | Browning M1919A3 (`weapon_base = MMG_M1919_Rangers_US`), polska obsługa |
 | Broń i efekty strzału | Vickers z gry (`fire_base = HMG_Vickers_POL`), nazwa i kaliber polskie, 2500 nabojów |
 | Wytrzymałość, maskowanie | 4, 4,0 |
 | Prędkość, obrót | 15 km/h, ±120° |
+| Poprawka z 30 listopada 2026 r. | pierwsza wersja kopiowała wpis `MMG_M1919_FR`, który sam pokazuje karabin i obsługę z wpisu Rangersów; w grze zamiast Maxima stał Browning z amerykańską obsługą |
 | Cena i paczka | 20, zakładka piechoty, dwa karabiny na kartę, 2 karty, bez transportu |

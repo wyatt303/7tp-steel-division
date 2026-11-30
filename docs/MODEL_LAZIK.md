@@ -41,4 +41,12 @@ Wpis `LAZIK_POL` w `data/units.toml`, układ `vehicle` (pojazd z bronią bazy be
 
 Do 30 listopada 2026 r. trójkąty modelu były odwrócone, a karta jednostki nie miała tekstur; poprawione razem z PZL.43A.
 
+## Łazik transportowy (30 listopada 2026 r.)
+
+Wpis `LAZIKT_POL`: ten sam samochód bez rkm-u, lekki transport dla dwóch żołnierzy, odpowiednik Willysa. Dane i wygląd z polskiego Jeepa transportowego z gry (`Jeep_POL`), cena 0, układ `truck`.
+
+- Model `LAZIKT` buduje ten sam skrypt z argumentem `transport`: bez węzłów karabinu, z pomocnikami `Transport_01` (obok kierowcy) i `Transport_02` (środek tylnej kanapy), jak w Jeepie z gry. Trójkąty: 7324 / 2914 / 622.
+- Jeździ nim obsada kb ppanc wz. 35 (`transporter` w `units.toml`, zob. [PIECHOTA_1939](PIECHOTA_1939.md)). Sam nie jest w żadnej paczce.
+- Położenie pasażerów to szacunek z miejsca kierowcy; w grze niesprawdzone.
+
 Generowanie moda przechodzi bez błędów. W grze jednostka nie była jeszcze sprawdzana.

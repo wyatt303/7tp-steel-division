@@ -41,6 +41,9 @@ TURRET_FILES = {"TP7_JW": "TP7_Bofors37_Weapon.png", "TKS20": "TKS20_Nkm20_Weapo
 # Weapon name (as in create_battlegroup.py) -> picture file used by the mod, for weapons shown
 # on their own, such as machine guns.
 WEAPON_FILES = {"CkmWz30": "TP7_CkmWz30_Weapon.png"}
+# Folders whose pictures show our own model while the mod uses another one (the 7TPs with the hull from
+# Steel Division 2, see build_tp7_sd2.py and build_tp7dw_sd2.py): the generated pictures of the model in the game stay.
+OTHER_MODEL = {"TP7_JW", "TP7_DW"}
 BATTLEGROUP_FILES = {"Emblem.png": ("TP7_Div_Emblem.png", (256, 256)),
                      "Portrait.png": ("TP7_Div_Portrait.png", (410, 505))}
 
@@ -73,6 +76,9 @@ if os.path.isdir(GRAPHIC):
     for entry in sorted(os.listdir(GRAPHIC)):
         folder = os.path.join(GRAPHIC, entry)
         if not os.path.isdir(folder):
+            continue
+        if entry in OTHER_MODEL:
+            print("SKIPPED graphic/%s: the mod uses another model of this unit" % entry)
             continue
         for name in sorted(os.listdir(folder)):
             source = os.path.join(folder, name)

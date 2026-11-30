@@ -6,8 +6,8 @@ Wszystkie modele mają wersje High, Mid i Low, tekstury i eksport wtyczką bez b
 
 | Model | Folder | Wzór z gry | Trójkąty | Opis |
 |---|---|---|---|---|
-| 7TP jednowieżowy (Bofors 37 mm) | `7TP_jednowiezowy_Bofors` | czołgi Eugen | 7618 / 1888 / 488 | [MODEL_7TP](MODEL_7TP.md) |
-| 7TP dwuwieżowy (2 × ckm wz. 30) | `7TP_dwuwiezowy_wz30` | czołgi Eugen | 7648 / 2000 / 584 | [MODEL_7TP](MODEL_7TP.md) |
+| 7TP jednowieżowy (Bofors 37 mm) | w grze od 30.11.2026 model z paczki SD2 Modding Assets (`TP7_JW` w `build/`, 8709 / 4722 / 623); własny model w `7TP_jednowiezowy_Bofors` | czołgi Eugen | 7618 / 1888 / 488 | [MODEL_7TP](MODEL_7TP.md) |
+| 7TP dwuwieżowy (2 × ckm wz. 30) | w grze od 30.11.2026 hybryda: kadłub 7TP z SD2 i nasze wieżyczki (`TP7_DW` w `build/`, 8367 / 4440 / 652); własny model w `7TP_dwuwiezowy_wz30` | czołgi Eugen | 7648 / 2000 / 584 | [MODEL_7TP](MODEL_7TP.md) |
 | Tankietka TK-3 | `TK3` | Universal Carrier | 9304 / 1572 / 492 | [MODEL_TK](MODEL_TK.md) |
 | Tankietka TKS | `TKS` | Universal Carrier | 9428 / 1636 / 496 | [MODEL_TK](MODEL_TK.md) |
 | Tankietka TKS z nkm 20 mm (as Orlik) | `TKS20` | Universal Carrier | 9308 / 1656 / 496 | [MODEL_TKS20_ORLIK](MODEL_TKS20_ORLIK.md) |
@@ -37,10 +37,13 @@ Wszystkie modele mają wersje High, Mid i Low, tekstury i eksport wtyczką bez b
 | Ciężarówka Polski Fiat 621L z plandeką i bez | `PF621L`, `PF621L_OPEN` | Opel Blitz | 5296 / 2712 / 1124 (bez plandeki 5064 / 2684 / 1104) | [MODEL_PF621](MODEL_PF621.md) |
 | Ciągnik gąsienicowy C2P | `C2P` | Loyd Carrier (podwozie z naszej TKS) | 9376 / 1840 / 604 | [MODEL_C2P](MODEL_C2P.md) |
 | Armata plot 40 mm wz. 36 (Bofors) | `B40WZ36` + `Boites_B40WZ36`, generowany z modelu gry do `build/` | Bofors 40 mm z gry (przemalowany) | 6766 / 1703 / 595 | [MODEL_B40WZ36](MODEL_B40WZ36.md) |
+| Polski Fiat 508 Łazik transportowy | `LAZIKT`, generowany ze Steel Division 2 do `build/` | Fiat 508 z SD2 bez rkm-u, jednostka jak Jeep transportowy | 7324 / 2914 / 622 | [MODEL_LAZIK](MODEL_LAZIK.md) |
 | Polski Fiat 508 Łazik z rkm wz. 28 | `LAZIK`, generowany ze Steel Division 2 do `build/` | Fiat 508 z SD2 (przemalowany), jednostka jak Jeep | 8483 / 3171 / 615 | [MODEL_LAZIK](MODEL_LAZIK.md) |
 | Ckm Maxim wz. 1910 | `MAXIM` + `Boites_MAXIM`, generowany z paczki SD2 Modding Assets do `build/` | Maxim z SD2, osie i animacje Browninga M1919A3, broń Vickersa | 2354 / 839 / 284 | [MODEL_MAXIM](MODEL_MAXIM.md) |
 | Moździerz 81 mm wz. 31 | `MOZ81` + `Boites_MOZ81`, generowany ze Steel Division 2 do `build/` | Brandt 81 mm z SD2, osie i animacje M1 81 mm | 2637 / 1183 / 316 | [MODEL_MOZ81](MODEL_MOZ81.md) |
 | Armata polowa 75 mm wz. 1897 | `ARM75` + `Boites_ARM75`, generowany z paczki SD2 Modding Assets do `build/` | M1897 z SD2 (przemalowany), osie i animacje sIG 33, broń FK 18 | 7496 / 3006 / 326 | [MODEL_ARM75](MODEL_ARM75.md) |
+| Obsada kb ppanc wz. 35 „Ur” | figurki `POL39`, broń z gry (PzB 39) | obsada PIAT-a z gry | siatki gry | [PIECHOTA_1939](PIECHOTA_1939.md) |
+| Strzelcy 1939 | `POL39`, przemalowane figurki z gry w `build/` | polscy strzelcy z gry, broń Kar 98k i BAR | siatki gry | [PIECHOTA_1939](PIECHOTA_1939.md) |
 | Renault FT | `FT17`, generowany ze Steel Division 2 do `build/` | FT z SD2 (bez krzyży), broń R35 z gry | 9915 / 2225 / 1054 | [MODEL_FT17](MODEL_FT17.md) |
 | Renault R35 | `R35`, generowany z modelu gry do `build/` | zdobyczny R35 z gry (przemalowany), broń bez zmian | 5907 / 2027 / 614 | [MODEL_R35](MODEL_R35.md) |
 | PZL.43A | `PZL43A`, generowany ze Steel Division 2 do `build/` | PZL.43A z SD2 (przemalowany), broń jak Ju 87D | 11 032 / 3839 / 1048 | [MODEL_PZL43A](MODEL_PZL43A.md) |

@@ -8,6 +8,7 @@ Polska kupiła we Francji 100 czołgów R35; do lipca 1939 r. dotarło 50 i traf
 
 ## Model
 
+- **Znacznik gąsienic** dodaje `tag_tracks` (`game_gun.py`); do 30 listopada 2026 r. wieczorem model był eksportowany bez niego, zob. [MODEL_7TP](MODEL_7TP.md).
 - **Kształt, węzły, gąsienice i animacje** bez zmian, w kolejności z oryginału (`eug_node_order`).
 - **Malowanie:** niemiecki trójbarwny kamuflaż, krzyże i numery „51” zastępuje jednolity oliwkowy. Przyjęto, że czołgi zostały w fabrycznym malowaniu francuskim; odcień to szacunek, a źródeł o malowaniu polskich R35 nie sprawdzano. Rdza, wydech, gąsienice i odpryski zostają. Z bliska widać słabe ślady krawędzi dawnych plam.
 - Przemalowanie rozpoznaje trzy niemieckie kolory po barwie i dla każdego osobno liczy jasność, żeby dawne plamy nie prześwitywały.

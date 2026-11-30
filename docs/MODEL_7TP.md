@@ -1,5 +1,41 @@
 # Model 7TP
 
+## Jednowieżowy: model ze Steel Division 2 (30 listopada 2026 r.)
+
+**W grze jednostka `TP7_JW_POL` pokazuje teraz model 7TP od Eugen** z oficjalnej paczki Steel Division 2 Modding Assets (`GER/Char.zip`, `Panzer_7TP_GER`). Buduje go `scripts/build_tp7_sd2.py` przy każdej instalacji moda, pod tą samą nazwą `TP7_JW`, do `build/generated/TP7_JW`. **Potrzebna jest ta paczka** (zmienna `SD2_MODDING_ASSETS`). Nasz własny model zostaje bez zmian w `models/7TP_jednowiezowy_Bofors`, a opis niżej dotyczy właśnie jego. Dwuwieżowy 7TP to od 30 listopada 2026 r. hybryda, zob. niżej.
+
+- **Tekstura** jest skopiowana bez zmian: piaskowy z ciemnymi plamami, bez niemieckich znaków.
+- **Węzły:** wieża, kołyska, lufa, koła i gąsienice jak w paczce. Pomocniki sprzężonego km (`Tourelle_04…` w SD2) mają nazwy wieży 2, bo w Stuarcie z gry, którego wygląd kopiuje jednostka, km to wieża 2.
+- **Limit 64 węzłów:** jedna część rysowania modelu może używać tylko węzłów o numerach poniżej 64. Model z paczki ma ich 82 i w grze nie miał gąsienic: pięć lewych kół nośnych trafiło do osobnej części, a gąsienice dostały złe materiały. Osiem rolek podtrzymujących jest więc częścią `Chassis` (nie kręcą się), ich pomocniki usunięte, razem 58 węzłów. Skrypt przerywa budowanie przy 64 i więcej. Po instalacji można to sprawdzić w `Gen/PC/Mesh/Pack/GfxDescriptor/Mesh_Mod.spk.csv`: czołg powinien mieć trzy wiersze (kadłub i dwie gąsienice).
+- **Mapa przezroczystości gąsienic** jest w paczce 16-bitowa; `copy_opacity` w `game_gun.py` zapisuje ją jako 8-bitową, jak w grze.
+- **W grze (podgląd talii, 30 listopada 2026 r.):** model, gąsienice i malowanie wyświetlają się poprawnie.
+- **Wielkość:** model z SD2 jest o około 8% większy od naszego (4,94 m długości, nasz 4,58 m; prawdziwy 4,6 m).
+- **Grafiki interfejsu:** karty, ikona i obrazek wieży powstają z nowego modelu. Ręcznie robione grafiki z `graphic/TP7_JW` pokazują nasz model, więc `apply_graphics.py` je teraz pomija.
+- **Znacznik gąsienic:** materiały gąsienic dostają znacznik `chenilledroite` / `chenillegauche` (`tag_tracks` w `game_gun.py`). Importer go nie czyta, więc wcześniej R35 i FT-17 były eksportowane bez niego.
+
+## Dwuwieżowy: kadłub z SD2 i nasze wieżyczki (30 listopada 2026 r.)
+
+SD2 nie ma dwuwieżowego 7TP, T-26 ani Vickersa E (`T26A_GER` ma jedną wieżę z armatą 45 mm). `scripts/build_tp7dw_sd2.py` składa więc model `TP7_DW` z dwóch źródeł:
+
+- **Kadłub, zawieszenie i gąsienice** z jednowieżowego 7TP z paczki SD2, bez jego wieży. Dach przedziału bojowego jest tam zamknięty, więc niczego nie trzeba zaślepiać.
+- **Dwie wieżyczki** z naszego modelu (`models/7TP_dwuwiezowy_wz30`), powiększone o 13%, bo kadłub Eugen jest o tyle szerszy w dachu (1,79 m, nasz 1,58 m). Stoją w tym samym miejscu względem przedniej krawędzi dachu co u nas.
+- **Malowanie wieżyczek:** nasza zielona tekstura z godłem jest przeliczana na kolory kadłuba (piaskowy i ciemne plamy, zmierzone z tekstury kadłuba). Zostaje słaby ślad godła. Wieżyczki mają własny materiał, więc model ma cztery części rysowania.
+- Wieżyczki są prostsze od kadłuba (88 trójkątów na wieżę) i widać to z bliska.
+
+| Wersja | Trójkąty |
+|---|---:|
+| High (58 węzłów) | 8367 |
+| Mid | 4440 |
+| Low | 652 |
+
+Nasz własny model dwuwieżowy zostaje bez zmian w `models/`.
+
+| Wersja | Trójkąty | Tekstura |
+|---|---:|---:|
+| High (58 węzłów) | 8709 | 2048 × 2048 |
+| Mid | 4722 | 1024 × 1024 |
+| Low | 623 | 256 × 256 |
+
 ## Warianty
 
 | | Jednowieżowy | Dwuwieżowy |

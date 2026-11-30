@@ -28,7 +28,8 @@ MARKER = "// 7TP mod: interface icons from patch_unit_icons.py"
 SETTINGS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "units.toml")
 with open(SETTINGS, "rb") as _handle:
     _UNITS = tomllib.load(_handle)["units"]
-UNITS = {name: info["model"] for name, info in _UNITS.items()}  # unit -> model stem
+# unit -> model stem; infantry keeps the game's own label and top view
+UNITS = {name: info["model"] for name, info in _UNITS.items() if info["layout"] != "infantry"}
 # Units that keep a game icon over them (towed guns: the game's gun icon) instead of their own.
 GAME_RTS = {name: info["rts_texture"] for name, info in _UNITS.items() if "rts_texture" in info}
 

@@ -172,6 +172,7 @@ def build(suffix):
         bpy.context.view_layer.update()
         objects[name].matrix_world = world
     bpy.context.view_layer.update()
+    G.tag_tracks()
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, STEM + suffix + ".blend"))
     if not suffix:

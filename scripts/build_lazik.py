@@ -25,8 +25,13 @@ import glass  # noqa: E402
 import sd2_build as B  # noqa: E402
 import sd2_mesh as SD2  # noqa: E402
 
-STEM = "LAZIK"
-OUT = os.path.abspath(sys.argv[sys.argv.index("--") + 1])
+ARGUMENTS = sys.argv[sys.argv.index("--") + 1:]
+OUT = os.path.abspath(ARGUMENTS[0])
+# "transport" as the second argument: the unarmed car that carries two soldiers (model LAZIKT),
+# without the machine gun and with the seats of the game's transport Jeep.
+TRANSPORT = ARGUMENTS[1:2] == ["transport"]
+STEM = "LAZIKT" if TRANSPORT else "LAZIK"
+GUN = ("Tourelle_01", "Axe_Canon_01", "Canon_01", "Fx_tourelle1_tir_01")
 TEX = os.path.join(OUT, "textures")
 BASE = r"assets\3d\units\pol\vehicule\fiat_508_lazik_pol"
 SOURCES = {"": BASE + r"\fiat_508_lazik_pol.ase2ndfbin", "_MID": BASE + r"_mid\fiat_508_lazik_pol_mid.ase2ndfbin"}
@@ -119,9 +124,13 @@ def build(archives, suffix, source, low):
                 pane = (part, part["faces"][bone == b])
                 continue
             name = OBJECTS[label]
+            if TRANSPORT and name in GUN:
+                continue
             objects[name] = B.mesh_object(name, part, part["faces"][bone == b], where[label])
     bpy.context.view_layer.update()
     for child, parent in PARENTS.items():
+        if child not in objects:
+            continue
         world = objects[child].matrix_world.copy()
         objects[child].parent = objects[parent]
         objects[child].matrix_world = world
@@ -148,11 +157,18 @@ def build(archives, suffix, source, low):
     quad = [tuple(part["xyz"][v]) for v in corners]
     vitre = glass.material(STEM, TEX)
     glass.add_panes("Szyba", [quad, quad[::-1]], vitre, objects["Chassis"])
-    for label, (name, parent) in HELPERS.items():
+    places = {name: (where[label], parent) for label, (name, parent) in HELPERS.items()
+              if not (TRANSPORT and name in GUN)}
+    if TRANSPORT:
+        # Seats as in the game's Jeep: next to the driver and in the middle of the back seat.
+        driver = where["driver"]
+        places["Transport_01"] = (driver * np.array([-1.0, 1.0, 1.0]), "Chassis")
+        places["Transport_02"] = (np.array([0.0, driver[1] - 0.75, driver[2] + 0.1]), "Chassis")
+    for name, (position, parent) in places.items():
         obj = bpy.data.objects.new(name, None)
         obj.empty_display_size = 0.05
         bpy.context.collection.objects.link(obj)
-        obj.location = where[label]
+        obj.location = position
         if parent:
             bpy.context.view_layer.update()
             world = obj.matrix_world.copy()

@@ -77,6 +77,10 @@ PACKS = [  # name, unit, phase, experience (0-3), units in the pack, cards, fact
     # Polski Fiat 508 Lazik with the rkm wz. 28: two cars per card, reconnaissance tab.
     ("Descriptor_Deck_Pack_POL_LAZIK", "LAZIK_POL", 0, 0, 2, 2, "Reco"),
     # PZL.43A light bomber: one aircraft per card, two cards.
+    # Anti-tank rifle wz. 35 teams: two teams per card, three cards.
+    ("Descriptor_Deck_Pack_POL_UR39", "UR39_POL", 0, 0, 2, 3, "AT"),
+    # Riflemen of September 1939: two squads per card, three cards.
+    ("Descriptor_Deck_Pack_POL_STRZ39", "STRZ39_POL", 0, 0, 2, 3, "Infanterie"),
     # Renault FT: three old tanks per card, one card.
     ("Descriptor_Deck_Pack_POL_FT17", "FT17_POL", 0, 0, 3, 1, "Tank"),
     # Renault R35 of the 21st Light Tank Battalion: two tanks per card, two cards.
@@ -258,8 +262,8 @@ def weapon_descriptor(source, name, info):
         text = re.sub(r"~/%s\b" % re.escape(a["copy_of"]), "~/" + new, text)
     text = text.replace(fire_base(info), name)
     opening, closing, turrets = list_items(text, "TurretDescriptorList")
-    if "stocks" not in info and info["layout"] != "vehicle":
-        raise ValueError("%s: only the vehicle layout may leave out stocks" % name)
+    if "stocks" not in info and info["layout"] not in ("vehicle", "infantry"):
+        raise ValueError("%s: only the vehicle and infantry layouts may leave out stocks" % name)
     # Ammunition stocks come from data/units.toml, in rounds; see salvos_of.
     if "stocks" not in info:
         # The base's own weapons and stocks, unchanged; keep_turrets leaves some of them out
@@ -267,6 +271,11 @@ def weapon_descriptor(source, name, info):
         if "keep_turrets" in info:
             kept = [turrets[i] for i in info["keep_turrets"]]
             text = text[:opening + 1] + "\r\n        " + ",\r\n        ".join(kept) + "\r\n    " + text[closing - 1:]
+        if "salvos" in info:
+            # The stocks as the game counts them (salvos), in the base's order.
+            salvos = list(info["salvos"]) + [-1] * (29 - len(info["salvos"]))
+            text = re.sub(r"Salves\s*=\s*\[.*?\]", "Salves               = [ " + ", ".join(str(v) for v in salvos) + " ]",
+                          text, count=1, flags=re.S)
         return text
     salvos = [salvos_of(name, ammo) for ammo in info["stocks"]]
     layout = info["layout"]
@@ -296,7 +305,7 @@ def weapon_descriptor(source, name, info):
 
 
 REMOVED_TURRETS = {"tp7_jw": ("tourelle3", "tourelle4"), "tp7_dw": ("tourelle3", "tourelle4"), "tks20": ("tourelle4",),
-                   "aircraft": (), "gun": (), "truck": (), "vehicle": ()}
+                   "aircraft": (), "gun": (), "truck": (), "vehicle": (), "infantry": ()}
 
 
 def operators(source, name, info):
@@ -342,6 +351,8 @@ def build_weapons():
         if a.get("shots_per_salvo") == 1 and "seconds_between_shots" in a:
             # Single-shot guns: the firing effect follows the shot (machine guns keep their tracer rate).
             fields["TempsEntreDeuxFx"] = float(a["seconds_between_shots"])
+        # Any other field of the game's entry, written as it stands in the NDF (set = { ... }).
+        fields.update(a.get("set", {}))
         for key, value in fields.items():
             block = set_field(block, key, value)
         for modifier, key in (("Idling", "accuracy"), ("Moving", "accuracy_moving")):
@@ -356,8 +367,9 @@ def build_weapons():
 
     path = os.path.join(GENERATED, "GeneratedDepictionUnitOperatorBlock.ndf")
     text = read(path)
+    # Infantry has no operator block: its soldiers are animated by the squad depiction.
     append(path, [operators(get_object(text, "Operators_" + info["weapon_base"]), name, info)
-                  for name, info in VARIANTS.items()])
+                  for name, info in VARIANTS.items() if info["layout"] != "infantry"])
 
     path = os.path.join(GENERATED, "GeneratedDepictionUnitWeaponBlock.ndf")
     text = read(path)
@@ -384,6 +396,12 @@ def build_weapons():
             blocks.append("Weapons_%s is MAP\r\n[\r\n"
                           "    ( [ 'weapon_effet_tag1', 'tir_c', '1' ], Weapon_%s_weapon1_slot1 ),\r\n"
                           "    ( [ 'weapon_effet_tag2', 'tir_c', '1' ], Weapon_%s_weapon2_slot1 ),\r\n]" % ((name,) * 3))
+        elif info["layout"] == "infantry":
+            # One map for the squad and one for every weapon held in the hands.
+            wanted = re.compile(r"Weapons_%s(_Arme_\d+)?$" % re.escape(base))
+            for found, start, end in statements(text):
+                if wanted.match(found):
+                    blocks.append(text[start:end].replace(base, name))
         elif info["layout"] in ("aircraft", "gun", "truck", "vehicle"):
             # Every firing effect of the base (one per gun), with other guns' effects where
             # replace_fx says so (e.g. Hispano cannons -> Browning machine guns).
@@ -438,9 +456,70 @@ def gun_depiction(source, name, info):
     return text
 
 
+def build_infantry():
+    """A squad copied from a game squad (layout "infantry"): the soldiers' model files, the firing
+    effects of each weapon and the squad depiction with the weapons held in the hands. The
+    soldiers are our files (figures: suffix of the base's ModelFile_ name -> file stem in the
+    model folder), so their mesh template gets CivMask/MeshModding like every mod mesh."""
+    squads = {name: info for name, info in VARIANTS.items() if info["layout"] == "infantry"}
+    if not squads:
+        return
+    files = path_of("Gfx", "Units", "Common", "Gfx_infanterie.ndf")
+    text = read(files)
+    lines = []
+    for name, info in squads.items():
+        base = info["weapon_base"]
+        folder = "\\".join(info["asset_folder"].split("/") + [info["model"]])
+        suffixes = re.findall(r"(?m)^export ModelFile_%s(\w*) is " % re.escape(base), text)
+        if not suffixes:
+            raise RuntimeError("No soldier models of " + base)
+        for suffix in suffixes:
+            low = suffix.endswith("_LOW")
+            figure = info["figures"][suffix[:-4] if low else suffix]
+            lines.append("export ModelFile_%s%s is 'GameData:Assets\\3D\\Units\\%s\\%s%s.Ase2NdfBin'"
+                         % (name, suffix, folder, figure, "_LOW" if low else ""))
+    append(files, ["\r\n".join(lines)])
+
+    effects = os.path.join(GENERATED, "Infanterie", "GeneratedInfanterieWeaponsUnites.ndf")
+    text = read(effects)
+    blocks = []
+    for name, info in squads.items():
+        wanted = re.compile(r"Weapon_%s_\d+$" % re.escape(info["weapon_base"]))
+        for found, start, end in statements(text):
+            if wanted.match(found):
+                block = text[start:end].replace(info["weapon_base"], name)
+                for old, new in info.get("replace_fx", {}).items():
+                    block = block.replace(old, new)
+                blocks.append(block)
+    append(effects, blocks)
+
+    depiction = os.path.join(GENERATED, "Infanterie", "GeneratedDepictionInfantry.ndf")
+    text = read(depiction)
+    blocks = []
+    for name, info in squads.items():
+        base = info["weapon_base"]
+        template = re.search(r"(?m)^template TemplateMeshDescriptor_%s \[" % re.escape(base), text)
+        if not template:
+            raise RuntimeError("No mesh template of " + base)
+        end = matching(text, text.index("(", template.end()))
+        own = [text[template.start():end].replace("CivMask/OTAN", "CivMask/MeshModding")]
+        wanted = re.compile(r"(SubDepiction_%s_\d+|Gfx_%s_Squad)$" % (re.escape(base), re.escape(base)))
+        own += [text[start:stop] for found, start, stop in statements(text) if wanted.match(found)]
+        if len(own) < 3:
+            raise RuntimeError("Squad depiction of %s not found" % base)
+        for block in own:
+            block = block.replace(base, name)
+            for old, new in info.get("depiction_replace", {}).items():
+                block = block.replace(old, new)
+            blocks.append(block)
+    append(depiction, blocks)
+
+
 def build_models():
     targets = {}  # (model file, depiction file) -> (models, depictions)
     for name, info in VARIANTS.items():
+        if info["layout"] == "infantry":
+            continue  # see build_infantry
         base = info["weapon_base"]
         source = glob.glob(path_of("Gfx", "Units", "*", "*", base + "_Depiction.ndf"))
         if not source:
@@ -549,7 +628,8 @@ def patch_unit(text, info):
     text = set_field(text, "UnitName", "'%s'" % info["name"])  # the label; the same token in every game unit
     if re.search(r"(?m)^\s*AliasName\s*=", text):  # aircraft have no alias
         text = set_field(text, "AliasName", '"%s"' % info["alias"])
-    text = set_field(text, "MenuIconForInterface", "~/Texture_RTS_H_Stuart_M3A3")
+    if info["layout"] != "infantry":  # infantry keeps the game's icons (patch_unit_icons.py skips it)
+        text = set_field(text, "MenuIconForInterface", "~/Texture_RTS_H_Stuart_M3A3")
     for old, new in info.get("tag_replace", {}).items():
         # Tags of the unit base that do not fit ours (also inside the OnProduction actions).
         if old not in text:
@@ -628,7 +708,7 @@ def build_units():
                     clone = patch_unit(clone, info)
                 if "TModularUnitDescriptor" in clone[:160]:
                     clone = make_ace(clone, info)
-                    if not own_topview[base]:
+                    if not own_topview[base] and info["layout"] != "infantry":  # infantry keeps the game's top view
                         clone = re.sub(r"(TopViewForInterface\s*=\s*)~/\w+", lambda m: m.group(1) + "~/Texture_TopView_" + name, clone)
                 if path.endswith("Generated_CubeActionsUnites.ndf"):
                     clone = clone.replace("~/Texture_Bouton_Unit_" + name, "$/GFX/Everything/Texture_Bouton_Unit_" + name)
@@ -641,7 +721,7 @@ def build_units():
         found = found_in(read(path), path, "textures", optional=is_topview)
         for name, info in VARIANTS.items():
             base = info["unit_base"]
-            if is_topview and not own_topview[base]:
+            if is_topview and not own_topview[base] and info["layout"] != "infantry":
                 textures.append("export Texture_TopView_%s is TUIResourceTexture_CommonModded\r\n(\r\n    FileName = '%s_TopView.png'\r\n)"
                                 % (name, info["model"]))
             for block in found[base]:
@@ -735,6 +815,7 @@ if MARKER in read(os.path.join(GENERATED, "AllUnits.ndf")) or DIVISION in read(p
     sys.exit("This mod already contains the 7TP battlegroup")
 build_weapons()
 build_bombs()
+build_infantry()
 build_models()
 build_units()
 build_division()

@@ -191,6 +191,73 @@ def set_pivot(obj, position):
     bpy.context.view_layer.update()
 
 
+def join_meshes(objects, order, names, target="Chassis"):
+    """Make the meshes `names` parts of `target` (they stop being nodes)."""
+    bpy.ops.object.select_all(action="DESELECT")
+    for name in names:
+        if name in objects:
+            objects.pop(name).select_set(True)
+            order.remove(name)
+    objects[target].select_set(True)
+    bpy.context.view_layer.objects.active = objects[target]
+    bpy.ops.object.join()
+    bpy.ops.object.select_all(action="DESELECT")
+
+
+def remove_nodes(objects, order, names):
+    for name in names:
+        if name in objects:
+            bpy.data.objects.remove(objects.pop(name))
+            order.remove(name)
+
+
+def unchanged(image, objects, target):
+    """A painter for build(): the texture is copied as it is."""
+    shutil.copyfile(bpy.path.abspath(image.filepath), target)
+    return bpy.data.images.load(target)
+
+
+def copy_opacity(source, target):
+    """Copy an opacity map as an 8-bit picture. The 7TP of Steel Division 2 has a 16-bit one, and
+    with it the game drew no tracks at all (the game's own opacity maps are 8-bit)."""
+    with open(source, "rb") as handle:
+        depth = handle.read(25)[24]
+    if depth == 8:
+        shutil.copyfile(source, target)
+        return
+    image = bpy.data.images.load(source)
+    image.colorspace_settings.name = "Non-Color"
+    w, h = image.size
+    px = np.array(image.pixels[:], np.float32)
+    flat = bpy.data.images.new("opacity8", w, h, alpha=False, float_buffer=False)
+    flat.colorspace_settings.name = "Non-Color"
+    flat.pixels.foreach_set(px)
+    flat.filepath_raw = target
+    flat.file_format = "PNG"
+    flat.save()
+    bpy.data.images.remove(flat)
+    bpy.data.images.remove(image)  # the picture the importer loaded stays, build() points it at the copy
+    print("OPACITY %s: %d-bit -> 8-bit" % (os.path.basename(target), depth))
+
+
+def tag_tracks():
+    """Mark the materials of the tracks as the game's own models do (the exporter writes the
+    material parameter chenilledroite / chenillegauche from eug_tag; the importer does not read
+    it). Only a material with a track texture of its own gets the mark, each side its own copy."""
+    for name, tag in (("Chenille_Droite_01", "chenilledroite"), ("Chenille_Gauche_01", "chenillegauche")):
+        obj = bpy.data.objects.get(name)
+        if obj is None or obj.type != "MESH" or len(obj.data.materials) != 1:
+            continue
+        mat = obj.data.materials[0]
+        if "_tracks" not in str(mat.get("eug_diffuse", "")):
+            continue
+        if mat.get("eug_tag") != tag:
+            mat = mat.copy()
+            mat["eug_tag"] = tag
+            obj.data.materials[0] = mat
+        print("TRACK", name, mat.name, tag)
+
+
 def extract(archive, names, out):
     src = os.path.join(out, "src")
     with zipfile.ZipFile(archive) as z:
@@ -227,14 +294,16 @@ def render_card(path, distance=1.0):
     bpy.data.objects.remove(cam)
 
 
-def build(stem, archive, sources, boxes, out, paint_of, brightness=None, metal=1.0, painter=None, arrange=None):
+def build(stem, archive, sources, boxes, out, paint_of, brightness=None, metal=1.0, painter=None, arrange=None, texture_stems=None):
     """archive: zip under the Modding Assets (nation/Canon.zip); sources: (path in it, suffix).
     boxes: the crew positions file of a towed gun, or None. painter(image, objects, target)
     replaces repaint() for models that need their own. Track textures are copied unchanged.
     arrange(objects by name, node order) may rebuild the nodes and returns the new order. An
-    absolute archive path is used as it is (Steel Division 2 Modding Assets)."""
+    absolute archive path is used as it is (Steel Division 2 Modding Assets). texture_stems:
+    {suffix: common start of the texture names} where it is not the model's name."""
     os.makedirs(out, exist_ok=True)
-    src = extract(os.path.join(ASSETS, archive), [s for s, _ in sources] + ([boxes] if boxes else []), out)
+    src = extract(os.path.join(ASSETS, archive), [s for s, _ in sources] + ([boxes] if boxes else [])
+                  + [s.rsplit("/", 1)[0] + "/" + (texture_stems or {})[x] for s, x in sources if x in (texture_stems or {})], out)
     for source, suffix in sources:
         bpy.ops.wm.read_factory_settings(use_empty=True)
         created, order, materials, problems = IMP.import_file(os.path.join(src, *source.split("/")) + ".Ase2NdfBin")
@@ -253,7 +322,8 @@ def build(stem, archive, sources, boxes, out, paint_of, brightness=None, metal=1
                 old = mat.get("eug_" + key)
                 if not old:
                     continue
-                tail = os.path.splitext(old)[0][len(os.path.basename(source)):]  # "", "_NM", "_SC"...
+                own = (texture_stems or {}).get(suffix, os.path.basename(source))
+                tail = os.path.splitext(old)[0][len(own):]  # "", "_NM", "_SC", "_tracks"...
                 new_name = stem + suffix + tail + ".png"
                 renamed[key] = new_name
                 target = os.path.join(out, new_name)
@@ -269,7 +339,10 @@ def build(stem, archive, sources, boxes, out, paint_of, brightness=None, metal=1
                             node.image = bpy.data.images.load(target)
                     bpy.data.images.remove(new)
                 else:
-                    shutil.copyfile(os.path.join(folder, old), target)
+                    if key == "alpha":
+                        copy_opacity(os.path.join(folder, old), target)
+                    else:
+                        shutil.copyfile(os.path.join(folder, old), target)
                     for image in bpy.data.images:
                         if os.path.basename(image.filepath) == old:
                             image.filepath = target
@@ -278,6 +351,7 @@ def build(stem, archive, sources, boxes, out, paint_of, brightness=None, metal=1
         if arrange:
             order = arrange(created, order)
             meshes = [o for o in bpy.context.scene.objects if o.type == "MESH"]
+        tag_tracks()
         # The game's animations address the nodes in this order.
         bpy.context.scene["eug_node_order"] = ",".join(order)
         bpy.context.preferences.filepaths.save_version = 0

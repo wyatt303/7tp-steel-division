@@ -8,6 +8,7 @@ Only the models that create_battlegroup.py turns into units are listed.
 """
 
 import os
+import shutil
 import sys
 
 import bpy
@@ -18,8 +19,12 @@ from steel_division_ase2ndfbin import exporter  # noqa: E402
 
 # stem: (folder in models/, folder in the game's asset tree)
 MODELS = {
-    "TP7_JW": ("7TP_jednowiezowy_Bofors", "POL/Char"),
-    "TP7_DW": ("7TP_dwuwiezowy_wz30", "POL/Char"),
+    # Single-turret 7TP: Eugen's model from the Steel Division 2 Modding Assets (build_tp7_sd2.py,
+    # game data). Our own model stays in models/7TP_jednowiezowy_Bofors.
+    "TP7_JW": ("../build/generated/TP7_JW", "POL/Char"),
+    # Twin-turret 7TP: Eugen's hull with our turrets (build_tp7dw_sd2.py, game data). Our own model
+    # stays in models/7TP_dwuwiezowy_wz30.
+    "TP7_DW": ("../build/generated/TP7_DW", "POL/Char"),
     "TKS20": ("TKS20", "POL/Char"),
     "P11C": ("P11C", "POL/Avion"),  # with P11C_train (landing-gear points)
     # 37 mm wz. 36 Bofors: made from Steel Division 2 by build_wz36_sd2.py (game data), with
@@ -29,6 +34,7 @@ MODELS = {
     "PF621L_OPEN": ("PF621L_OPEN", "POL/Vehicule"),  # without the tilt (tractor of the 40 mm wz. 36)
     # Fiat 508 Lazik: made from Steel Division 2 by build_lazik.py (game data).
     "LAZIK": ("../build/generated/LAZIK", "POL/Vehicule"),
+    "LAZIKT": ("../build/generated/LAZIKT", "POL/Vehicule"),  # the unarmed transport
     # Maxim wz. 1910: made from the Steel Division 2 Modding Assets by build_maxim.py, with Boites_MAXIM.
     "MAXIM": ("../build/generated/MAXIM", "POL/Canon"),
     # 81 mm wz. 31 mortar: made from Steel Division 2 by build_moz81.py (game data), with Boites_MOZ81.
@@ -47,6 +53,9 @@ MODELS = {
     # 100 mm wz. 14/19 howitzer: made from the game's leFH 14/19(t) by build_how100.py (game data).
     "HOW100": ("../build/generated/HOW100", "POL/Canon"),  # with Boites_HOW100
 }
+
+# folder in build/generated -> folder in the game's asset tree
+COPIED = {"POL39": "POL/Infanterie"}
 
 failed = 0
 for stem, (folder, kind) in MODELS.items():
@@ -68,5 +77,22 @@ for stem, (folder, kind) in MODELS.items():
             failed += 1
             print("EXPORT_FAILED", file_stem, "; ".join(problem.errors))
             continue
+        lost = [w for w in result["warnings"] if w.startswith("Textures not found")]
+        if lost:
+            # ModGen stops on a missing texture with a message box and waits there for ever.
+            failed += 1
+            print("EXPORT_FAILED", file_stem, "; ".join(lost))
+            continue
         print("EXPORTED", file_stem, result["triangles"], "triangles", "; ".join(result["warnings"]))
+# Soldiers are not exported: their files are the game's own, repainted (build_pol39.py).
+for folder, kind in COPIED.items():
+    source = os.path.join(ROOT, "build", "generated", folder)
+    target = os.path.join(MOD, "GameData", "Assets", "3D", "Units", *kind.split("/"), folder)
+    os.makedirs(target, exist_ok=True)
+    count = 0
+    for name in sorted(os.listdir(source)):
+        if name.lower().endswith((".ase2ndfbin", ".png")):
+            shutil.copyfile(os.path.join(source, name), os.path.join(target, name))
+            count += 1
+    print("COPIED", folder, count, "files")
 print("EXPORT_DONE" if not failed else "EXPORT_ERRORS %d" % failed)

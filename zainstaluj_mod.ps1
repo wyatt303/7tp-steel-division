@@ -87,8 +87,11 @@ Step 'Tworzenie nowego moda (CreateNewMod.bat)'
 & cmd /c "cd /d `"$Mods`" && .\CreateNewMod.bat `"$ModName`"" | ForEach-Object { Write-Host "   $_" }
 if (-not (Test-Path (Join-Path $ModDir 'GenerateMod.bat'))) { Fail 'CreateNewMod.bat nie utworzyl moda.' }
 
-Step 'Modele z danych gry (Bofors 40 mm wz. 36, haubica 100 mm, armata 75 mm, mozdzierz 81 mm, ckm Maxim, R35, FT-17, Bofors 37 mm, Lazik, PZL.43A)'
+Step 'Modele z danych gry (piechota 1939, 7TP, Bofors 40 mm wz. 36, haubica 100 mm, armata 75 mm, mozdzierz 81 mm, ckm Maxim, R35, FT-17, Bofors 37 mm, Lazik, PZL.43A)'
 # Built from the game's Modding Assets on every install; the result stays in build\ (game data).
+Invoke-Blender 'build_pol39.py' 'POL39_DONE' @((Join-Path $Project 'build\generated\POL39'))
+Invoke-Blender 'build_tp7_sd2.py' 'TP7_SD2_DONE' @((Join-Path $Project 'build\generated\TP7_JW'))
+Invoke-Blender 'build_tp7dw_sd2.py' 'TP7DW_SD2_DONE' @((Join-Path $Project 'build\generated\TP7_DW'))
 Invoke-Blender 'build_bofors40.py' 'BOFORS40_DONE' @((Join-Path $Project 'build\generated\B40WZ36'))
 Invoke-Blender 'build_how100.py' 'HOW100_DONE' @((Join-Path $Project 'build\generated\HOW100'))
 Invoke-Blender 'build_arm75.py' 'ARM75_DONE' @((Join-Path $Project 'build\generated\ARM75'))
@@ -98,6 +101,7 @@ Invoke-Blender 'build_maxim.py' 'MAXIM_DONE' @((Join-Path $Project 'build\genera
 Invoke-Blender 'build_r35.py' 'R35_DONE' @((Join-Path $Project 'build\generated\R35'))
 Invoke-Blender 'build_wz36_sd2.py' 'WZ36_DONE' @((Join-Path $Project 'build\generated\WZ36_BOFORS'))
 Invoke-Blender 'build_lazik.py' 'LAZIK_DONE' @((Join-Path $Project 'build\generated\LAZIK'))
+Invoke-Blender 'build_lazik.py' 'LAZIK_DONE' @((Join-Path $Project 'build\generated\LAZIKT'), 'transport')
 Invoke-Blender 'build_pzl43.py' 'PZL43_DONE' @((Join-Path $Project 'build\generated\PZL43A'))
 
 Step 'Eksport modeli wtyczka'

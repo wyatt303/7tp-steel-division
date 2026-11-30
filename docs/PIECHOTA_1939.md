@@ -32,4 +32,42 @@ Wynik trafia do `build/pol39`: `POL39_Rifle`, `POL39_Rifle_2` i ich wersje `_LOW
 
 Plik [`ndf/POL39_Infanterie.ndf`](../ndf/POL39_Infanterie.ndf) definiuje te modele dla moda, w tym `ModelFile_Servant_AT_POL39` i `_Secondary` dla obsługi działa. Aby armata wz. 36 miała obsługę z 1939 r., trzeba dodać te modele do moda i w `gun_depiction` w `scripts/create_battlegroup.py` zamienić `ModelFile_Servant_AT_POL` na `ModelFile_Servant_AT_POL39`.
 
-W grze nic z tego nie było sprawdzane.
+## Jednostka „Strzelcy 1939” (30 listopada 2026 r.)
+
+Wpis `STRZ39_POL` w `data/units.toml`, układ `infantry`. Drużyna jest kopią polskich strzelców z gry (`Rifle_POL`): dane, animacje i wartości broni.
+
+| Co | Skąd |
+|---|---|
+| Figurki | przemalowani strzelcy `POL39_Rifle` i `POL39_Rifle_2`; buduje je `scripts/build_pol39.py` przy instalacji i kopiuje do moda `export_models.py` |
+| Broń w rękach | modele z gry: Kar 98k zamiast Stena i Lee-Enfielda, BAR zamiast Brena (`depiction_replace`) |
+| Broń w statystykach | kopie amunicji Kar 98k i BAR-a z polskimi nazwami (kb wz. 98a, rkm wz. 28); granaty bez zmian (brytyjskie) |
+| Efekty strzału | Kar 98k i BAR z gry (`replace_fx`) |
+| Karta | render przemalowanej figurki; ikona nad oddziałem i widok z góry z gry |
+| Paczka | cena 15, zakładka piechoty, dwie drużyny na kartę, 3 karty, każda drużyna z ciężarówką Polski Fiat 621L z plandeką |
+
+## Obsada kb ppanc wz. 35 „Ur” (30 listopada 2026 r.)
+
+Wpis `UR39_POL`: dwóch żołnierzy, zamiennik obsady PIAT-a z gry (`PIAT_POL`), z której pochodzą dane i animacje.
+
+| Co | Wartość |
+|---|---|
+| Kb ppanc | przebicie 3, zasięg 300 m, strzał co 6 s, celność 5, 24 naboje |
+| Druga broń | 2 × kb Mauser, granaty |
+| Wytrzymałość, maskowanie | 2, 8,0 (jak obsada PIAT-a) |
+| Cena i paczka | 10 (PIAT 15), zakładka przeciwpancerna, dwie obsady na kartę, 3 karty |
+| Transport | Fiat 508 Łazik bez broni (`LAZIKT_POL`), zob. [MODEL_LAZIK](MODEL_LAZIK.md) |
+
+- **Wartości** wzorowane na brytyjskim karabinie ppanc Boys z gry (przebicie 3, strzał co 5 s). 7TP ma w modzie pancerz czołowy 2, Panzer II w grze 3, R35 5. Danych balistycznych Ura nie przeliczano.
+- **Wpis amunicji** kopiuje PIAT-a, żeby zachować zachowanie piechoty przeciwpancernej (zmiana broni w rękach, animacja), a pola pocisku są podmienione polem `set` w `units.toml`: pocisk zamiast granatu, przebicie malejące z odległością.
+- **W rękach** model niemieckiego PzB 39 z gry, podobny do Ura, ale nie ten sam. Efekt strzału jak z Mausera, bo gra nie ma efektu karabinu ppanc dla piechoty.
+- `salvos` w `units.toml` ustawia zapas wprost w seriach gry, w kolejności broni bazy.
+
+W plikach gry drużyna piechoty składa się z kilku części i wszystkie kopiuje `build_infantry` w `create_battlegroup.py`:
+
+- pliki figurek (`ModelFile_…` w `Gfx/Units/Common/Gfx_infanterie.ndf`); pole `figures` mówi, który nasz plik zastępuje którą figurkę bazy,
+- efekty strzału każdej broni (`Weapon_…_n` w `Generated/Infanterie/GeneratedInfanterieWeaponsUnites.ndf`),
+- wygląd drużyny z bronią w rękach (`SubDepiction_…`, `Gfx_…_Squad` i szablon siatek w `GeneratedDepictionInfantry.ndf`); szablon siatek dostaje `CivMask/MeshModding`, jak każda siatka moda,
+- mapy efektów (`Weapons_…` i `Weapons_…_Arme_n` w `GeneratedDepictionUnitWeaponBlock.ndf`).
+
+Ograniczenia: dowódca drużyny ma karabin zamiast pistoletu maszynowego, ale jego efekt strzału to efekt dwóch karabinów (gra nie ma efektu jednego Kar 98k). Oficer i podoficer z bazy są zastąpieni zwykłymi strzelcami, bo tylko oni są przemalowani. Hełmy mają brytyjski kształt.
+

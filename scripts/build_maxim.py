@@ -13,7 +13,6 @@ go. Output in build/ (game data).
 """
 
 import os
-import shutil
 import sys
 
 import bpy
@@ -32,12 +31,6 @@ PIVOTS = {"Chassis": (0.0, -0.121, 0.257), "Tourelle_01": (0.0, 0.002, 0.344), "
 INTO_CHASSIS = ("Roue_D1", "Roue_G1")
 DROPPED = ("FX_Fumee_Roue_D1", "FX_Fumee_Roue_G1")
 SHIFT = Vector((0.0, 0.023, 0.0))  # the cradle's axis onto the Browning's
-
-
-def unchanged(image, objects, target):
-    """The Soviet green is close enough to the Polish khaki: the texture is copied."""
-    shutil.copyfile(bpy.path.abspath(image.filepath), target)
-    return bpy.data.images.load(target)
 
 
 def arrange(objects, order):
@@ -73,5 +66,5 @@ def arrange(objects, order):
 G.build("MAXIM", os.path.join(ASSETS, "SOV", "Canon.zip"),
         [("MG_Maxim_SOV/MG_Maxim_SOV", ""), ("MG_Maxim_SOV_MID/MG_Maxim_SOV_MID", "_MID"), ("LODS/MG_Maxim_SOV_LOW", "_LOW")],
         "MG_Maxim_SOV/Boites_MG_Maxim_SOV", os.path.abspath(sys.argv[sys.argv.index("--") + 1]),
-        None, painter=unchanged, arrange=arrange)
+        None, painter=G.unchanged, arrange=arrange)  # the Soviet green stays
 print("MAXIM_DONE")

@@ -26,10 +26,10 @@ from mathutils import Vector
 
 ROOT, OUT = [os.path.abspath(p) for p in sys.argv[sys.argv.index("--") + 1:][:2]]
 os.makedirs(OUT, exist_ok=True)
-MODELS = {"TP7_JW": "7TP_jednowiezowy_Bofors", "TP7_DW": "7TP_dwuwiezowy_wz30", "TKS20": "TKS20", "P11C": "P11C",
+MODELS = {"TP7_JW": "../build/generated/TP7_JW", "TP7_DW": "../build/generated/TP7_DW", "TKS20": "TKS20", "P11C": "P11C",
           "WZ36_BOFORS": "../build/generated/WZ36_BOFORS", "PF621L": "PF621L", "PF621L_OPEN": "PF621L_OPEN", "C2P": "C2P",
           "B40WZ36": "../build/generated/B40WZ36", "HOW100": "../build/generated/HOW100",
-          "LAZIK": "../build/generated/LAZIK", "PZL43A": "../build/generated/PZL43A",
+          "LAZIK": "../build/generated/LAZIK", "LAZIKT": "../build/generated/LAZIKT", "PZL43A": "../build/generated/PZL43A",
           "R35": "../build/generated/R35", "ARM75": "../build/generated/ARM75",
           "MOZ81": "../build/generated/MOZ81", "FT17": "../build/generated/FT17",
           "MAXIM": "../build/generated/MAXIM"}
