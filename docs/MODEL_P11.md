@@ -31,15 +31,18 @@ Rysunek „PZL 11c.svg” z Wikimedia Commons (licencja CC BY-SA 3.0) zmierzono 
 
 ## Malowanie
 
-Wrzesień 1939: góra khaki, spód jasny niebieskoszary, biało-czerwone szachownice na obu powierzchniach skrzydeł i na bokach tylnej części kadłuba. Kolory i rozmieszczenie szachownic są przybliżone. Malowanie ustawia funkcja `paint_color` w `spec_p11.py`.
+Wrzesień 1939: góra khaki, spód jasny niebieskoszary. Szachownica lotnicza to cztery pola z obwódką w przeciwnym kolorze (szerokość 1/5 pola); czerwone pole jest u góry od strony krawędzi natarcia albo nosa, jak przed 1993 r. Jest na obu powierzchniach każdego skrzydła (pole 0,40 m) i po obu stronach steru kierunku (pole 0,20 m). Na kadłubie P.11c jej nie miał. Do 28 listopada 2026 r. model miał błędny wzór 4 × 4 na skrzydłach i znak na kadłubie. Wielkość i dokładne położenie znaków to szacunek. Malowanie ustawia funkcja `paint_color` w `spec_p11.py`.
 
 ## Założenia i niepewności
 
 - Skrzydło ma profil NACA o grubości 12–13% u nasady i 6% na końcu. Profil to szacunek.
-- Kabina jest otwarta, a wiatrochron należy do kadłuba, bez osobnego materiału szyby `vitre` z modeli Eugen.
+- Kabina jest otwarta. Wiatrochron to trzy przezroczyste tafle w ramce (od 28 listopada 2026 r.), zrobione jak szyby pojazdów z gry, zob. [SZYBY.md](SZYBY.md). Tafle mają też stronę wewnętrzną, żeby szkło było widać z kabiny.
+- Zastrzały skrzydeł (od 28 listopada 2026 r.): po dwa z każdej strony, w widoku z boku pionowe, w 241 i 335 px rysunku. Biegną od okuć na dolnych podłużnicach kadłuba (0,46 m od osi, `Z = −0,41 m`) do skrzydła tuż za załamaniem (1,64 m od osi). Golenie podwozia wychodzą z tych samych okuć: przednia prosto w dół do osi koła, tylna skosem do przodu. Wcześniej model nie miał zastrzałów, a goleń szła pionowo do skrzydła. Zastrzały są malowane khaki z każdej strony.
+- Pilot (`Pilot`) siedzi 0,28 m niżej niż pierwotnie, żeby wystawały tylko głowa i ramiona. Wcześniej w grze wystawał od pasa w górę.
 - Silnik Mercury ma w wersji High dziewięć uproszczonych cylindrów.
-- Low ma około 800 trójkątów, czyli więcej niż Hurricane Low od Eugen (599).
-- Model nie ma wpisu jednostki i w grze nie był sprawdzany. Rozpiętość Hurricane'a od Eugen jest około 6% większa od rzeczywistej, więc skala samolotów może być w grze nieco inna niż pojazdów.
+- Śmigło: płaszczyzna śmigła leży w 95 px rysunku, tuż przed pierścieniem Townenda (wcześniej w 80 px, 12 cm za daleko), a między skrzynią korbową a piastą jest obudowa reduktora. Wcześniej kołpak wisiał 26 cm przed silnikiem.
+- Trójkąty High / Mid / Low: 5096 / 2228 / 880. Low jest większy niż Hurricane Low od Eugen (599).
+- Model jest jednostką `P11C_POL` (niżej); w podglądzie talii sprawdzony 28 listopada 2026 r. Rozpiętość Hurricane'a od Eugen jest około 6% większa od rzeczywistej, więc skala samolotów może być w grze nieco inna niż pojazdów.
 
 ## Budowanie
 

@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.environ["TK_SPEC"] = "spec_p11"
 import spec_p11 as S  # noqa: E402
 import build_tk as T  # noqa: E402
+import glass  # noqa: E402
 
 Builder, helper, place = T.Builder, T.helper, T.place
 OUT = T.OUT
@@ -128,6 +129,7 @@ def build_chassis(cfg, mat):
     off = lambda y: y - rear  # noqa: E731
     if detail == 0:
         b.lathe((0, rear, -0.03), "Y", [(0.0, 0.60), (off(front), r), (off(front) - 0.10, r - 0.13)], 6)
+        b.lathe((0, front - 0.12, -0.03), "Y", [(0.0, 0.22), (S.PROP_Y - 0.08 - front + 0.12, 0.13)], 6)
     else:
         b.lathe((0, rear, -0.03), "Y", [(0.0, 0.60), (off(front) - 0.08, r), (off(front), r - 0.03), (off(front), r - 0.10),
                                         (off(front) - 0.10, r - 0.13), (0.08, 0.48)], seg + 2)
@@ -148,27 +150,39 @@ def build_chassis(cfg, mat):
         f1 = (le - S.HINGE_RUDDER) / (le - te)
         fin_rings.append(section(n, le, te, 0.0, 0.08, 0.0, min(f1, 0.999), camber=0.0, axis="Z", pos=z))
     b.loft(fin_rings)
-    # Main gear: oleo legs to the wing, rear braces and the split axle.
+    # Wing struts: two per side from the lower longerons up to the wing beyond the gull bend.
+    # Main gear: legs from the same fittings to the axle (front one straight down in the side
+    # view, rear one forward) and the split axle to the fuselage centreline.
     wy, wz, wx = S.WHEEL_Y, S.WHEEL_Z, S.WHEEL_X
+    fx, fz = S.STRUT_FITTING
+    sx, sz = S.STRUT_WING
     for side in (-1, 1):
         axle = (side * (wx - 0.10), wy, wz)
-        b.strut(axle, (side * 1.10, wy + 0.04, 0.78), 0.07, 0.10)
+        for k, y in enumerate(S.STRUT_Y):
+            foot = (side * fx, y, fz)
+            blade(b, foot, (side * sx, y, sz), S.STRUT_CHORD, S.STRUT_THICK, detail)
+            if k == 0 or detail >= 1:
+                blade(b, foot, axle, 0.11 if k == 0 else 0.08, 0.05 if k == 0 else 0.04, detail)
         if detail >= 1:
-            b.strut(axle, (side * 0.30, S.Y(330), S.Z(330)), 0.05, 0.05)
             b.strut(axle, (side * 0.05, wy + 0.02, S.Z(345)), 0.05, 0.05)
     if detail >= 1:
         # Engine face behind the ring: crankcase and nine cylinders.
         cy = front - 0.18
         b.lathe((0, cy, -0.03), "Y", [(-0.12, 0.10), (0.0, 0.24), (0.10, 0.20)], max(8, seg))
+        # Reduction gear case from the crankcase to the propeller hub, so the spinner does not
+        # hang in the air in front of the engine.
+        b.lathe((0, cy, -0.03), "Y", [(0.08, 0.19), (S.PROP_Y - 0.08 - cy, 0.13)], max(8, seg))
         cyl = 9 if detail >= 2 else 0
         for i in range(cyl):
             a = math.tau * i / cyl
             d = Vector((math.cos(a), 0.0, math.sin(a)))
             base = Vector((0, cy, -0.03))
             b.strut(base + d * 0.20, base + d * 0.50, 0.11, 0.11)
-        # Windscreen, cockpit coaming and headrest.
+        # Windscreen frame (the panes are see-through glass, see windscreen), cockpit coaming
+        # and headrest.
         top = S.Z(176)
-        b.prism([(S.Y(425), top), (S.Y(432), top + 0.20), (S.Y(445), top + 0.20), (S.Y(440), top)], -0.17, 0.17)
+        for a, c in windscreen_edges():
+            b.strut(a, c, 0.018)
         b.lathe((0, S.Y(465), top - 0.01), "Z", [(0.0, 0.33), (0.03, 0.30)], max(10, seg))
         b.loft([superellipse(y, top + h, top - 0.10, w, 8) for y, h, w in
                 ((S.Y(500), 0.14, 0.14), (S.Y(560), 0.12, 0.11), (S.Y(650), 0.04, 0.07))])
@@ -182,6 +196,53 @@ def build_chassis(cfg, mat):
             # Gear leg fairings near the wheel.
             b.box((side * (wx - 0.12), wy, wz + 0.25), (0.06, 0.16, 0.28))
     return b.finish("Chassis", mat)
+
+
+def blade(b, start, end, chord, thick, detail):
+    """Streamlined strut: lens section with its chord along the flight direction (Y)."""
+    if detail == 0:
+        b.strut(start, end, chord, thick)
+        return
+    a, c = Vector(start), Vector(end)
+    d = (c - a).normalized()
+    u = Vector((0.0, 1.0, 0.0))
+    v = d.cross(u).normalized()
+    ring = [u * (chord / 2), u * (chord / 6) + v * (thick / 2), -u * (chord / 4) + v * (thick / 2),
+            -u * (chord / 2), -u * (chord / 4) - v * (thick / 2), u * (chord / 6) - v * (thick / 2)]
+    b.loft([[tuple(p + o) for o in ring] for p in (a, c)])
+
+
+def windscreen_points():
+    """Corners of the three windscreen panes: base and top, front and rear, right side."""
+    z0 = S.WINDSCREEN_Z
+    z1 = z0 + S.WINDSCREEN_H
+    (yf, hf), (yr, hr) = S.WINDSCREEN_BASE
+    (tyf, thf), (tyr, thr) = S.WINDSCREEN_TOP
+    return (hf, yf, z0), (hr, yr, z0), (thf, tyf, z1), (thr, tyr, z1 - 0.02)
+
+
+def mirror(p):
+    return (-p[0], p[1], p[2])
+
+
+def windscreen_edges():
+    bf, br, tf, tr = windscreen_points()
+    edges = [(mirror(bf), bf), (mirror(tf), tf)]
+    for flip in (lambda p: p, mirror):
+        edges += [(flip(bf), flip(tf)), (flip(br), flip(tr)), (flip(tf), flip(tr)), (flip(bf), flip(br))]
+    return edges
+
+
+def windscreen(chassis):
+    """See-through panes: front and two sides, each with an inner face so that the glass also
+    shows from the open cockpit."""
+    bf, br, tf, tr = windscreen_points()
+    quads = [[bf, mirror(bf), mirror(tf), tf],            # front pane, faces forward
+             [br, bf, tf, tr],                            # right pane
+             [mirror(bf), mirror(br), mirror(tr), mirror(tf)]]  # left pane
+    quads += [quad[::-1] for quad in quads]
+    vitre = glass.material(S.STEM, os.path.join(OUT, "textures"))
+    glass.add_panes("Wiatrochron", quads, vitre, chassis)
 
 
 def build_controls(cfg, mat, chassis):
@@ -296,6 +357,7 @@ def build(name, cfg):
     new_scene("%s_%s" % (S.STEM, name))
     main = T.material_main()
     chassis = build_chassis(cfg, main)
+    windscreen(chassis)
     build_controls(cfg, main, chassis)
     build_engine(cfg, main, chassis)
     build_wheels(cfg, main, chassis)
@@ -305,7 +367,7 @@ def build(name, cfg):
     helper("FX_Vortex_G", (-S.VORTEX[0], S.VORTEX[1], S.VORTEX[2]), chassis)
     helper("Fx_Stress_01", (0.35, S.Y(420), 0.10), chassis)
     helper("Fx_Stress_02", (-0.30, S.Y(200), 0.0), chassis)
-    meshes = [o for o in bpy.context.scene.objects if o.type == "MESH"]
+    meshes = [o for o in bpy.context.scene.objects if o.type == "MESH" and not glass.is_glass(o)]
     T.unwrap(meshes)
     report(name, cfg["limit"])
     bpy.context.preferences.filepaths.save_version = 0

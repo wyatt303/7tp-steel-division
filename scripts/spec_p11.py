@@ -41,7 +41,7 @@ FUSELAGE = [
 # Engine: Bristol Mercury in a Townend ring, spinner and two-blade propeller.
 COWL_FRONT, COWL_REAR, COWL_R = Y(115), Y(205), 0.66
 SPINNER_TIP, SPINNER_R = Y(45), 0.20
-PROP_Y, PROP_R = Y(80), 1.40
+PROP_Y, PROP_R = Y(95), 1.40   # drawing: propeller plane at 92-95 px, just ahead of the ring
 
 # Gull wing: spanwise stations (span, LE Y, TE Y, Z of chord line, thickness ratio).
 WING = [
@@ -69,11 +69,27 @@ WHEEL_Y, WHEEL_Z = Y(238), Z(449)
 WHEEL_X = 1.21
 SKID = (0.0, Y(865), Z(300))
 
+# Wing struts and gear legs (side view of the drawing: two struts per side, vertical when seen
+# from the side, at x = 241 and 335 px, from the wing underside down to the lower longeron at
+# y = 314 px; front view: the strut fairing under the wing is 1.64 m out, just beyond the gull
+# bend, and the gear legs leave the fuselage 0.44 m out). The gear legs start at the same
+# fittings: the front one straight down to the axle, the rear one forward to it.
+STRUT_Y = (Y(241), Y(335))
+STRUT_WING = (1.64, 0.86)          # span and Z where the struts enter the wing
+STRUT_FITTING = (0.46, Z(314))     # half width and Z of the fittings on the lower longerons
+STRUT_CHORD, STRUT_THICK = 0.13, 0.045
+
+# Windscreen: three flat panes in a frame at the front of the open cockpit (see-through glass,
+# glass.py). Base Z, height, then (Y, half width) of the front and rear ends at the base and top.
+WINDSCREEN_Z, WINDSCREEN_H = Z(176) - 0.01, 0.23
+WINDSCREEN_BASE = ((Y(408), 0.10), (Y(428), 0.21))
+WINDSCREEN_TOP = ((Y(419), 0.08), (Y(434), 0.17))
+
 # Guns: two in the fuselage sides, two in the wings (P.11c).
 MUZZLES = [(0.42, Y(275), Z(245)), (-0.42, Y(275), Z(245)), (2.65, Y(195), Z(158)), (-2.65, Y(195), Z(158))]
 GUN_PIVOT = (0.0, Y(300), Z(250))
 
-PILOT = (0.0, Y(465), Z(200))
+PILOT = (0.0, Y(465), Z(200) - 0.28)   # seat; at Z(200) the pilot showed from the waist up in the game
 VORTEX = (5.30, Y(300), Z(152))
 TRAIN_AVANT = (0.0, WHEEL_Y, WHEEL_Z - WHEEL_R)
 TRAIN_ARRIERE = (0.0, SKID[1], SKID[2] - 0.04)
@@ -96,14 +112,18 @@ RENDER_VIEWS = {
     "zblizenie": ("PERSP", (3.6, 4.2, 1.6), (0.0, 0.4, 0.3), 45),
 }
 
-# Paint, September 1939: khaki upper surfaces, light blue-grey undersides, red and white
-# checkerboards on both wing surfaces and on the rear fuselage sides (approximation).
+# Paint, September 1939: khaki upper surfaces, light blue-grey undersides. National marking: the
+# air force checkerboard, four squares (red in the upper square next to the leading edge or the
+# nose side, as before 1993) with a border in the opposite colour one fifth of a square wide,
+# on both surfaces of each wing and on both sides of the rudder. The P.11c carried none on the
+# fuselage. Sizes and exact places are estimates.
 KHAKI = (0.29, 0.28, 0.19)
 UNDER = (0.55, 0.60, 0.62)
-RED = (0.55, 0.06, 0.06)
-WHITE = (0.86, 0.85, 0.80)
-CHECKER_WING = (3.70, 4.70)        # span band
-CHECKER_FUSE = (-2.55, -1.95)      # Y band on the fuselage sides
+RED = (0.62, 0.05, 0.07)
+WHITE = (0.88, 0.87, 0.83)
+CHECKER_WING = (4.15, Y(300), 0.40)       # span and Y of the centre, side of one square
+CHECKER_RUDDER = (Y(932), Z(125), 0.20)   # Y and Z of the centre, side of one square
+CHECKER_BORDER = 0.2                      # border width as a part of the square
 
 
 def paint_color(pos, nrm, np, part=None):
@@ -111,21 +131,41 @@ def paint_color(pos, nrm, np, part=None):
     under = np.array(UNDER, np.float32)
     low = np.clip((-nrm[:, 2] - 0.15) / 0.3, 0, 1)
     color = khaki * (1 - low[:, None]) + under * low[:, None]
+    # Wing struts are khaki all round: points close to the strut lines between the fittings
+    # and the wing.
+    (fx, fz), (sx, sz) = STRUT_FITTING, STRUT_WING
+    ax, az = np.abs(pos[:, 0]) - fx, pos[:, 2] - fz
+    dx, dz = sx - fx, sz - fz
+    t = np.clip((ax * dx + az * dz) / (dx * dx + dz * dz), 0.03, 0.93)
+    near = np.hypot(ax - t * dx, az - t * dz) < STRUT_THICK
+    chord = np.zeros(len(pos), bool)
+    for strut_y in STRUT_Y:
+        chord |= np.abs(pos[:, 1] - strut_y) < STRUT_CHORD / 2 + 0.01
+    color = np.where((near & chord)[:, None], khaki, color)
 
-    def checker(a, b, size, mask):
-        cell = (np.floor(a / size) + np.floor(b / size)) % 2
-        c = np.where(cell[:, None] > 0.5, np.array(RED, np.float32), np.array(WHITE, np.float32))
-        return np.where(mask[:, None], c, color)
+    red, white = np.array(RED, np.float32), np.array(WHITE, np.float32)
+
+    def board(color, u, v, side, mask):
+        """Checkerboard centred on u = v = 0: u grows to the right, v upwards as the marking
+        is looked at; the upper left square is red."""
+        edge = side * (1 + CHECKER_BORDER)
+        inside = mask & (np.abs(u) < edge) & (np.abs(v) < edge)
+        red_square = (u < 0) == (v > 0)
+        border = (np.abs(u) > side) | (np.abs(v) > side)
+        is_red = red_square != border
+        paint = np.where(is_red[:, None], red, white)
+        return np.where(inside[:, None], paint, color)
 
     x, y, z = pos[:, 0], pos[:, 1], pos[:, 2]
-    span = np.abs(x)
-    wing = (span > CHECKER_WING[0]) & (span < CHECKER_WING[1]) & (np.abs(nrm[:, 2]) > 0.6) & (z > 0.5)
-    chord_lo, chord_hi = Y(380), Y(222)
-    wing &= (y > chord_lo) & (y < chord_hi)
-    size = (CHECKER_WING[1] - CHECKER_WING[0]) / 4
-    color = checker(span - CHECKER_WING[0], y - chord_lo, size, wing)
-    fuse = (y > CHECKER_FUSE[0]) & (y < CHECKER_FUSE[1]) & (np.abs(nrm[:, 0]) > 0.6) & (z > -0.25) & (z < 0.35)
-    color = checker(y - CHECKER_FUSE[0], z + 0.25, 0.30, fuse)
+    span, cy, side = CHECKER_WING
+    flat = (np.abs(nrm[:, 2]) > 0.6) & (z > 0.5)
+    for sign in (-1, 1):
+        # Seen from above with the nose up: red at the leading edge on the left.
+        color = board(color, x - sign * span, y - cy, side, flat & (x * sign > 0))
+    ry, rz, side = CHECKER_RUDDER
+    tail = (np.abs(nrm[:, 0]) > 0.6) & (np.abs(x) < 0.15) & (y < HINGE_RUDDER + 0.02)
+    # On each side of the rudder the red square is the upper one towards the nose.
+    color = board(color, -(y - ry), z - rz, side, tail)
     return color
 
 

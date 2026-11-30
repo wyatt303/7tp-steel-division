@@ -28,7 +28,8 @@ Sprawdzone 28 listopada 2026 r. na Oplu Blitzu, Kübelwagenie, Jeepie, Bedfordzi
 |---|---|
 | Polski Fiat 621L (oba warianty) | przednia (2 tafle) i w drzwiach; kabina pusta w środku, z ławką, deską rozdzielczą i kierownicą |
 | C2P | przednia (2 tafle) |
+| PZL P.11c | wiatrochron z trzech tafli, dwustronny |
 
 Tylne okienko Fiata i okienka w plandece (celuloid) zostają malowane w `GLASS_BOXES`.
 
-Struktura eksportu jest taka sama jak u Opla (sprawdzone odczytem pliku). W grze przezroczystości jeszcze nie sprawdzano.
+Struktura eksportu jest taka sama jak u Opla (sprawdzone odczytem pliku). W grze sprawdzono 28 listopada 2026 r. w podglądzie talii: szyby Fiata i wiatrochron P.11c są przezroczyste, widać przez nie kierowcę i pilota.

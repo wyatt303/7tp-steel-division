@@ -25,7 +25,7 @@ Wszystkie modele mają wersje High, Mid i Low, tekstury i eksport wtyczką bez b
 
 | Model | Folder | Wzór z gry | Trójkąty | Opis |
 |---|---|---|---|---|
-| PZL P.11c (myśliwiec) | `P11C` + `P11C_train` | Fieseler Storch, Ju 87D | 4788 / 1960 / 800 | [MODEL_P11](MODEL_P11.md) |
+| PZL P.11c (myśliwiec) | `P11C` + `P11C_train` | Fieseler Storch, Ju 87D | 5096 / 2228 / 880 | [MODEL_P11](MODEL_P11.md) |
 | PZL.23B Karaś (bombowiec lekki) | `PZL23B` + `PZL23B_train` | Ju 87D | 4928 / 2440 / 1008 | [MODEL_KARAS_LOS](MODEL_KARAS_LOS.md) |
 | PZL.37B Łoś (bombowiec średni) | `PZL37B` + `PZL37B_train` (podwozie, 840) | Ju 88 | 4912 / 2388 / 1220 | [MODEL_KARAS_LOS](MODEL_KARAS_LOS.md) |
 
