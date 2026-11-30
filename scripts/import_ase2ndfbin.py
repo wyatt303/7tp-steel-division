@@ -111,6 +111,8 @@ def make_material(index, mat_obj, folder):
         mat["eug_" + key] = name
     if is_transparent(mat_obj):
         mat["eug_transparent"] = True
+    elif "normal" not in role:
+        mat["eug_no_normal"] = True
     mat.use_nodes = True
     nodes = mat.node_tree.nodes
     bsdf = nodes.get("Principled BSDF")
@@ -217,11 +219,13 @@ def import_file(source):
     for helper in items(r.get("HelperObjectList")):
         h = fields(helper)
         name = h["NodeName"]
-        origin, _ = tm_of(helper)
+        origin, rows = tm_of(helper)
         ob = bpy.data.objects.new(name, None)
         ob.empty_display_type = "CUBE"
         ob.empty_display_size = 0.04
         ob["eug_helper_class"] = h.get("HelperClass", "PointHelper")
+        if rows:
+            ob["eug_tm"] = [c for row in rows if row for c in row]
         bpy.context.collection.objects.link(ob)
         ob.location = origin
         created[name] = ob

@@ -81,6 +81,7 @@ Projekt leży w `D:\Mod\Wrzesien1939` (do 26 listopada 2026 r. `D:\Mod\7TP`). Mo
 - [Samoloty PZL.23B Karaś i PZL.37B Łoś](docs/MODEL_KARAS_LOS.md)
 - [Armata 37 mm wz. 36](docs/MODEL_WZ36.md)
 - [Armata przeciwlotnicza 40 mm wz. 36](docs/MODEL_B40WZ36.md)
+- [Haubica 100 mm wz. 14/19](docs/MODEL_HOW100.md)
 - [Import modeli z gry do Blendera](docs/IMPORT_MODELI.md)
 - [Ciężarówka Polski Fiat 621L](docs/MODEL_PF621.md)
 - [Ciągnik artyleryjski C2P](docs/MODEL_C2P.md)

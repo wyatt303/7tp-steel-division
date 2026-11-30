@@ -10,6 +10,7 @@ import re
 import shutil
 
 import bpy
+from mathutils import Matrix
 
 from .ndfbin import BOOL, FLOAT, INT, LIST, MAP, MATRIX, REF, STRING, TRIPLE, VEC3, Obj, write_file
 
@@ -108,7 +109,10 @@ def surface(material, folder, errors):
     opacity map eug_alpha takes the place of the normal map, as in the windows of the game's
     own vehicles (Opel Blitz, Jeep, Bedford...)."""
     transparent = bool(material.get("eug_transparent"))
-    needed = ("diffuse", "specular", "glossiness", "alpha" if transparent else "normal")
+    plain = bool(material.get("eug_no_normal"))  # some game models (leFH 14/19) have no normal map
+    needed = ["diffuse", "specular", "glossiness"]
+    if transparent or not plain:
+        needed.append("alpha" if transparent else "normal")
     names = {key: material.get("eug_" + key) for key in needed}
     for key, value in names.items():
         if not value:
@@ -140,7 +144,7 @@ def surface(material, folder, errors):
     param("DiffuseTexture", "TEugBString", base + names["diffuse"])
     param("SpecularTexture", "TEugBString", base + names["specular"])
     param("GlossinessTexture", "TEugBString", base + names["glossiness"])
-    if not transparent:
+    if "normal" in names:
         param("NormalTexture", "TEugBString", base + names["normal"])
     if alpha:
         param("OpacityTexture", "TEugBString", base + alpha)
@@ -231,11 +235,24 @@ def export_scene(scene, filepath, scale=DEFAULT_SCALE, copy_textures=True):
     def normal_obj(value):
         return Obj("TMemASEMeshVertexNormal", ("Vector", VEC3, value))
 
-    def node_tm(name, position):
-        tm = Obj("TMemASENodeTM", ("NODE_NAME", STRING, name), ("TM_ROW0", VEC3, (1.0, 0.0, 0.0)),
-                 ("TM_ROW1", VEC3, (0.0, 1.0, 0.0)), ("TM_ROW2", VEC3, (0.0, 0.0, 1.0)))
+    def node_tm(obj, position):
+        # An imported game model keeps the rotation of its nodes in eug_tm (nine numbers, rows):
+        # its animations store absolute matrices with that rotation.
+        rows = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
+        turned = False
+        stored = [float(c) for c in obj.get("eug_tm", ())]
+        if len(stored) == 9:
+            given = tuple(tuple(stored[i:i + 3]) for i in (0, 3, 6))
+            turned = any(abs(a - b) > 1e-4 for r, s in zip(given, rows) for a, b in zip(r, s))
+            rows = given if turned else rows
+        tm = Obj("TMemASENodeTM", ("NODE_NAME", STRING, obj.name), ("TM_ROW0", VEC3, rows[0]),
+                 ("TM_ROW1", VEC3, rows[1]), ("TM_ROW2", VEC3, rows[2]))
         if any(abs(c) > 1e-6 for c in position):
             tm.add("TM_ROW3", VEC3, position).add("TM_POS", VEC3, position)
+        if turned:
+            axis, angle = Matrix(rows).to_quaternion().to_axis_angle()
+            tm.add("TM_ROTAXIS", VEC3, tuple(axis)).add("TM_SCALE", VEC3, (1.0, 1.0, 1.0))
+            return tm.add("TM_ROTANGLE", FLOAT, angle)
         return tm.add("TM_SCALE", VEC3, (1.0, 1.0, 1.0))
 
     last_wheel = {"D": 0, "G": 0}
@@ -338,7 +355,7 @@ def export_scene(scene, filepath, scale=DEFAULT_SCALE, copy_textures=True):
         parent = parent_of(obj)
         if parent:
             geom.add("NodeParent", STRING, parent)
-        geom.add("NodeTM", REF, node_tm(obj.name, game(obj.matrix_world.translation)))
+        geom.add("NodeTM", REF, node_tm(obj, game(obj.matrix_world.translation)))
         if obj.name in TRACKS:
             geom.add("TMAnimation", REF, animation(obj.name))
         geom.add("Mesh", REF, mesh).add("CastShadow", INT, 1).add("RecVShadow", INT, 1)
@@ -357,7 +374,7 @@ def export_scene(scene, filepath, scale=DEFAULT_SCALE, copy_textures=True):
         parent = parent_of(obj)
         if parent:
             helper.add("NodeParent", STRING, parent)
-        helper.add("NodeTM", REF, node_tm(obj.name, position))
+        helper.add("NodeTM", REF, node_tm(obj, position))
         helper.add("BoundingBox_Min", VEC3, tuple(c - size for c in position))
         helper.add("BoundingBox_Max", VEC3, tuple(c + size for c in position))
         helper.add("HelperClass", STRING, kind)

@@ -254,6 +254,36 @@ armor_rear = "Canon"
 armor_top = "Canon"
 ammo = { Ammo_Bofors40_wz36_HE = 240 }   # 30 serii po 8 nabojów, jak w grze
 
+# Haubica 100 mm wz. 14/19 (Škoda). Niemiecka leFH 14/19(t) w grze to ta sama haubica, więc model
+# to haubica z gry przemalowana w kamuflaż z 1936 r. (scripts/build_how100.py, wynik w build/).
+# Dane jednostki (polska flaga, głosy, zakładka artylerii) z polskiej 25-funtówki z gry, broń,
+# animacje i efekty z leFH 14/19(t), obsługa polska.
+[units.HOW100_POL]
+model = "HOW100"
+asset_folder = "POL/Canon"         # model w Assets/3D/Units/POL/Canon/HOW100, razem z Boites_HOW100
+unit_base = "Canon_25pdr_POL"
+weapon_base = "Howz_leFH_14_19_100mm"
+layout = "gun"
+depiction_replace = { "ModelFile_Servant_AT_GER" = "ModelFile_Servant_AT_POL" }   # polska obsługa
+tag_replace = { "Arti_Portee_Longue" = "Arti_Portee_Moyenne" }   # zasięg leFH, nie 25-funtówki
+stocks = ["Ammo_Howz100_wz1419"]   # ogień pośredni i bezpośredni mają wspólny zapas, jak w grze
+rts_texture = "Texture_RTS_H_Howz_leFH_14_19_100mm"
+transporter = "PF621L_POL"         # w WP głównie zaprzęg konny; w grze ciągnie ją Fiat 621L
+name = "HOW100"
+alias = "100mm wz.14/19"
+price = 80                         # jak leFH 14/19(t) w grze
+year = 1928
+speed_kmh = 10
+road_speed_kmh = 10
+strength = 8                       # jak leFH 14/19(t)
+concealment = 1.5
+gun_traverse_deg = 15              # jak w grze (0,26 rad); prawdziwa miała węższy kąt
+armor_front = "Canon_Ultra_Lourd"  # jak leFH 14/19(t) i 25-funtówka
+armor_sides = "Canon_Ultra_Lourd"
+armor_rear = "Canon_Ultra_Lourd"
+armor_top = "Canon_Ultra_Lourd"
+ammo = { Ammo_Howz100_wz1419 = 50 }   # jak leFH 14/19(t)
+
 # ---------------------------------------------------------------------------------------------
 # Amunicja (broń). Wspólna dla wszystkich jednostek, które jej używają.
 # W oknie jednostki gra pokazuje:
@@ -314,6 +344,17 @@ rounds_per_salvo = 8
 copy_of = "Ammo_DCA_Bofors_40mm_AA"
 name = "Bofors40"
 rounds_per_salvo = 8
+
+# Haubica 100 mm wz. 14/19: ogień pośredni i na wprost, wszystkie wartości jak w leFH 14/19(t).
+[ammo.Ammo_Howz100_wz1419]
+copy_of = "Ammo_Howz_leFH_14_19_100mm"
+name = "Howz100"
+rounds_per_salvo = 1
+
+[ammo.Ammo_Howz100_wz1419_Direct]
+copy_of = "Ammo_Howz_leFH_14_19_100mm_Direct"
+name = "Howz100"
+rounds_per_salvo = 1
 
 [ammo.Ammo_ckm_wz30_vehicule]
 copy_of = "Ammo_M1919_7_62mm_vehicule"
@@ -393,6 +434,8 @@ PF621LO = "Polski Fiat 621L"
 C2P = "C2P tractor"
 B40WZ36 = "40mm wz.36 Bofors"
 Bofors40 = "40mm Bofors wz.36"
+HOW100 = "100mm wz.14/19 howitzer"
+Howz100 = "100mm Škoda wz.14/19"
 TP7DivName = "Warszawska Bryg. Panc-Mot"
 TP7DivNick = "39"
 TP7DivDesc = "Polish armoured group at the First Battle of Tomaszów Lubelski, 17-20 September 1939."

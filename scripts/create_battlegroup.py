@@ -65,6 +65,8 @@ PACKS = [  # name, unit, phase, experience (0-3), units in the pack, cards, fact
     ("Descriptor_Deck_Pack_POL_WZ36", "WZ36_POL", 0, 0, 2, 3, "AT"),
     # Bofors 40 mm wz. 36: one gun with its Fiat tractor per card, two cards, anti-aircraft tab.
     ("Descriptor_Deck_Pack_POL_B40WZ36", "B40WZ36_POL", 0, 0, 1, 2, "DCA"),
+    # 100 mm wz. 14/19 howitzer: two guns with Fiat tractors per card, as the leFH 14/19(t) packs.
+    ("Descriptor_Deck_Pack_POL_HOW100", "HOW100_POL", 0, 0, 2, 2, "Art"),
 ]
 DIVISION = "Descriptor_Deck_Division_POL_Grupa_7TP_MULTI"
 DIVISION_BASE = "Descriptor_Deck_Division_POL_1st_Armored_MULTI"
@@ -223,13 +225,15 @@ def turret_text(turret, tag_number, weapon_number, salvo, effect, rotation):
 
 
 def weapon_descriptor(source, name, info):
-    text = source.replace(info["weapon_base"], name)
+    # Ammunition first: some game ammunition has the gun's name in its own (Ammo_Howz_leFH_14_19_100mm).
+    text = source
     # The base's ammunition becomes ours (copy_of in data/units.toml).
     for new, a in AMMO.items():
         text = re.sub(r"~/%s\b" % re.escape(a["copy_of"]), "~/" + new, text)
     # Ammunition of another weapon than the base's (replace_ammo: base ammunition -> ours).
     for old, new in info.get("replace_ammo", {}).items():
         text = re.sub(r"~/%s\b" % re.escape(old), "~/" + new, text)
+    text = text.replace(info["weapon_base"], name)
     opening, closing, turrets = list_items(text, "TurretDescriptorList")
     # Ammunition stocks come from data/units.toml, in rounds; see salvos_of.
     salvos = [salvos_of(name, ammo) for ammo in info["stocks"]]
@@ -352,7 +356,9 @@ def build_weapons():
             used = re.findall(r"\bWeapon_%s_weapon\d+_slot\d+\b" % re.escape(base), effects)
             new_blocks = [get_object(text, n) for n in dict.fromkeys(used)] + [effects]
             for block in new_blocks:
-                block = block.replace(base, name)
+                # Only the names of the effects: the sounds and effects they use may carry the gun's
+                # name too (FXWeapon_Howz_leFH_14_19_100mm) and stay the game's.
+                block = re.sub(r"\b(Weapons?_)%s(?=_weapon|\b)" % re.escape(base), lambda m: m.group(1) + name, block)
                 for old, new in info.get("replace_fx", {}).items():
                     block = block.replace(old, new)
                 blocks.append(block)
@@ -450,8 +456,11 @@ def patch_unit(text, info):
                          "ArmorDescriptor_Blindage_%d" % value if isinstance(value, int) else "ArmorDescriptor_" + value)
     text = set_field(text, "ArmorDescriptorTop", "ArmorDescriptor_" + info["armor_top"])
     text = set_field(text, "MaxDamages", str(float(info["strength"])))
-    # The unit panel shows MaxHPForHUD as Strength; in every game unit it equals MaxDamages.
+    # In every game unit MaxHPForHUD equals MaxDamages, and so does NbSoldiers where there is one
+    # (infantry and towed guns); the unit panel shows NbSoldiers as Strength for those.
     text = set_field(text, "MaxHPForHUD", str(int(info["strength"])))
+    if re.search(r"(?m)^\s*NbSoldiers\s*=", text):
+        text = set_field(text, "NbSoldiers", str(int(info["strength"])))
     if "concealment" in info:
         text = set_field(text, "UnitConcealmentBonus", str(float(info["concealment"])))
     if "air_speed" in info:
@@ -467,9 +476,15 @@ def patch_unit(text, info):
     text = set_field(text, "ProductionYear", info["year"])
     text = set_field(text, "ProductionPrice", info["price"])
     text = set_field(text, "NameInMenuToken", "'%s'" % info["name"])
+    text = set_field(text, "UnitName", "'%s'" % info["name"])  # the label; the same token in every game unit
     if re.search(r"(?m)^\s*AliasName\s*=", text):  # aircraft have no alias
         text = set_field(text, "AliasName", '"%s"' % info["alias"])
     text = set_field(text, "MenuIconForInterface", "~/Texture_RTS_H_Stuart_M3A3")
+    for old, new in info.get("tag_replace", {}).items():
+        # Tags of the unit base that do not fit ours (also inside the OnProduction actions).
+        if old not in text:
+            raise RuntimeError("Tag %s not in the unit" % old)
+        text = text.replace(old, new)
     if "optics" in info:
         text = set_field(text, "OpticalStrength", info["optics"])
     if "type" in info:

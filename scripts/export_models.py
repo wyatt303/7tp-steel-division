@@ -28,6 +28,8 @@ MODELS = {
     "C2P": ("C2P", "POL/Vehicule"),  # C2P tracked tractor (tows the 40 mm wz. 36)
     # 40 mm wz. 36 Bofors: made from the game's Bofors by build_bofors40.py, kept in build/ (game data).
     "B40WZ36": ("../build/generated/B40WZ36", "POL/Canon"),  # with Boites_B40WZ36
+    # 100 mm wz. 14/19 howitzer: made from the game's leFH 14/19(t) by build_how100.py (game data).
+    "HOW100": ("../build/generated/HOW100", "POL/Canon"),  # with Boites_HOW100
 }
 
 failed = 0

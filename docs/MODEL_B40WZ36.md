@@ -4,7 +4,7 @@ Polski wz. 36 to ta sama szwedzka armata Bofors 40 mm L/60 na tym samym dwuosiow
 
 ## Jak powstaje
 
-Skrypt `scripts/build_bofors40.py` uruchamia instalator przy każdej instalacji moda (krok „Modele z danych gry”). Wynik trafia do `build/generated/B40WZ36`, a nie do `models/`, bo pochodzi z danych gry i nie może trafić do repozytorium.
+Skrypt `scripts/build_bofors40.py` (wspólny kod w `scripts/game_gun.py`) uruchamia instalator przy każdej instalacji moda (krok „Modele z danych gry”). Wynik trafia do `build/generated/B40WZ36`, a nie do `models/`, bo pochodzi z danych gry i nie może trafić do repozytorium.
 
 1. Rozpakowuje z paczki wersje High, Mid i Low oraz `Boites_Bofors_40mm`.
 2. Importuje je importerem [`import_ase2ndfbin.py`](IMPORT_MODELI.md). Zostają nazwy węzłów, punkty obrotu i ich kolejność, więc animacje Boforsa z gry pasują bez zmian.

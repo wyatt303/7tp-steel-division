@@ -6,7 +6,7 @@ Wymaga Blendera 4.2 lub nowszego. Testowana na Blenderze 5.3.
 
 ## Instalacja
 
-Przeciągnij `blender_addon/dist/steel_division_ase2ndfbin-1.3.0.zip` do okna Blendera albo wybierz **Edit > Preferences > Add-ons > strzałka w prawym górnym rogu > Install from Disk**.
+Przeciągnij `blender_addon/dist/steel_division_ase2ndfbin-1.4.0.zip` do okna Blendera albo wybierz **Edit > Preferences > Add-ons > strzałka w prawym górnym rogu > Install from Disk**.
 
 ## Eksport
 
@@ -73,6 +73,8 @@ Wtyczka eksportuje też modele bez gąsienic. Brak `Chenille_*` zgłasza wtedy t
 
 - Samochody pancerne: zobacz [MODEL_WZ34.md](MODEL_WZ34.md) i [MODEL_WZ28.md](MODEL_WZ28.md).
 - Samoloty: zobacz [MODEL_P11.md](MODEL_P11.md).
+
+Od wersji 1.4.0 wtyczka zapisuje obroty węzłów z właściwości `eug_tm` (dziewięć liczb, ustawia ją importer) i przyjmuje materiał bez mapy normalnych, gdy ma `eug_no_normal`.
 
 Od wersji 1.3.0 wtyczka zapisuje węzły w kolejności z właściwości sceny `eug_node_order` (potrzebne do animacji armat z gry) oraz siatki z kilkoma materiałami i przezroczyste szyby.
 

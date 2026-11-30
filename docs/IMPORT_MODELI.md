@@ -18,7 +18,7 @@ $blender = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
 | pomocniki | puste obiekty z `eug_helper_class` |
 | materiał `Multi\Sub-Object` (szyby pojazdów) | kilka slotów materiałów, trójkąty według `MESH_MTLID`, szyba z `eug_transparent` |
 
-Obroty zapisane w `NodeTM` nie są stosowane, bo wierzchołki są już w układzie całego modelu. Trafiają do właściwości `eug_tm`.
+Obroty zapisane w `NodeTM` nie są stosowane, bo wierzchołki są już w układzie całego modelu. Trafiają do właściwości `eug_tm` (siatek i pomocników), a eksporter zapisuje je z powrotem.
 
 Zaimportowany model można od razu wyeksportować z powrotem naszą wtyczką. Sprawdzono to na Boforsie 40 mm: 6766 trójkątów i 23 węzły, jak w oryginale.
 
