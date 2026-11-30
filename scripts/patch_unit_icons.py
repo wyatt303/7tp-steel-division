@@ -45,6 +45,7 @@ WEAPONS = {  # ammunition -> texture
     "Ammo_nkm_wz38_AP": "Texture_Interface_Weapon_TKS20_Nkm20",
     "Ammo_nkm_wz38_HE": "Texture_Interface_Weapon_TKS20_Nkm20",
     "Ammo_Bofors_wz36_AP": "Texture_Interface_Weapon_WZ36_Bofors37",
+    "Ammo_rkm_wz28_vehicule": "Texture_Interface_Weapon_Browning_BAR",  # the game's own picture
 }
 FILES = ([stem + "_RTS.png" for u, stem in UNITS.items() if u not in GAME_RTS] + [stem + "_TopView.png" for stem in UNITS.values()]
          + list(WEAPON_PICTURES.values()))

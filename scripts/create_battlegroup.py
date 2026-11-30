@@ -42,6 +42,13 @@ UNIT_BASES = sorted({info["unit_base"] for info in VARIANTS.values()})
 MODEL_FILE_BASE = "Stuart_M3A3_POL"
 
 
+def fire_base(info):
+    """The game entry whose weapons and firing effects a unit copies: weapon_base, unless
+    fire_base names another (a gun with the look and animations of one gun and the weapons of
+    another)."""
+    return info.get("fire_base", info["weapon_base"])
+
+
 def units_of(base):
     return [name for name, info in VARIANTS.items() if info["unit_base"] == base]
 
@@ -67,6 +74,16 @@ PACKS = [  # name, unit, phase, experience (0-3), units in the pack, cards, fact
     ("Descriptor_Deck_Pack_POL_B40WZ36", "B40WZ36_POL", 0, 0, 1, 2, "DCA"),
     # 100 mm wz. 14/19 howitzer: two guns with Fiat tractors per card, as the leFH 14/19(t) packs.
     ("Descriptor_Deck_Pack_POL_HOW100", "HOW100_POL", 0, 0, 2, 2, "Art"),
+    # Polski Fiat 508 Lazik with the rkm wz. 28: two cars per card, reconnaissance tab.
+    ("Descriptor_Deck_Pack_POL_LAZIK", "LAZIK_POL", 0, 0, 2, 2, "Reco"),
+    # PZL.43A light bomber: one aircraft per card, two cards.
+    # Renault R35 of the 21st Light Tank Battalion: two tanks per card, two cards.
+    # 81 mm wz. 31 mortar: two mortars per card, carried by their crews, two cards.
+    ("Descriptor_Deck_Pack_POL_MOZ81", "MOZ81_POL", 0, 0, 2, 2, "Art"),
+    # 75 mm wz. 1897 field gun: two guns with Fiat tractors per card, two cards.
+    ("Descriptor_Deck_Pack_POL_ARM75", "ARM75_POL", 0, 0, 2, 2, "Art"),
+    ("Descriptor_Deck_Pack_POL_R35", "R35_POL", 0, 0, 2, 2, "Tank"),
+    ("Descriptor_Deck_Pack_POL_PZL43A", "PZL43A_POL", 0, 1, 1, 2, "Air"),
 ]
 DIVISION = "Descriptor_Deck_Division_POL_Grupa_7TP_MULTI"
 DIVISION_BASE = "Descriptor_Deck_Division_POL_1st_Armored_MULTI"
@@ -227,15 +244,21 @@ def turret_text(turret, tag_number, weapon_number, salvo, effect, rotation):
 def weapon_descriptor(source, name, info):
     # Ammunition first: some game ammunition has the gun's name in its own (Ammo_Howz_leFH_14_19_100mm).
     text = source
-    # The base's ammunition becomes ours (copy_of in data/units.toml).
-    for new, a in AMMO.items():
-        text = re.sub(r"~/%s\b" % re.escape(a["copy_of"]), "~/" + new, text)
-    # Ammunition of another weapon than the base's (replace_ammo: base ammunition -> ours).
+    # Ammunition named for this unit (replace_ammo: base ammunition -> ours) goes before the general rule.
     for old, new in info.get("replace_ammo", {}).items():
         text = re.sub(r"~/%s\b" % re.escape(old), "~/" + new, text)
-    text = text.replace(info["weapon_base"], name)
+    # The base's ammunition becomes ours (copy_of in data/units.toml).
+    for new, a in AMMO.items():
+        if a.get("only_by_replace_ammo"):
+            continue  # shares its copy_of with another entry; units ask for it by replace_ammo
+        text = re.sub(r"~/%s\b" % re.escape(a["copy_of"]), "~/" + new, text)
+    text = text.replace(fire_base(info), name)
     opening, closing, turrets = list_items(text, "TurretDescriptorList")
+    if "stocks" not in info and info["layout"] != "vehicle":
+        raise ValueError("%s: only the vehicle layout may leave out stocks" % name)
     # Ammunition stocks come from data/units.toml, in rounds; see salvos_of.
+    if "stocks" not in info:
+        return text  # the base's own weapons and stocks, unchanged
     salvos = [salvos_of(name, ammo) for ammo in info["stocks"]]
     layout = info["layout"]
     if layout == "tp7_jw":
@@ -247,9 +270,12 @@ def weapon_descriptor(source, name, info):
     elif layout == "tks20":
         # Panzer II: the 20 mm gun only; in the TKS it sits in a ball mount with little traverse.
         kept = [set_field(turrets[0], "AngleRotationMax", round(math.radians(info["gun_traverse_deg"]), 6))]
-    elif layout == "aircraft":
+    elif layout in ("aircraft", "vehicle"):
         # The base aircraft's fixed guns as they are (only the ammunition changes).
         kept = turrets
+        if info.get("no_gunner"):
+            # Our model has no gunner figure, so the turret gets no hands to place on the gun.
+            kept = [re.sub(r"(?m)^[ \t]*IKIndex[ \t]*=.*\r?\n", "", turret) for turret in kept]
     elif layout == "gun":
         # Towed gun (M3 37 mm): its one gun, with the traverse of our gun's carriage.
         kept = [set_field(turrets[0], "AngleRotationMax", round(math.radians(info["gun_traverse_deg"]), 6))]
@@ -261,7 +287,7 @@ def weapon_descriptor(source, name, info):
 
 
 REMOVED_TURRETS = {"tp7_jw": ("tourelle3", "tourelle4"), "tp7_dw": ("tourelle3", "tourelle4"), "tks20": ("tourelle4",),
-                   "aircraft": (), "gun": (), "truck": ()}
+                   "aircraft": (), "gun": (), "truck": (), "vehicle": ()}
 
 
 def operators(source, name, info):
@@ -280,7 +306,7 @@ def build_weapons():
     path = os.path.join(GENERATED, "WeaponDescriptor.ndf")
     text = read(path)
     # Unarmed trucks (layout "truck") have no weapon descriptor, as their game bases.
-    append(path, [weapon_descriptor(get_object(text, "WeaponDescriptor_" + info["weapon_base"]), name, info)
+    append(path, [weapon_descriptor(get_object(text, "WeaponDescriptor_" + fire_base(info)), name, info)
                   for name, info in VARIANTS.items() if info["layout"] != "truck"])
 
     path = os.path.join(GENERATED, "Ammunition.ndf")
@@ -328,7 +354,7 @@ def build_weapons():
     text = read(path)
     blocks = []
     for name, info in VARIANTS.items():
-        base = info["weapon_base"]
+        base = fire_base(info)
         weapon = lambda n: get_object(text, "Weapon_%s_weapon%d_slot1" % (base, n))
         if info["layout"] == "tp7_jw":
             blocks += [weapon(n).replace(base, name) for n in (1, 2, 3)]
@@ -349,7 +375,7 @@ def build_weapons():
             blocks.append("Weapons_%s is MAP\r\n[\r\n"
                           "    ( [ 'weapon_effet_tag1', 'tir_c', '1' ], Weapon_%s_weapon1_slot1 ),\r\n"
                           "    ( [ 'weapon_effet_tag2', 'tir_c', '1' ], Weapon_%s_weapon2_slot1 ),\r\n]" % ((name,) * 3))
-        elif info["layout"] in ("aircraft", "gun", "truck"):
+        elif info["layout"] in ("aircraft", "gun", "truck", "vehicle"):
             # Every firing effect of the base (one per gun), with other guns' effects where
             # replace_fx says so (e.g. Hispano cannons -> Browning machine guns).
             effects = get_object(text, "Weapons_" + base)
@@ -448,6 +474,39 @@ def build_models():
         append(depiction_path, depictions)
 
 
+def cut_object(text, at):
+    """Remove the NDF object whose type name starts at `at`, with the comma after it."""
+    end = matching(text, text.index("(", at))
+    while text[end] in " \t\r\n,":
+        end += 1
+    return text[:at] + text[end:]
+
+
+def drop_dogfight(text):
+    """A bomber made from a fighter-bomber's unit: no air combat, and no module that looks for
+    air targets by itself (the game's Ju 87 and Ju 88 have neither)."""
+    text = cut_object(text, text.index("TDogfightAttackStrategyDescriptor"))
+    at = text.rfind("TModuleSelector", 0, text.index("TAutomaticBehaviorModuleDescriptor"))
+    return cut_object(text, at)
+
+
+def build_bombs():
+    """Bombs hung under the aircraft (pylons, what hangs on them and how it is shown), copied
+    from the weapon base; the unit's own missile carriage module already points at our names."""
+    for path, prefix in ((path_of("Gfx", "Units", "AllPylons.ndf"), "PylonSet_"),
+                         (os.path.join(GENERATED, "MissileCarriage.ndf"), "MissileCarriage_"),
+                         (os.path.join(GENERATED, "MissileCarriageDepiction.ndf"), "SubGenerators_")):
+        text = read(path)
+        blocks = []
+        for name, info in VARIANTS.items():
+            if info.get("bombs"):
+                base = info["weapon_base"]
+                block = ("PylonSet_%s is DepictionPylonSet_Default" % base if prefix == "PylonSet_"
+                         else get_object(text, prefix + base))
+                blocks.append(block.replace(base, name))
+        append(path, blocks)
+
+
 def patch_unit(text, info):
     for side in ("Front", "Sides", "Rear"):
         value = info["armor_" + side.lower()]
@@ -467,6 +526,8 @@ def patch_unit(text, info):
         # Aircraft: game units, as in the base aircraft (Hurricane: 1000 and 650 in combat).
         text = set_field(text, "Maxspeed", "((%d) * Metre)" % info["air_speed"])
         text = set_field(text, "VitesseCombat", "((%d) * Metre)" % info["air_combat_speed"])
+        # The flight itself uses Speed; in every game aircraft it equals Maxspeed.
+        text = set_field(text, "Speed", "((%d) * Metre)" % info["air_speed"])
     else:
         # The game shows half of Maxspeed in km/h, and the road speed as that times (1 + SpeedBonusOnRoad).
         speed = "((%d) * Metre)" % round(info["speed_kmh"] * 2)
@@ -485,6 +546,8 @@ def patch_unit(text, info):
         if old not in text:
             raise RuntimeError("Tag %s not in the unit" % old)
         text = text.replace(old, new)
+    if info.get("no_dogfight"):
+        text = drop_dogfight(text)
     if "optics" in info:
         text = set_field(text, "OpticalStrength", info["optics"])
     if "type" in info:
@@ -662,6 +725,7 @@ def build_texts():
 if MARKER in read(os.path.join(GENERATED, "AllUnits.ndf")) or DIVISION in read(path_of("Decks", "Generated", "DivisionList.ndf")):
     sys.exit("This mod already contains the 7TP battlegroup")
 build_weapons()
+build_bombs()
 build_models()
 build_units()
 build_division()

@@ -100,6 +100,20 @@ def texel_positions(objects, w, h):
     return P
 
 
+def camouflage(pos):
+    """1936 olive, sand and brown patches at 3D positions (Blender metres)."""
+    q = pos * np.array([0.72, 0.46, 1.65])
+    sand_f = fbm(q + 11.3, 3, 3)
+    brown_f = fbm(q + np.array([41.7, 5.2, 19.9]), 77, 3)
+    sand_cut, brown_cut = np.percentile(sand_f, 70), np.percentile(brown_f, 74)
+    es, eb = sand_f.std() * 0.17, brown_f.std() * 0.17
+    sand = smooth(sand_cut - es, sand_cut + es, sand_f)[..., None]
+    brown = smooth(brown_cut - eb, brown_cut + eb, brown_f)[..., None]
+    camo = OLIVE * (1 - sand) + SAND * sand
+    camo = camo * (1 - brown) + BROWN * brown
+    return camo
+
+
 def olive_paint(rgb):
     """Greenish olive, moderately saturated, not too dark (rubber) nor bright (brass, markings)."""
     r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
@@ -127,15 +141,7 @@ def repaint(image, objects, target, paint_of, brightness=None, metal=1.0):
     lum = rgb @ np.array([0.299, 0.587, 0.114], np.float32)
     base = float(np.median(lum[weight > 0.5])) if (weight > 0.5).any() else 0.25
     pos = P[paint].astype(np.float64)
-    q = pos * np.array([0.72, 0.46, 1.65])
-    sand_f = fbm(q + 11.3, 3, 3)
-    brown_f = fbm(q + np.array([41.7, 5.2, 19.9]), 77, 3)
-    sand_cut, brown_cut = np.percentile(sand_f, 70), np.percentile(brown_f, 74)
-    es, eb = sand_f.std() * 0.17, brown_f.std() * 0.17
-    sand = smooth(sand_cut - es, sand_cut + es, sand_f)[..., None]
-    brown = smooth(brown_cut - eb, brown_cut + eb, brown_f)[..., None]
-    camo = OLIVE * (1 - sand) + SAND * sand
-    camo = camo * (1 - brown) + BROWN * brown
+    camo = camouflage(pos)
     # Keep the original shading, edges and dirt: scale the camouflage by the texel's brightness
     # against the typical paint brightness.
     detail = np.clip(lum[paint] / base, 0.35, 1.8)[..., None]
@@ -172,7 +178,7 @@ def extract(archive, names, out):
     return src
 
 
-def render_card(path):
+def render_card(path, distance=1.0):
     scene = bpy.context.scene
     scene.render.engine = "BLENDER_WORKBENCH"
     sh = scene.display.shading
@@ -191,7 +197,7 @@ def render_card(path):
     scene.collection.objects.link(cam)
     scene.camera = cam
     cam.data.lens = 40
-    cam.location = c + Vector((5.4, 6.6, 3.1)) * (max(hi - lo) / 6.76)
+    cam.location = c + Vector((5.4, 6.6, 3.1)) * (distance * max(hi - lo) / 6.76)
     cam.rotation_euler = (c - cam.location).to_track_quat("-Z", "Y").to_euler()
     os.makedirs(os.path.dirname(path), exist_ok=True)
     scene.render.filepath = path
@@ -199,10 +205,14 @@ def render_card(path):
     bpy.data.objects.remove(cam)
 
 
-def build(stem, archive, sources, boxes, out, paint_of, brightness=None, metal=1.0):
-    """archive: zip under the Modding Assets (nation/Canon.zip); sources: (path in it, suffix)."""
+def build(stem, archive, sources, boxes, out, paint_of, brightness=None, metal=1.0, painter=None, arrange=None):
+    """archive: zip under the Modding Assets (nation/Canon.zip); sources: (path in it, suffix).
+    boxes: the crew positions file of a towed gun, or None. painter(image, objects, target)
+    replaces repaint() for models that need their own. Track textures are copied unchanged.
+    arrange(objects by name, node order) may rebuild the nodes and returns the new order. An
+    absolute archive path is used as it is (Steel Division 2 Modding Assets)."""
     os.makedirs(out, exist_ok=True)
-    src = extract(os.path.join(ASSETS, archive), [s for s, _ in sources] + [boxes], out)
+    src = extract(os.path.join(ASSETS, archive), [s for s, _ in sources] + ([boxes] if boxes else []), out)
     for source, suffix in sources:
         bpy.ops.wm.read_factory_settings(use_empty=True)
         created, order, materials, problems = IMP.import_file(os.path.join(src, *source.split("/")) + ".Ase2NdfBin")
@@ -225,9 +235,13 @@ def build(stem, archive, sources, boxes, out, paint_of, brightness=None, metal=1
                 new_name = stem + suffix + tail + ".png"
                 renamed[key] = new_name
                 target = os.path.join(out, new_name)
-                if key == "diffuse":
+                if key == "diffuse" and "_tracks" not in old:
                     image = next(i for i in bpy.data.images if os.path.basename(i.filepath) == old)
-                    new = repaint(image, meshes, target, paint_of, brightness, metal)
+                    users = [o for o in meshes if mat.name in o.data.materials]
+                    if painter:
+                        new = painter(image, users, target)
+                    else:
+                        new = repaint(image, users, target, paint_of, brightness, metal)
                     for node in mat.node_tree.nodes:
                         if node.type == "TEX_IMAGE" and node.image == image:
                             node.image = bpy.data.images.load(target)
@@ -239,6 +253,9 @@ def build(stem, archive, sources, boxes, out, paint_of, brightness=None, metal=1
                             image.filepath = target
             for key, name in renamed.items():
                 mat["eug_" + key] = name
+        if arrange:
+            order = arrange(created, order)
+            meshes = [o for o in bpy.context.scene.objects if o.type == "MESH"]
         # The game's animations address the nodes in this order.
         bpy.context.scene["eug_node_order"] = ",".join(order)
         bpy.context.preferences.filepaths.save_version = 0
@@ -247,6 +264,8 @@ def build(stem, archive, sources, boxes, out, paint_of, brightness=None, metal=1
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, stem + suffix + ".blend"))
         tris = sum(len(o.data.polygons) for o in meshes)
         print("BUILT", stem + suffix, "nodes", len(order), "triangles", tris)
+    if not boxes:
+        return
     bpy.ops.wm.read_factory_settings(use_empty=True)
     created, order, _, _ = IMP.import_file(os.path.join(src, *boxes.split("/")) + ".Ase2NdfBin")
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, "Boites_" + stem + ".blend"))

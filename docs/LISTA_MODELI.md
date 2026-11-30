@@ -37,8 +37,13 @@ Wszystkie modele mają wersje High, Mid i Low, tekstury i eksport wtyczką bez b
 | Ciężarówka Polski Fiat 621L z plandeką i bez | `PF621L`, `PF621L_OPEN` | Opel Blitz | 5296 / 2712 / 1124 (bez plandeki 5064 / 2684 / 1104) | [MODEL_PF621](MODEL_PF621.md) |
 | Ciągnik gąsienicowy C2P | `C2P` | Loyd Carrier (podwozie z naszej TKS) | 9376 / 1840 / 604 | [MODEL_C2P](MODEL_C2P.md) |
 | Armata plot 40 mm wz. 36 (Bofors) | `B40WZ36` + `Boites_B40WZ36`, generowany z modelu gry do `build/` | Bofors 40 mm z gry (przemalowany) | 6766 / 1703 / 595 | [MODEL_B40WZ36](MODEL_B40WZ36.md) |
+| Polski Fiat 508 Łazik z rkm wz. 28 | `LAZIK`, generowany ze Steel Division 2 do `build/` | Fiat 508 z SD2 (przemalowany), jednostka jak Jeep | 8483 / 3171 / 615 | [MODEL_LAZIK](MODEL_LAZIK.md) |
+| Moździerz 81 mm wz. 31 | `MOZ81` + `Boites_MOZ81`, generowany ze Steel Division 2 do `build/` | Brandt 81 mm z SD2, osie i animacje M1 81 mm | 2637 / 1183 / 316 | [MODEL_MOZ81](MODEL_MOZ81.md) |
+| Armata polowa 75 mm wz. 1897 | `ARM75` + `Boites_ARM75`, generowany z paczki SD2 Modding Assets do `build/` | M1897 z SD2 (przemalowany), osie i animacje sIG 33, broń FK 18 | 7496 / 3006 / 326 | [MODEL_ARM75](MODEL_ARM75.md) |
+| Renault R35 | `R35`, generowany z modelu gry do `build/` | zdobyczny R35 z gry (przemalowany), broń bez zmian | 5907 / 2027 / 614 | [MODEL_R35](MODEL_R35.md) |
+| PZL.43A | `PZL43A`, generowany ze Steel Division 2 do `build/` | PZL.43A z SD2 (przemalowany), broń jak Ju 87D | 11 032 / 3839 / 1048 | [MODEL_PZL43A](MODEL_PZL43A.md) |
 | Haubica 100 mm wz. 14/19 | `HOW100` + `Boites_HOW100`, generowana z modelu gry do `build/` | leFH 14/19(t) z gry (przemalowana) | 5862 / 1987 / 598 | [MODEL_HOW100](MODEL_HOW100.md) |
-| Armata ppanc 37 mm wz. 36 (Bofors) | `WZ36_BOFORS` + `Boites_WZ36_BOFORS` | M3 37 mm (osie i animacje) | 1780 / 1036 / 264 | [MODEL_WZ36](MODEL_WZ36.md) |
+| Armata ppanc 37 mm wz. 36 (Bofors) | `WZ36_BOFORS` + `Boites_WZ36_BOFORS`, od 30.11.2026 generowany ze Steel Division 2 do `build/` (własny model: 1780 / 1036 / 264) | Bofors z SD2, osie i animacje M3 37 mm | 8758 / 3768 / 296 | [MODEL_WZ36](MODEL_WZ36.md) |
 
 ## Piechota
 

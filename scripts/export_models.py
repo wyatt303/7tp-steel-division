@@ -22,9 +22,21 @@ MODELS = {
     "TP7_DW": ("7TP_dwuwiezowy_wz30", "POL/Char"),
     "TKS20": ("TKS20", "POL/Char"),
     "P11C": ("P11C", "POL/Avion"),  # with P11C_train (landing-gear points)
-    "WZ36_BOFORS": ("WZ36_BOFORS", "POL/Canon"),  # with Boites_WZ36_BOFORS (crew positions)
+    # 37 mm wz. 36 Bofors: made from Steel Division 2 by build_wz36_sd2.py (game data), with
+    # Boites_WZ36_BOFORS (crew positions). Our own earlier model stays in models/WZ36_BOFORS.
+    "WZ36_BOFORS": ("../build/generated/WZ36_BOFORS", "POL/Canon"),
     "PF621L": ("PF621L", "POL/Vehicule"),  # Polski Fiat 621L with the tilt (tractor of the wz. 36)
     "PF621L_OPEN": ("PF621L_OPEN", "POL/Vehicule"),  # without the tilt (tractor of the 40 mm wz. 36)
+    # Fiat 508 Lazik: made from Steel Division 2 by build_lazik.py (game data).
+    "LAZIK": ("../build/generated/LAZIK", "POL/Vehicule"),
+    # 81 mm wz. 31 mortar: made from Steel Division 2 by build_moz81.py (game data), with Boites_MOZ81.
+    "MOZ81": ("../build/generated/MOZ81", "POL/Canon"),
+    # 75 mm wz. 1897: made from the Steel Division 2 Modding Assets by build_arm75.py, with Boites_ARM75.
+    "ARM75": ("../build/generated/ARM75", "POL/Canon"),
+    # Renault R35: made from the game's captured one by build_r35.py (game data).
+    "R35": ("../build/generated/R35", "POL/Char"),
+    # PZL.43A: made from Steel Division 2 by build_pzl43.py (game data), with PZL43A_train.
+    "PZL43A": ("../build/generated/PZL43A", "POL/Avion"),
     "C2P": ("C2P", "POL/Vehicule"),  # C2P tracked tractor (tows the 40 mm wz. 36)
     # 40 mm wz. 36 Bofors: made from the game's Bofors by build_bofors40.py, kept in build/ (game data).
     "B40WZ36": ("../build/generated/B40WZ36", "POL/Canon"),  # with Boites_B40WZ36

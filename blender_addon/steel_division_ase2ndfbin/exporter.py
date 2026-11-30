@@ -55,7 +55,7 @@ def validate(objects):
                 if needed not in by_name:
                     errors.append("%s is missing for Tourelle_%s" % (needed, tag))
     for obj in objects:
-        if CANON.match(obj.name) and obj.type != "MESH":
+        if CANON.match(obj.name) and obj.type != "MESH" and "eug_helper_class" not in obj:
             errors.append("%s must be a mesh, not an empty" % obj.name)
         if obj.type != "MESH":
             continue

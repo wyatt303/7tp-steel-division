@@ -284,6 +284,146 @@ armor_rear = "Canon_Ultra_Lourd"
 armor_top = "Canon_Ultra_Lourd"
 ammo = { Ammo_Howz100_wz1419 = 50 }   # jak leFH 14/19(t)
 
+# Moździerz 81 mm wz. 31 (Stokes-Brandt na licencji). Model ze Steel Division 2
+# (scripts/build_moz81.py). Wszystko poza modelem z polskiego moździerza 3-calowego z gry, który
+# sam pokazuje amerykański moździerz 81 mm M1, też Brandta: dane, polska obsługa, animacje.
+[units.MOZ81_POL]
+model = "MOZ81"
+asset_folder = "POL/Canon"
+unit_base = "Mortier_3inch_POL"
+weapon_base = "Mortier_3inch_POL"
+layout = "gun"
+stocks = ["Ammo_Mozdzierz_wz31", "Ammo_Mozdzierz_wz31_SMOKE"]
+rts_texture = "Texture_RTS_H_Mortier_85mm"
+name = "MOZ81"
+alias = "81mm wz.31"
+price = 70                         # jak moździerze 81 mm w grze
+year = 1931
+speed_kmh = 12.5                   # obsługa niesie moździerz, jak w grze
+road_speed_kmh = 12.5
+strength = 5
+concealment = 2.5
+gun_traverse_deg = 15              # jak w grze
+armor_front = "Canon_Ultra_Lourd"  # jak moździerze w grze
+armor_sides = "Canon_Ultra_Lourd"
+armor_rear = "Canon_Ultra_Lourd"
+armor_top = "Canon_Ultra_Lourd"
+ammo = { Ammo_Mozdzierz_wz31 = 25, Ammo_Mozdzierz_wz31_SMOKE = 12 }   # jak w grze
+
+# 75 mm armata polowa wz. 1897 (Schneider), podstawowa armata artylerii lekkiej WP. Model z paczki
+# Steel Division 2 Modding Assets (scripts/build_arm75.py). Dane jednostki z polskiej 25-funtówki,
+# wygląd i animacje z niemieckiego sIG 33 (pojedynczy ogon, koła podobnej wielkości), a broń z
+# niemieckiej armaty polowej 7,5 cm FK 18: ogień pośredni i na wprost.
+[units.ARM75_POL]
+model = "ARM75"
+asset_folder = "POL/Canon"
+unit_base = "Canon_25pdr_POL"
+weapon_base = "Howz_sIG_33_150mm"
+fire_base = "Howz_FK18_75mm"       # broń i efekty strzału; sIG 33 w grze strzela tylko na wprost
+layout = "gun"
+depiction_replace = { "ModelFile_Servant_AT_GER" = "ModelFile_Servant_AT_POL" }   # polska obsługa
+stocks = ["Ammo_Armata75_wz1897"]  # ogień pośredni i bezpośredni mają wspólny zapas
+rts_texture = "Texture_RTS_H_Howz_FK18_75mm"
+transporter = "PF621L_POL"         # w WP zaprzęg konny; w grze ciągnie ją Fiat 621L
+name = "ARM75"
+alias = "75mm wz.1897"
+price = 70                         # FK 18 w grze: 80
+year = 1919
+speed_kmh = 10
+road_speed_kmh = 10
+strength = 6                       # jak FK 18
+concealment = 1.5
+gun_traverse_deg = 15              # jak armaty w grze; prawdziwa miała 6°
+armor_front = "Canon_Ultra_Lourd"
+armor_sides = "Canon_Ultra_Lourd"
+armor_rear = "Canon_Ultra_Lourd"
+armor_top = "Canon_Ultra_Lourd"
+ammo = { Ammo_Armata75_wz1897 = 60 }   # jak FK 18
+
+# Polski Fiat 508 Łazik z rkm wz. 28. Model ze Steel Division 2 (scripts/build_lazik.py czyta go
+# z zainstalowanej gry, wynik w build/), przemalowany w kamuflaż z 1936 r. Dane, broń i ruch kół
+# z polskiego Jeepa z karabinem (Jeep_MMG_POL). Bez figurki strzelca, model SD2 jej nie ma.
+[units.LAZIK_POL]
+model = "LAZIK"
+asset_folder = "POL/Vehicule"
+unit_base = "Jeep_MMG_POL"
+weapon_base = "Jeep_MMG_POL"
+layout = "vehicle"
+no_gunner = true
+depiction_replace = { " + [ SubDepictionTireur_VehiculeIK_POL(TurretIndex='1') ]" = "" }
+replace_ammo = { Ammo_M1919_7_62mm_vehicule = "Ammo_rkm_wz28_vehicule" }
+stocks = ["Ammo_rkm_wz28_vehicule"]
+rts_texture = "Texture_RTS_H_Jeep_MMG"
+name = "LAZIK"
+alias = "Fiat 508 Lazik"
+price = 15                         # jak Jeep z karabinem
+year = 1938
+speed_kmh = 25                     # Jeep z gry: 27 / 105 km/h
+road_speed_kmh = 80                # jak w SD2
+strength = 4
+concealment = 2.5
+optics = 120                       # lepsza niż u Jeepa (80), gorsza niż u TKS-a zwiadowczego (200)
+armor_front = "Vehicule"
+armor_sides = "Vehicule"
+armor_rear = "Vehicule"
+armor_top = "Toit"
+ammo = { Ammo_rkm_wz28_vehicule = 1020 }   # SD2: 1050
+
+# Renault R35 (21 Batalion Czołgów Lekkich; 50 czołgów przyszło z Francji w lipcu 1939 r.).
+# Dane jednostki z polskiego Cromwella, broń, zapas amunicji i wygląd w bitwie bez zmian z
+# niemieckiego zdobycznego R35 z gry (armata 37 mm SA 18 i km Reibel, czyli uzbrojenie fabryczne).
+# Model robi scripts/build_r35.py z modelu gry przy instalacji.
+[units.R35_POL]
+model = "R35"
+asset_folder = "POL/Char"
+unit_base = "Cromwell_V_POL"
+weapon_base = "R35_GER"
+layout = "vehicle"                 # broń bazy bez zmian; bez "stocks" zostaje też jej zapas (51 + 51 nabojów, 2100 do km)
+name = "R35POL"
+alias = "Renault R35"
+price = 40                         # jak R35 w grze
+year = 1939
+speed_kmh = 15                     # jak R35 w grze: 15 / 50 km/h
+road_speed_kmh = 50
+strength = 8
+concealment = 1.5
+armor_front = 5                    # jak R35 w grze (pancerz 40 mm)
+armor_sides = 4
+armor_rear = 4
+armor_top = "Toit_Lourd"
+optics = 60                        # jak R35 w grze (załoga dwuosobowa)
+
+# Lekki bombowiec PZL.43A (eksportowy Karaś z silnikiem Gnome-Rhône; we wrześniu 1939 r. kilka
+# samolotów z zamówienia bułgarskiego latało w 41 Eskadrze). Model ze Steel Division 2, robi go
+# scripts/build_pzl43.py przy instalacji. Dane jednostki z polskiego Hurricane'a z bombami, broń
+# i wygląd w locie z Ju 87D z czterema bombami 50 kg. W SD44 karabin pod kadłubem nie strzela.
+[units.PZL43A_POL]
+model = "PZL43A"
+asset_folder = "POL/Avion"
+unit_base = "Hurricane_110_POL"
+weapon_base = "Ju_87_D_Stuka"
+layout = "aircraft"
+bombs = true                       # bomby widoczne pod skrzydłem
+no_dogfight = true                 # bombowiec: bez walki powietrznej i bez szukania celów w powietrzu
+train_model = true
+stocks = ["Ammo_km_wz36_x2_AirSol", "Ammo_km_wz37_tourelle", "Ammo_Bomba_50kg_x4"]
+replace_ammo = { Ammo_MG17_7_92mm_x2_JU87_AirSol = "Ammo_km_wz36_x2_AirSol", Ammo_MG17_7_92mm_AirAir_tourelle = "Ammo_km_wz37_tourelle", Ammo_Bombe_SC_50kg_x4 = "Ammo_Bomba_50kg_x4" }
+# Trójłopatowe śmigło o promieniu 1,76 m (Ju 87: 350). Trzeci członek załogi w grze jest tylko brytyjski.
+depiction_replace = { "PaleLength = 350" = "PaleLength = 357", "DepictionSubDepiction_Pilote_GER" = "DepictionSubDepiction_Pilote_POL", "DepictionSubDepiction_Pilote2_GER" = "DepictionSubDepiction_Pilote2_POL + DepictionSubDepiction_Pilote3_UK" }
+tag_replace = { OnProduction_Chasseur_Bombardier = "OnProduction_Avion_Assaut", '"Chasseur_Bombardier"' = '"Avion_Assaut"' }
+name = "PZL43A"
+alias = "PZL.43A"
+price = 90                         # Ju 87D z czterema bombami 50 kg: 100
+year = 1939
+air_speed = 670                    # 365 km/h; Ju 87D: 700, P.11c (390 km/h): 720
+air_combat_speed = 440
+strength = 6                       # jak w SD2; Ju 87D 7
+armor_front = "Avion_Lourd"
+armor_sides = "Avion"
+armor_rear = "Avion"
+armor_top = "Avion"
+ammo = { Ammo_km_wz36_x2_AirSol = 800, Ammo_km_wz37_tourelle = 400, Ammo_Bomba_50kg_x4 = 4 }   # jak Ju 87D
+
 # ---------------------------------------------------------------------------------------------
 # Amunicja (broń). Wspólna dla wszystkich jednostek, które jej używają.
 # W oknie jednostki gra pokazuje:
@@ -356,6 +496,21 @@ copy_of = "Ammo_Howz_leFH_14_19_100mm_Direct"
 name = "Howz100"
 rounds_per_salvo = 1
 
+# Rkm wz. 28 (polski BAR na 7,92 mm) na Łaziku: kopia karabinu z Jeepa, krótsze serie i mniejsza
+# celność. Szybkostrzelność w oknie gry: 60 * 60 / (5 + 14 * 1) = 189 strz./min (szacunek).
+[ammo.Ammo_rkm_wz28_vehicule]
+copy_of = "Ammo_M1919_7_62mm_vehicule"
+only_by_replace_ammo = true          # ten sam wzór ma ckm wz. 30; tę broń mają tylko jednostki z replace_ammo
+name = "RkmWz28"
+caliber = "7_92mm"
+accuracy = 4
+accuracy_moving = 2
+range_m = 600
+rounds_per_salvo = 60                # trzy magazynki po 20
+shots_per_salvo = 15
+seconds_between_shots = 1.0
+seconds_between_salvos = 5.0
+
 [ammo.Ammo_ckm_wz30_vehicule]
 copy_of = "Ammo_M1919_7_62mm_vehicule"
 name = "CkmWz30"
@@ -413,6 +568,44 @@ rounds_per_salvo = 35
 name = "KmWz33"
 caliber = "7_92mm"
 
+# Moździerz 81 mm wz. 31: granaty odłamkowe i dymne, wszystkie wartości jak w moździerzu 3-calowym z gry.
+[ammo.Ammo_Mozdzierz_wz31]
+copy_of = "Ammo_Mortier_3inch_81mm"
+name = "Mozdz81"
+rounds_per_salvo = 1
+
+[ammo.Ammo_Mozdzierz_wz31_SMOKE]
+copy_of = "Ammo_Mortier_3inch_81mm_SMOKE"
+name = "Mozdz81"
+rounds_per_salvo = 1
+
+# Armata 75 mm wz. 1897: wszystkie wartości jak w 7,5 cm FK 18 z gry.
+[ammo.Ammo_Armata75_wz1897]
+copy_of = "Ammo_Howz_FK18_75mm"
+name = "Armata75"
+rounds_per_salvo = 1
+
+[ammo.Ammo_Armata75_wz1897_Direct]
+copy_of = "Ammo_Howz_FK18_75mm_Direct"
+name = "Armata75"
+rounds_per_salvo = 1
+
+# PZL.43A: kopie broni Ju 87D z polskimi nazwami; reszta pól jak w grze.
+[ammo.Ammo_km_wz36_x2_AirSol]
+copy_of = "Ammo_MG17_7_92mm_x2_JU87_AirSol"
+rounds_per_salvo = 20
+name = "KmWz36"
+
+[ammo.Ammo_km_wz37_tourelle]
+copy_of = "Ammo_MG17_7_92mm_AirAir_tourelle"
+rounds_per_salvo = 20
+name = "KmWz37"
+
+[ammo.Ammo_Bomba_50kg_x4]
+copy_of = "Ammo_Bombe_SC_50kg_x4"
+rounds_per_salvo = 4
+name = "Bomba50"
+
 # ---------------------------------------------------------------------------------------------
 # Napisy widoczne w grze (token = tekst). Tokeny mają najwyżej 10 znaków.
 # ---------------------------------------------------------------------------------------------
@@ -434,6 +627,17 @@ PF621LO = "Polski Fiat 621L"
 C2P = "C2P tractor"
 B40WZ36 = "40mm wz.36 Bofors"
 Bofors40 = "40mm Bofors wz.36"
+LAZIK = "Fiat 508 Łazik"
+RkmWz28 = "7.92mm rkm wz.28"
+R35POL = "Renault R35"
+MOZ81 = "81mm wz.31 mortar"
+Mozdz81 = "81mm wz.31 Stokes-Brandt"
+ARM75 = "75mm wz.1897 field gun"
+Armata75 = "75mm Schneider wz.1897"
+PZL43A = "PZL.43A"
+KmWz36 = "7.92mm km wz.36"
+KmWz37 = "7.92mm km wz.37"
+Bomba50 = "50kg bomb"
 HOW100 = "100mm wz.14/19 howitzer"
 Howz100 = "100mm Škoda wz.14/19"
 TP7DivName = "Warszawska Bryg. Panc-Mot"

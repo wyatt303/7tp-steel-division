@@ -87,10 +87,16 @@ Step 'Tworzenie nowego moda (CreateNewMod.bat)'
 & cmd /c "cd /d `"$Mods`" && .\CreateNewMod.bat `"$ModName`"" | ForEach-Object { Write-Host "   $_" }
 if (-not (Test-Path (Join-Path $ModDir 'GenerateMod.bat'))) { Fail 'CreateNewMod.bat nie utworzyl moda.' }
 
-Step 'Modele z danych gry (Bofors 40 mm wz. 36, haubica 100 mm)'
+Step 'Modele z danych gry (Bofors 40 mm wz. 36, haubica 100 mm, armata 75 mm, mozdzierz 81 mm, R35, Bofors 37 mm, Lazik, PZL.43A)'
 # Built from the game's Modding Assets on every install; the result stays in build\ (game data).
 Invoke-Blender 'build_bofors40.py' 'BOFORS40_DONE' @((Join-Path $Project 'build\generated\B40WZ36'))
 Invoke-Blender 'build_how100.py' 'HOW100_DONE' @((Join-Path $Project 'build\generated\HOW100'))
+Invoke-Blender 'build_arm75.py' 'ARM75_DONE' @((Join-Path $Project 'build\generated\ARM75'))
+Invoke-Blender 'build_moz81.py' 'MOZ81_DONE' @((Join-Path $Project 'build\generated\MOZ81'))
+Invoke-Blender 'build_r35.py' 'R35_DONE' @((Join-Path $Project 'build\generated\R35'))
+Invoke-Blender 'build_wz36_sd2.py' 'WZ36_DONE' @((Join-Path $Project 'build\generated\WZ36_BOFORS'))
+Invoke-Blender 'build_lazik.py' 'LAZIK_DONE' @((Join-Path $Project 'build\generated\LAZIK'))
+Invoke-Blender 'build_pzl43.py' 'PZL43_DONE' @((Join-Path $Project 'build\generated\PZL43A'))
 
 Step 'Eksport modeli wtyczka'
 Invoke-Blender 'export_models.py' 'EXPORT_DONE' @($Project, $ModDir)

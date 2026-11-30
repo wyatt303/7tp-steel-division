@@ -1,6 +1,24 @@
 # Armata przeciwpancerna 37 mm wz. 36 (Bofors)
 
-Folder: `models/WZ36_BOFORS`.
+Folder: `models/WZ36_BOFORS` (nasz własny model). **Od 30 listopada 2026 r. w grze jest model ze Steel Division 2**, zob. niżej; własny model zostaje w repozytorium, ale mod go nie używa.
+
+## Model ze Steel Division 2 (30 listopada 2026 r.)
+
+`scripts/build_wz36_sd2.py` czyta polskiego Boforsa z zainstalowanego SD2 (`POL/Canon/Canon_Bofors_37mmAT_POL`: High, Mid, Low i pozycje obsługi) i zapisuje go pod tą samą nazwą `WZ36_BOFORS` w `build/generated/WZ36_BOFORS`. Jednostka `WZ36_POL` się nie zmienia. **Do instalacji potrzebne jest Steel Division 2.** Wynik nie wchodzi do repozytorium.
+
+- **Malowanie** zostaje z SD2: jednolite oliwkowe, polskie.
+- **Osie węzłów i ich kolejność** są z M3 37 mm, jak w naszym modelu (tabela `PIVOTS` w `spec_wz36.py`), bo animacje M3 zapisują położenia węzłów. Części zostają na swoich miejscach; cała armata jest przesunięta o 7 cm do tyłu, żeby oś kół trafiła w oś M3.
+- **Skutek różnicy osi:** czopy lufy są 19 cm nad osią podniesienia M3, więc przy podnoszeniu lufa lekko się przesuwa. Tak samo było w naszym modelu.
+- **Obsługa** stoi w miejscach z SD2, między ogonami.
+- `Remorque_2` jest na końcu prawego ogona (w SD2 na lewym), jak w M3.
+
+| Wersja | Trójkąty | Tekstura |
+|---|---:|---:|
+| High | 8758 | 2048 × 2048 |
+| Mid | 3768 | 1024 × 1024 |
+| Low | 296 | 256 × 256 |
+
+Opis poniżej dotyczy naszego własnego modelu.
 
 ## Budowa jak w modelach z gry
 
