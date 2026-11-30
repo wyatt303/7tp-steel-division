@@ -80,6 +80,8 @@ PACKS = [  # name, unit, phase, experience (0-3), units in the pack, cards, fact
     # Renault FT: three old tanks per card, one card.
     ("Descriptor_Deck_Pack_POL_FT17", "FT17_POL", 0, 0, 3, 1, "Tank"),
     # Renault R35 of the 21st Light Tank Battalion: two tanks per card, two cards.
+    # Maxim wz. 1910 heavy machine gun: two guns per card, two cards.
+    ("Descriptor_Deck_Pack_POL_MAXIM", "MAXIM_POL", 0, 0, 2, 2, "Infanterie"),
     # 81 mm wz. 31 mortar: two mortars per card, carried by their crews, two cards.
     ("Descriptor_Deck_Pack_POL_MOZ81", "MOZ81_POL", 0, 0, 2, 2, "Art"),
     # 75 mm wz. 1897 field gun: two guns with Fiat tractors per card, two cards.

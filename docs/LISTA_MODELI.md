@@ -38,6 +38,7 @@ Wszystkie modele mają wersje High, Mid i Low, tekstury i eksport wtyczką bez b
 | Ciągnik gąsienicowy C2P | `C2P` | Loyd Carrier (podwozie z naszej TKS) | 9376 / 1840 / 604 | [MODEL_C2P](MODEL_C2P.md) |
 | Armata plot 40 mm wz. 36 (Bofors) | `B40WZ36` + `Boites_B40WZ36`, generowany z modelu gry do `build/` | Bofors 40 mm z gry (przemalowany) | 6766 / 1703 / 595 | [MODEL_B40WZ36](MODEL_B40WZ36.md) |
 | Polski Fiat 508 Łazik z rkm wz. 28 | `LAZIK`, generowany ze Steel Division 2 do `build/` | Fiat 508 z SD2 (przemalowany), jednostka jak Jeep | 8483 / 3171 / 615 | [MODEL_LAZIK](MODEL_LAZIK.md) |
+| Ckm Maxim wz. 1910 | `MAXIM` + `Boites_MAXIM`, generowany z paczki SD2 Modding Assets do `build/` | Maxim z SD2, osie i animacje Browninga M1919A3, broń Vickersa | 2354 / 839 / 284 | [MODEL_MAXIM](MODEL_MAXIM.md) |
 | Moździerz 81 mm wz. 31 | `MOZ81` + `Boites_MOZ81`, generowany ze Steel Division 2 do `build/` | Brandt 81 mm z SD2, osie i animacje M1 81 mm | 2637 / 1183 / 316 | [MODEL_MOZ81](MODEL_MOZ81.md) |
 | Armata polowa 75 mm wz. 1897 | `ARM75` + `Boites_ARM75`, generowany z paczki SD2 Modding Assets do `build/` | M1897 z SD2 (przemalowany), osie i animacje sIG 33, broń FK 18 | 7496 / 3006 / 326 | [MODEL_ARM75](MODEL_ARM75.md) |
 | Renault FT | `FT17`, generowany ze Steel Division 2 do `build/` | FT z SD2 (bez krzyży), broń R35 z gry | 9915 / 2225 / 1054 | [MODEL_FT17](MODEL_FT17.md) |

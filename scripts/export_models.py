@@ -29,6 +29,8 @@ MODELS = {
     "PF621L_OPEN": ("PF621L_OPEN", "POL/Vehicule"),  # without the tilt (tractor of the 40 mm wz. 36)
     # Fiat 508 Lazik: made from Steel Division 2 by build_lazik.py (game data).
     "LAZIK": ("../build/generated/LAZIK", "POL/Vehicule"),
+    # Maxim wz. 1910: made from the Steel Division 2 Modding Assets by build_maxim.py, with Boites_MAXIM.
+    "MAXIM": ("../build/generated/MAXIM", "POL/Canon"),
     # 81 mm wz. 31 mortar: made from Steel Division 2 by build_moz81.py (game data), with Boites_MOZ81.
     "MOZ81": ("../build/generated/MOZ81", "POL/Canon"),
     # 75 mm wz. 1897: made from the Steel Division 2 Modding Assets by build_arm75.py, with Boites_ARM75.

@@ -19,7 +19,7 @@ import zipfile
 
 import bpy
 import numpy as np
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import import_ase2ndfbin as IMP  # noqa: E402
@@ -167,6 +167,28 @@ def repaint(image, objects, target, paint_of, brightness=None, metal=1.0):
     new.save()
     print("REPAINTED", os.path.basename(target), w, h, "paint texels %.0f%%" % (100.0 * paint.sum() / max(covered.sum(), 1)))
     return new
+
+
+def keep_world(obj, parent):
+    world = obj.matrix_world.copy()
+    obj.parent = parent
+    bpy.context.view_layer.update()
+    obj.matrix_world = world
+    bpy.context.view_layer.update()
+
+
+def set_pivot(obj, position):
+    """Move the origin of a mesh without moving its geometry or its children."""
+    children = [(c, c.matrix_world.copy()) for c in obj.children]
+    move = obj.matrix_world.inverted() @ Vector(position)
+    obj.data.transform(Matrix.Translation(-move))
+    world = obj.matrix_world.copy()
+    world.translation = Vector(position)
+    obj.matrix_world = world
+    bpy.context.view_layer.update()
+    for child, matrix in children:
+        child.matrix_world = matrix
+    bpy.context.view_layer.update()
 
 
 def extract(archive, names, out):

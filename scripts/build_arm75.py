@@ -49,28 +49,6 @@ def teal_paint(rgb):
     return G.smooth(0.06, 0.16, green) * (mx > 0.06) * (mx < 0.8)
 
 
-def keep_world(obj, parent):
-    world = obj.matrix_world.copy()
-    obj.parent = parent
-    bpy.context.view_layer.update()
-    obj.matrix_world = world
-    bpy.context.view_layer.update()
-
-
-def set_pivot(obj, position):
-    """Move the origin of a mesh without moving its geometry or its children."""
-    children = [(c, c.matrix_world.copy()) for c in obj.children]
-    move = obj.matrix_world.inverted() @ Vector(position)
-    obj.data.transform(Matrix.Translation(-move))
-    world = obj.matrix_world.copy()
-    world.translation = Vector(position)
-    obj.matrix_world = world
-    bpy.context.view_layer.update()
-    for child, matrix in children:
-        child.matrix_world = matrix
-    bpy.context.view_layer.update()
-
-
 def arrange(objects, order):
     bpy.context.view_layer.update()
     for old, new in RENAMED.items():
@@ -79,7 +57,7 @@ def arrange(objects, order):
     chassis = objects["Chassis"]
     for name in INTO_CHASSIS:
         for child in list(objects[name].children):
-            keep_world(child, chassis)
+            G.keep_world(child, chassis)
     bpy.ops.object.select_all(action="DESELECT")
     for name in INTO_CHASSIS:
         objects.pop(name).select_set(True)
@@ -94,7 +72,7 @@ def arrange(objects, order):
             obj.location = obj.location + shift
     bpy.context.view_layer.update()
     for name in ("Chassis", "Roue_D1", "Roue_G1", "Axe_Canon_01", "Canon_01"):
-        set_pivot(objects[name], PIVOTS[name])
+        G.set_pivot(objects[name], PIVOTS[name])
     turret = bpy.data.objects.new("Tourelle_01", None)
     turret.empty_display_size = 0.05
     bpy.context.collection.objects.link(turret)

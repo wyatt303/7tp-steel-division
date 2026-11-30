@@ -26,7 +26,8 @@ CARDS = (("7TP_jednowiezowy_Bofors", "TP7_JW"), ("7TP_dwuwiezowy_wz30", "TP7_DW"
          ("../build/generated/B40WZ36", "B40WZ36"), ("../build/generated/HOW100", "HOW100"),
          ("../build/generated/LAZIK", "LAZIK"), ("../build/generated/PZL43A", "PZL43A"),
          ("../build/generated/R35", "R35"), ("../build/generated/ARM75", "ARM75"),
-         ("../build/generated/MOZ81", "MOZ81"), ("../build/generated/FT17", "FT17"))
+         ("../build/generated/MOZ81", "MOZ81"), ("../build/generated/FT17", "FT17"),
+         ("../build/generated/MAXIM", "MAXIM"))
 LUMA = np.array([0.299, 0.587, 0.114], np.float32)
 
 

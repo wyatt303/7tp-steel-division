@@ -284,6 +284,35 @@ armor_rear = "Canon_Ultra_Lourd"
 armor_top = "Canon_Ultra_Lourd"
 ammo = { Ammo_Howz100_wz1419 = 50 }   # jak leFH 14/19(t)
 
+# Ckm Maxim wz. 1910 na podstawie kołowej Sokołowa (w 1939 r. jeszcze w jednostkach rezerwowych,
+# przerobiony na nabój 7,92 mm jako wz. 1910/28). Model z paczki Steel Division 2 Modding Assets
+# (scripts/build_maxim.py). Dane jednostki i broń z polskiego Vickersa z gry, wygląd i animacje z
+# Browninga M1919A3 (niski karabin na ziemi, osie prawie jak w Maximie).
+[units.MAXIM_POL]
+model = "MAXIM"
+asset_folder = "POL/Canon"
+unit_base = "HMG_Vickers_POL"
+weapon_base = "MMG_M1919_FR"
+fire_base = "HMG_Vickers_POL"
+layout = "gun"
+depiction_replace = { "Modele_MMG_M1919_Rangers_US" = "Modele_MAXIM_POL", "ModelFile_Servant_AT_FR" = "ModelFile_Servant_AT_POL" }
+stocks = ["Ammo_ckm_wz1910"]       # daleki i bliski ogień mają wspólny zapas
+rts_texture = "Texture_RTS_H_HMG_M1917_Browning"
+name = "MAXIM"
+alias = "ckm wz.1910 Maxim"
+price = 20                         # jak Vickers w grze
+year = 1910
+speed_kmh = 15
+road_speed_kmh = 15
+strength = 4
+concealment = 4.0
+gun_traverse_deg = 120             # jak ckm-y w grze
+armor_front = "Infanterie_Lourd"
+armor_sides = "Infanterie_Lourd"
+armor_rear = "Infanterie_Lourd"
+armor_top = "Infanterie_Lourd"
+ammo = { Ammo_ckm_wz1910 = 2500 }  # 10 taśm po 250, jak Vickers w grze
+
 # Moździerz 81 mm wz. 31 (Stokes-Brandt na licencji). Model ze Steel Division 2
 # (scripts/build_moz81.py). Wszystko poza modelem z polskiego moździerza 3-calowego z gry, który
 # sam pokazuje amerykański moździerz 81 mm M1, też Brandta: dane, polska obsługa, animacje.
@@ -593,6 +622,19 @@ rounds_per_salvo = 35
 name = "KmWz33"
 caliber = "7_92mm"
 
+# Ckm Maxim wz. 1910: wszystkie wartości jak w Vickersie z gry, polska nazwa i kaliber.
+[ammo.Ammo_ckm_wz1910]
+copy_of = "Ammo_HMG_Vickers"
+name = "CkmWz1910"
+caliber = "7_92mm"
+rounds_per_salvo = 250
+
+[ammo.Ammo_ckm_wz1910_courte_portee]
+copy_of = "Ammo_HMG_Vickers_courte_portee"
+name = "CkmWz1910"
+caliber = "7_92mm"
+rounds_per_salvo = 250
+
 # Moździerz 81 mm wz. 31: granaty odłamkowe i dymne, wszystkie wartości jak w moździerzu 3-calowym z gry.
 [ammo.Ammo_Mozdzierz_wz31]
 copy_of = "Ammo_Mortier_3inch_81mm"
@@ -656,6 +698,8 @@ LAZIK = "Fiat 508 Łazik"
 RkmWz28 = "7.92mm rkm wz.28"
 R35POL = "Renault R35"
 FT17POL = "Renault FT"
+MAXIM = "ckm wz.1910 Maxim"
+CkmWz1910 = "7.92mm ckm wz.1910/28"
 MOZ81 = "81mm wz.31 mortar"
 Mozdz81 = "81mm wz.31 Stokes-Brandt"
 ARM75 = "75mm wz.1897 field gun"

@@ -82,6 +82,7 @@ Projekt leży w `D:\Mod\Wrzesien1939` (do 26 listopada 2026 r. `D:\Mod\7TP`). Mo
 - [Armata 37 mm wz. 36](docs/MODEL_WZ36.md)
 - [Armata przeciwlotnicza 40 mm wz. 36](docs/MODEL_B40WZ36.md)
 - [Haubica 100 mm wz. 14/19](docs/MODEL_HOW100.md)
+- [Ckm Maxim wz. 1910](docs/MODEL_MAXIM.md) (instalacja wymaga paczki Steel Division 2 Modding Assets)
 - [Moździerz 81 mm wz. 31](docs/MODEL_MOZ81.md) (instalacja wymaga Steel Division 2)
 - [Armata polowa 75 mm wz. 1897](docs/MODEL_ARM75.md) (instalacja wymaga paczki Steel Division 2 Modding Assets)
 - [Renault FT](docs/MODEL_FT17.md) (instalacja wymaga Steel Division 2)
