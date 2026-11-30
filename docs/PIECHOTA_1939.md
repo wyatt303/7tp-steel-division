@@ -62,6 +62,21 @@ Wpis `UR39_POL`: dwóch żołnierzy, zamiennik obsady PIAT-a z gry (`PIAT_POL`),
 - **W rękach** model niemieckiego PzB 39 z gry, podobny do Ura, ale nie ten sam. Efekt strzału jak z Mausera, bo gra nie ma efektu karabinu ppanc dla piechoty.
 - `salvos` w `units.toml` ustawia zapas wprost w seriach gry, w kolejności broni bazy.
 
+## Zwiadowcy 1939 (30 listopada 2026 r.)
+
+Wpis `ZWIAD39_POL`: dwuosobowy patrol z lornetkami, rozpoznanie battlegroupy. Dane, rola i animacje z polskich zmotoryzowanych zwiadowców z gry (`Scout_Small_POL`).
+
+| Co | Wartość |
+|---|---|
+| Broń | 2 × kb Mauser (w grze 2 × Sten), granaty |
+| Optyka, maskowanie | 300 i 8,0, jak zwiadowcy w grze |
+| Wytrzymałość | 2 |
+| Cena i paczka | 15 (jak w grze), zakładka rozpoznania, jeden patrol na kartę, 3 karty |
+| Transport | motocykl Sokół 1000 z wózkiem i rkm wz. 28 (`SOKOL_POL`), zob. [MODEL_SOKOL](MODEL_SOKOL.md) |
+
+- **Lornetki** nie są osobnym modelem: w grze rozpoznanie piechoty to wartość optyki i ikona roli, a figurki trzymają broń.
+- **Sokół** jest tylko transportem patrolu (cena 10, optyka 80 jak Jeep), nie osobną kartą rozpoznania. Po wysadzeniu zwiadowców zostaje jako pojazd z rkm-em.
+
 W plikach gry drużyna piechoty składa się z kilku części i wszystkie kopiuje `build_infantry` w `create_battlegroup.py`:
 
 - pliki figurek (`ModelFile_…` w `Gfx/Units/Common/Gfx_infanterie.ndf`); pole `figures` mówi, który nasz plik zastępuje którą figurkę bazy,

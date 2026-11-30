@@ -179,4 +179,4 @@ if ($NoActivate) {
 }
 
 Step 'Gotowe'
-Write-Host "   Uruchom gre. Battlegroupa: Warszawska Bryg. Panc-Mot / TOMASZOW 39 (alianci)."
+Write-Host "   Uruchom gre. Battlegroupa: Wojsko Polskie / Wrzesien '39 (alianci)."

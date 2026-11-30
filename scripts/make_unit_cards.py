@@ -22,7 +22,7 @@ import numpy as np
 ROOT, OUT = [os.path.abspath(p) for p in sys.argv[sys.argv.index("--") + 1:][:2]]
 os.makedirs(OUT, exist_ok=True)
 CARDS = (("../build/generated/TP7_JW", "TP7_JW"), ("../build/generated/TP7_DW", "TP7_DW"), ("TKS20", "TKS20"), ("P11C", "P11C"),
-         ("../build/generated/WZ36_BOFORS", "WZ36_BOFORS"), ("PF621L", "PF621L"), ("PF621L_OPEN", "PF621L_OPEN"), ("C2P", "C2P"),
+         ("../build/generated/WZ36_BOFORS", "WZ36_BOFORS"), ("PF621L", "PF621L"), ("PF621L_OPEN", "PF621L_OPEN"), ("C2P", "C2P"), ("SOKOL1000", "SOKOL1000"),
          ("../build/generated/B40WZ36", "B40WZ36"), ("../build/generated/HOW100", "HOW100"),
          ("../build/generated/LAZIK", "LAZIK"), ("../build/generated/LAZIKT", "LAZIKT"), ("../build/generated/PZL43A", "PZL43A"),
          ("../build/generated/R35", "R35"), ("../build/generated/ARM75", "ARM75"),

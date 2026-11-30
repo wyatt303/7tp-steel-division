@@ -34,7 +34,7 @@ Opcje:
 2. Jeśli mod już istnieje, po potwierdzeniu przenosi go w całości do `build\mod_backup\<data>_<nazwa>`.
 3. Tworzy nowy mod skryptem gry `CreateNewMod.bat`.
 4. Eksportuje modele z `models\` naszą wtyczką (`scripts\export_models.py`), na razie oba 7TP.
-5. Dodaje jednostki, broń, paczki i battlegroupę „TOMASZÓW 39” (`scripts\create_battlegroup.py`).
+5. Dodaje jednostki, broń, paczki i battlegroupę „Wojsko Polskie” (podpis „Wrzesień '39”) (`scripts\create_battlegroup.py`).
 6. Robi karty jednostek, portret i emblemat (`scripts\make_unit_cards.py`) oraz ikony i obrazki broni (`scripts\make_unit_icons.py`, `scripts\patch_unit_icons.py`). Potem zastępuje je Twoimi grafikami z folderu [`graphic\`](../graphic/README.md), jeśli tam są (`scripts\apply_graphics.py`).
 7. Uruchamia `GenerateMod.bat`. To trwa kilka minut.
 8. Włącza mod: w `Saved Games\EugenSystems\SteelDivision\mod\Config.ini` ustawia `ActivatedMods = Mod_Wrzesien1939|`. Kopia poprzedniego pliku trafia do `build\mod_backup`. Inne mody zostają wyłączone, bo naraz powinien działać jeden.
@@ -51,4 +51,4 @@ powershell -ExecutionPolicy Bypass -File D:\Mod\Wrzesien1939\zainstaluj_mod.ps1 
 
 ## Czego mod jeszcze nie zawiera
 
-Pozostałe modele z `models\` (tankietki, samochody pancerne, samoloty, Sokół, Fiat bez plandeki) oraz piechota z 1939 r. nie są jeszcze jednostkami w battlegroupie. Gdy powstaną dla nich wpisy w `create_battlegroup.py`, trzeba je też dopisać do listy `MODELS` w `scripts\export_models.py`.
+Pozostałe modele z `models\` (tankietki, samochody pancerne, samoloty) nie są jeszcze jednostkami w battlegroupie. Gdy powstaną dla nich wpisy w `create_battlegroup.py`, trzeba je też dopisać do listy `MODELS` w `scripts\export_models.py`.

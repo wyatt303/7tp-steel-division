@@ -27,12 +27,12 @@ Wpis `HOW100_POL` w `data/units.toml`, układ `gun`.
 | Amunicja | `Ammo_Howz100_wz1419` (pośredni) i `_Direct` (na wprost): kopie leFH 14/19(t), zapas 50 pocisków |
 | Zasięg | 1600 m pośrednio, 1000 m na wprost, 320 m najmniej (wartości z gry w przeliczeniu na okno jednostki) |
 | Wytrzymałość, pancerz, cena | 8, `Canon_Ultra_Lourd`, 80, jak leFH 14/19(t) |
-| Paczka | zakładka artylerii, faza A, dwie haubice z ciągnikami Fiat 621L na kartę, 2 karty |
+| Paczka | zakładka artylerii, faza A, dwie haubice z ciągnikami C2P na kartę (do 30 listopada 2026 r. Fiat 621L), 2 karty |
 
 Podgląd w edytorze talii działa (model, Fiat, panel jednostki). Strzelanie, rozkładanie i holowanie w bitwie nie były sprawdzane.
 
 ## Do sprawdzenia w źródłach
 
-- Historyczny ciągnik: wz. 14/19 była głównie konna. Fiat 621L jest zastępstwem.
+- Historyczny ciągnik: wz. 14/19 była głównie konna. Ciągnik C2P jest zastępstwem.
 - Kąt ostrzału poziomego 15° jest z gry; prawdziwy był węższy.
 - Rok produkcji 1928 jest orientacyjny.

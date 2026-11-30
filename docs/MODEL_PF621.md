@@ -68,6 +68,8 @@ Wszystkie sześć plików przechodzi eksport wtyczką. Wtyczka zgłasza tylko br
 
 Wariant z plandeką jest jednostką `PF621L_POL` w `data/units.toml`, z układem `truck` w `scripts/create_battlegroup.py`. Wariant bez plandeki to jednostka `PF621LO_POL` z tymi samymi danymi; ciągnie armatę przeciwlotniczą 40 mm wz. 36.
 
+Trzecia jednostka na modelu z plandeką to ciężarówka zaopatrzeniowa `PF621LZ_POL` (30 listopada 2026 r.): dane z polskiego Bedforda zaopatrzeniowego z gry (`Truck_Bedford_Supply_POL`, zapas 10000, cena 50), prędkości jak nasz Fiat. Paczki w zakładce wsparcia jak Bedforda: faza A 1 wóz × 2 karty, faza B 2 × 3, faza C 3 × 3. Wygląda tak samo jak Fiat transportowy; odróżnia ją znaczek zaopatrzenia nad jednostką.
+
 | Co | Skąd |
 |---|---|
 | Dane jednostki: polskie głosy i flaga, przewóz piechoty, holowanie armat (`Armes_tractees`), 3 miejsca | polski Bedford QLD z gry (`Truck_Bedford_POL`) |

@@ -77,6 +77,12 @@ PACKS = [  # name, unit, phase, experience (0-3), units in the pack, cards, fact
     # Polski Fiat 508 Lazik with the rkm wz. 28: two cars per card, reconnaissance tab.
     ("Descriptor_Deck_Pack_POL_LAZIK", "LAZIK_POL", 0, 0, 2, 2, "Reco"),
     # PZL.43A light bomber: one aircraft per card, two cards.
+    # Polski Fiat 621L supply trucks, in the phases and numbers of the game's Bedford supply packs.
+    ("Descriptor_Deck_Pack_POL_PF621LZ_A", "PF621LZ_POL", 0, 0, 1, 2, "Support"),
+    ("Descriptor_Deck_Pack_POL_PF621LZ_B", "PF621LZ_POL", 1, 0, 2, 3, "Support"),
+    ("Descriptor_Deck_Pack_POL_PF621LZ_C", "PF621LZ_POL", 2, 0, 3, 3, "Support"),
+    # Scouts of 1939 on Sokol 1000 motorcycles: one patrol per card, three cards.
+    ("Descriptor_Deck_Pack_POL_ZWIAD39", "ZWIAD39_POL", 0, 1, 1, 3, "Reco"),
     # Anti-tank rifle wz. 35 teams: two teams per card, three cards.
     ("Descriptor_Deck_Pack_POL_UR39", "UR39_POL", 0, 0, 2, 3, "AT"),
     # Riflemen of September 1939: two squads per card, three cards.

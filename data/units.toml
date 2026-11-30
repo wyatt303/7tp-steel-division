@@ -177,6 +177,30 @@ armor_sides = "Vehicule"
 armor_rear = "Vehicule"
 armor_top = "Toit"
 
+# Polski Fiat 621L zaopatrzeniowy: ciężarówka z amunicją i paliwem. Dane jednostki (zapas 10000,
+# uzupełnianie innych jednostek, polskie głosy) z polskiego Bedforda zaopatrzeniowego z gry
+# (Truck_Bedford_Supply_POL); model i wygląd jak nasz Fiat z plandeką.
+[units.PF621LZ_POL]
+model = "PF621L"
+asset_folder = "POL/Vehicule"
+unit_base = "Truck_Bedford_Supply_POL"
+weapon_base = "Opel_Blitz"
+layout = "truck"
+depiction_replace = { "DepictionSubDepiction_Driver_GER" = "DepictionSubDepiction_Driver_POL" }
+rts_texture = "Texture_RTS_H_Truck_GMC_Supply"   # znaczek zaopatrzenia jak u Bedforda
+name = "PF621LZ"
+alias = "Polski Fiat 621L zaopatrzenie"
+price = 50                         # jak Bedford zaopatrzeniowy
+year = 1935
+speed_kmh = 18                     # jak Fiat z plandeką
+road_speed_kmh = 55
+strength = 6
+concealment = 1.5
+armor_front = "Vehicule"
+armor_sides = "Vehicule"
+armor_rear = "Vehicule"
+armor_top = "Toit"
+
 # Polski Fiat 621L bez plandeki, z otwartą skrzynią: ciągnik armaty przeciwlotniczej 40 mm wz. 36.
 # Wszystko jak w wersji z plandeką, inny tylko model.
 [units.PF621LO_POL]
@@ -268,7 +292,7 @@ depiction_replace = { "ModelFile_Servant_AT_GER" = "ModelFile_Servant_AT_POL" } 
 tag_replace = { "Arti_Portee_Longue" = "Arti_Portee_Moyenne" }   # zasięg leFH, nie 25-funtówki
 stocks = ["Ammo_Howz100_wz1419"]   # ogień pośredni i bezpośredni mają wspólny zapas, jak w grze
 rts_texture = "Texture_RTS_H_Howz_leFH_14_19_100mm"
-transporter = "PF621L_POL"         # w WP głównie zaprzęg konny; w grze ciągnie ją Fiat 621L
+transporter = "C2P_POL"            # w WP głównie zaprzęg konny; w grze ciągnie ją ciągnik C2P
 name = "HOW100"
 alias = "100mm wz.14/19"
 price = 80                         # jak leFH 14/19(t) w grze
@@ -448,6 +472,65 @@ road_speed_kmh = 17.5
 strength = 10                      # liczba żołnierzy
 concealment = 4.0
 optics = 120
+armor_front = "Infanterie_Lourd"
+armor_sides = "Infanterie_Lourd"
+armor_rear = "Infanterie_Lourd"
+armor_top = "Infanterie_Lourd"
+
+# Motocykl Sokół 1000 z wózkiem i rkm wz. 28: transport zwiadowców. Nasz własny model
+# (models/SOKOL1000), zbudowany w układzie węzłów BMW R75 z gry, więc wygląd w bitwie (koła, skręt,
+# dźwięk, obrót rkm-u) jest z R75. Dane jednostki z polskiego Jeepa z karabinem; przewozi piechotę
+# zamiast załóg ("Crew" -> "Infanterie"). Bez figurki strzelca (w grze jest tylko niemiecka).
+[units.SOKOL_POL]
+model = "SOKOL1000"
+asset_folder = "POL/Vehicule"
+unit_base = "Jeep_MMG_POL"
+weapon_base = "BMW_R75"
+layout = "vehicle"
+no_gunner = true
+depiction_replace = { "SubDepictions = DepictionSubDepiction_Tireur_Moto_GER" = "" }
+tag_replace = { '"Crew",' = '"Infanterie",' }
+replace_ammo = { Ammo_MG34_Vehicule = "Ammo_rkm_wz28_vehicule" }
+stocks = ["Ammo_rkm_wz28_vehicule"]
+rts_texture = "Texture_RTS_H_BMW_R75"
+name = "SOKOL"
+alias = "Sokol 1000"
+price = 10                         # Jeep z karabinem 15, BMW R75 w grze 30 (rozpoznanie)
+year = 1933
+speed_kmh = 25                     # BMW R75 w grze: 25 / 100 km/h
+road_speed_kmh = 90
+strength = 3                       # R75 i Jeep: 4
+concealment = 2.5
+optics = 80                        # jak Jeep; rozpoznaje patrol, nie motocykl
+armor_front = "Vehicule"
+armor_sides = "Vehicule"
+armor_rear = "Vehicule"
+armor_top = "Toit"
+ammo = { Ammo_rkm_wz28_vehicule = 600 }
+
+# Zwiadowcy z września 1939 r.: dwuosobowy patrol z lornetkami na motocyklu Sokół 1000. Wszystko z
+# polskich zmotoryzowanych zwiadowców z gry (Scout_Small_POL): rola rozpoznania, optyka, maskowanie.
+# Figurki przemalowane na 1939 r., Mausery zamiast Stenów.
+[units.ZWIAD39_POL]
+model = "POL39"
+asset_folder = "POL/Infanterie"
+unit_base = "Scout_Small_POL"
+weapon_base = "Scout_Small_POL"
+layout = "infantry"
+transporter = "SOKOL_POL"
+figures = { "" = "POL39_Rifle_2", "_Secondary" = "POL39_Rifle" }
+replace_ammo = { Ammo_Sten_x2 = "Ammo_kb_wz98_x2" }
+depiction_replace = { "Gfx_Sten(" = "Gfx_Kar98k(" }
+replace_fx = { "FXInfantryWeapon_Sten_x2" = "FXInfantryWeapon_Kar98_x2", "SFXWeapon_Sten_x2" = "SFXWeapon_Kar98_x2" }
+name = "ZWIAD39"
+alias = "ZWIADOWCY 1939"
+price = 15                         # jak w grze
+year = 1939
+speed_kmh = 17.5
+road_speed_kmh = 17.5
+strength = 2                       # liczba żołnierzy
+concealment = 8.0
+optics = 300                       # jak zwiadowcy w grze
 armor_front = "Infanterie_Lourd"
 armor_sides = "Infanterie_Lourd"
 armor_rear = "Infanterie_Lourd"
@@ -813,6 +896,7 @@ WZ36 = "37mm wz.36 Bofors"
 Bofors36 = "37mm Bofors wz.36"
 PF621L = "Polski Fiat 621L"
 PF621LO = "Polski Fiat 621L"
+PF621LZ = "Fiat 621L zaopatrzenie"
 C2P = "C2P tractor"
 B40WZ36 = "40mm wz.36 Bofors"
 Bofors40 = "40mm Bofors wz.36"
@@ -822,6 +906,8 @@ R35POL = "Renault R35"
 FT17POL = "Renault FT"
 STRZ39 = "Strzelcy 1939"
 UR39 = "kb ppanc wz.35 Ur"
+ZWIAD39 = "Zwiadowcy 1939"
+SOKOL = "Sokół 1000"
 LAZIKT = "Fiat 508 Łazik"
 KbUr = "7.92mm kb ppanc wz.35"
 KbWz98 = "7.92mm kb wz.98a"
@@ -837,9 +923,9 @@ KmWz37 = "7.92mm km wz.37"
 Bomba50 = "50kg bomb"
 HOW100 = "100mm wz.14/19 howitzer"
 Howz100 = "100mm Škoda wz.14/19"
-TP7DivName = "Warszawska Bryg. Panc-Mot"
-TP7DivNick = "39"
-TP7DivDesc = "Polish armoured group at the First Battle of Tomaszów Lubelski, 17-20 September 1939."
+TP7DivName = "Wojsko Polskie"
+TP7DivNick = "Wrzesień '39"
+TP7DivDesc = "The Polish Army of September 1939."
 # Podpowiedź do portretu: dowódca.
 TP7DivPT = "Col. Stefan Rowecki"
 TP7DivPB = "Commander of the Warsaw Armoured Motorized Brigade."

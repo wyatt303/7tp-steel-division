@@ -15,7 +15,7 @@ graphic\
 ├── weapons\
 │   └── CkmWz30.png     132 × 50   ckm wz. 30 (broń pokazywana sama, bez wieży)
 └── battlegroup\
-    ├── Emblem.png      256 × 256  emblemat battlegroupy
+    ├── Emblem.png      256 × 256  emblemat battlegroupy (orzeł wojskowy z rysunku battlegroup\zrodla\orzel.jpg, wycina go scripts\make_emblem.py)
     └── Portrait.png    410 × 505  portret dowódcy
 ```
 

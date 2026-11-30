@@ -42,6 +42,7 @@ Wszystkie modele mają wersje High, Mid i Low, tekstury i eksport wtyczką bez b
 | Ckm Maxim wz. 1910 | `MAXIM` + `Boites_MAXIM`, generowany z paczki SD2 Modding Assets do `build/` | Maxim z SD2, osie i animacje Browninga M1919A3, broń Vickersa | 2354 / 839 / 284 | [MODEL_MAXIM](MODEL_MAXIM.md) |
 | Moździerz 81 mm wz. 31 | `MOZ81` + `Boites_MOZ81`, generowany ze Steel Division 2 do `build/` | Brandt 81 mm z SD2, osie i animacje M1 81 mm | 2637 / 1183 / 316 | [MODEL_MOZ81](MODEL_MOZ81.md) |
 | Armata polowa 75 mm wz. 1897 | `ARM75` + `Boites_ARM75`, generowany z paczki SD2 Modding Assets do `build/` | M1897 z SD2 (przemalowany), osie i animacje sIG 33, broń FK 18 | 7496 / 3006 / 326 | [MODEL_ARM75](MODEL_ARM75.md) |
+| Zwiadowcy 1939 | figurki `POL39`, broń z gry (Kar 98k) | polscy zmotoryzowani zwiadowcy z gry | siatki gry | [PIECHOTA_1939](PIECHOTA_1939.md) |
 | Obsada kb ppanc wz. 35 „Ur” | figurki `POL39`, broń z gry (PzB 39) | obsada PIAT-a z gry | siatki gry | [PIECHOTA_1939](PIECHOTA_1939.md) |
 | Strzelcy 1939 | `POL39`, przemalowane figurki z gry w `build/` | polscy strzelcy z gry, broń Kar 98k i BAR | siatki gry | [PIECHOTA_1939](PIECHOTA_1939.md) |
 | Renault FT | `FT17`, generowany ze Steel Division 2 do `build/` | FT z SD2 (bez krzyży), broń R35 z gry | 9915 / 2225 / 1054 | [MODEL_FT17](MODEL_FT17.md) |

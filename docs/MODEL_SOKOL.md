@@ -64,3 +64,19 @@ $out = 'build\sokol'
 | Trójkąty Low | 1096 | 802 |
 
 Wszystkie trzy pliki przechodzą eksport wtyczką. Wtyczka zgłasza tylko brak gąsienic, co jest oczekiwane.
+
+## Jednostka w modzie (30 listopada 2026 r.)
+
+Wpis `SOKOL_POL` w `data/units.toml`: transport zwiadowców z 1939 r. (`ZWIAD39_POL`, zob. [PIECHOTA_1939](PIECHOTA_1939.md)). Nie ma własnej karty w battlegroupie.
+
+| Co | Wartość |
+|---|---|
+| Dane jednostki | polski Jeep z karabinem (`Jeep_MMG_POL`); przewozi piechotę zamiast załóg (`"Crew"` → `"Infanterie"`) |
+| Wygląd w bitwie i broń | BMW R75 z gry: koła, skręt, dźwięk, obrót karabinu |
+| Uzbrojenie | rkm wz. 28, 600 nabojów (R75: MG 34) |
+| Prędkość | 25 km/h w terenie, 90 km/h po drodze (R75: 25 / 100) |
+| Wytrzymałość, optyka | 3 (R75 i Jeep: 4), 80 (jak Jeep) |
+| Cena | 10 (Jeep z karabinem 15, R75 jako rozpoznanie 30) |
+
+- **Strzelec** w wózku nie ma figurki: gra ma dla motocykla tylko niemieckiego strzelca, więc wpis go usuwa. Kierowca jest częścią naszego modelu.
+- **Miejsca pasażerów** są z Jeepa; model nie ma węzłów `Transport_0x`, jak R75.
