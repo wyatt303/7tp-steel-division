@@ -40,6 +40,7 @@ Wszystkie modele mają wersje High, Mid i Low, tekstury i eksport wtyczką bez b
 | Polski Fiat 508 Łazik z rkm wz. 28 | `LAZIK`, generowany ze Steel Division 2 do `build/` | Fiat 508 z SD2 (przemalowany), jednostka jak Jeep | 8483 / 3171 / 615 | [MODEL_LAZIK](MODEL_LAZIK.md) |
 | Moździerz 81 mm wz. 31 | `MOZ81` + `Boites_MOZ81`, generowany ze Steel Division 2 do `build/` | Brandt 81 mm z SD2, osie i animacje M1 81 mm | 2637 / 1183 / 316 | [MODEL_MOZ81](MODEL_MOZ81.md) |
 | Armata polowa 75 mm wz. 1897 | `ARM75` + `Boites_ARM75`, generowany z paczki SD2 Modding Assets do `build/` | M1897 z SD2 (przemalowany), osie i animacje sIG 33, broń FK 18 | 7496 / 3006 / 326 | [MODEL_ARM75](MODEL_ARM75.md) |
+| Renault FT | `FT17`, generowany ze Steel Division 2 do `build/` | FT z SD2 (bez krzyży), broń R35 z gry | 9915 / 2225 / 1054 | [MODEL_FT17](MODEL_FT17.md) |
 | Renault R35 | `R35`, generowany z modelu gry do `build/` | zdobyczny R35 z gry (przemalowany), broń bez zmian | 5907 / 2027 / 614 | [MODEL_R35](MODEL_R35.md) |
 | PZL.43A | `PZL43A`, generowany ze Steel Division 2 do `build/` | PZL.43A z SD2 (przemalowany), broń jak Ju 87D | 11 032 / 3839 / 1048 | [MODEL_PZL43A](MODEL_PZL43A.md) |
 | Haubica 100 mm wz. 14/19 | `HOW100` + `Boites_HOW100`, generowana z modelu gry do `build/` | leFH 14/19(t) z gry (przemalowana) | 5862 / 1987 / 598 | [MODEL_HOW100](MODEL_HOW100.md) |

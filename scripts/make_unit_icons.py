@@ -31,7 +31,7 @@ MODELS = {"TP7_JW": "7TP_jednowiezowy_Bofors", "TP7_DW": "7TP_dwuwiezowy_wz30", 
           "B40WZ36": "../build/generated/B40WZ36", "HOW100": "../build/generated/HOW100",
           "LAZIK": "../build/generated/LAZIK", "PZL43A": "../build/generated/PZL43A",
           "R35": "../build/generated/R35", "ARM75": "../build/generated/ARM75",
-          "MOZ81": "../build/generated/MOZ81"}
+          "MOZ81": "../build/generated/MOZ81", "FT17": "../build/generated/FT17"}
 # Main gun pictures: the mount with its gun (Tourelle_01, Axe_Canon_01, Canon_01), as the game
 # shows the turret of its tanks for their main gun.
 GUN_PICTURES = {"TP7_JW": "TP7_Bofors37_Weapon.png", "TKS20": "TKS20_Nkm20_Weapon.png"}

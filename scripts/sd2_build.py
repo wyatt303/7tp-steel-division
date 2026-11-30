@@ -92,12 +92,12 @@ def part_of(obj, polys, name):
     return out
 
 
-def main_material(stem, folder, suffix):
-    mat = bpy.data.materials.new("M_" + stem)
+def main_material(stem, folder, suffix, label=""):
+    mat = bpy.data.materials.new("M_" + stem + label)
     mat.use_nodes = True
     bsdf = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
     for key, tail in (("diffuse", ""), ("specular", "_SC"), ("glossiness", "_GLO"), ("normal", "_NM")):
-        name = stem + suffix + tail + ".png"
+        name = stem + label + suffix + tail + ".png"
         mat["eug_" + key] = name
         image = bpy.data.images.load(os.path.join(folder, name))
         image.filepath = "//textures/" + name
@@ -135,11 +135,12 @@ def mesh_object(name, part, faces, pivot):
     return obj
 
 
-def pictures(archives, base):
-    """The main material's textures, rows from the bottom, 0-1: diffuse, specular, glossiness, normal."""
+def pictures(archives, base, number="01"):
+    """A material's textures, rows from the bottom, 0-1: diffuse, specular, glossiness, normal.
+    number: "01" for the main material, "02" for the next (the tracks of a tank)."""
     path = r"pc\texturegroup\%s\%s.tgv"
     ds, glo, nm = (SD2.read_texture(archives, path % (base, f))[::-1].astype(np.float32) / 255 for f in
-                   ("tsccombds_combineddstexture01", "tscglossiness_glossinesstexture01", "tscnm_normaltexture01"))
+                   ("tsccombds_combineddstexture" + number, "tscglossiness_glossinesstexture" + number, "tscnm_normaltexture" + number))
     xy = nm * 2 - 1
     z = np.sqrt(np.clip(1 - (xy ** 2).sum(-1), 0, 1))
     normal = np.concatenate([nm, z[..., None] * 0.5 + 0.5], 2)

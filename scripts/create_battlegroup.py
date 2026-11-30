@@ -77,6 +77,8 @@ PACKS = [  # name, unit, phase, experience (0-3), units in the pack, cards, fact
     # Polski Fiat 508 Lazik with the rkm wz. 28: two cars per card, reconnaissance tab.
     ("Descriptor_Deck_Pack_POL_LAZIK", "LAZIK_POL", 0, 0, 2, 2, "Reco"),
     # PZL.43A light bomber: one aircraft per card, two cards.
+    # Renault FT: three old tanks per card, one card.
+    ("Descriptor_Deck_Pack_POL_FT17", "FT17_POL", 0, 0, 3, 1, "Tank"),
     # Renault R35 of the 21st Light Tank Battalion: two tanks per card, two cards.
     # 81 mm wz. 31 mortar: two mortars per card, carried by their crews, two cards.
     ("Descriptor_Deck_Pack_POL_MOZ81", "MOZ81_POL", 0, 0, 2, 2, "Art"),
@@ -258,7 +260,12 @@ def weapon_descriptor(source, name, info):
         raise ValueError("%s: only the vehicle layout may leave out stocks" % name)
     # Ammunition stocks come from data/units.toml, in rounds; see salvos_of.
     if "stocks" not in info:
-        return text  # the base's own weapons and stocks, unchanged
+        # The base's own weapons and stocks, unchanged; keep_turrets leaves some of them out
+        # (a model without the base's coaxial machine gun).
+        if "keep_turrets" in info:
+            kept = [turrets[i] for i in info["keep_turrets"]]
+            text = text[:opening + 1] + "\r\n        " + ",\r\n        ".join(kept) + "\r\n    " + text[closing - 1:]
+        return text
     salvos = [salvos_of(name, ammo) for ammo in info["stocks"]]
     layout = info["layout"]
     if layout == "tp7_jw":
@@ -292,7 +299,7 @@ REMOVED_TURRETS = {"tp7_jw": ("tourelle3", "tourelle4"), "tp7_dw": ("tourelle3",
 
 def operators(source, name, info):
     text = source.replace(info["weapon_base"], name)
-    for turret in REMOVED_TURRETS[info["layout"]]:
+    for turret in REMOVED_TURRETS[info["layout"]] + tuple(info.get("remove_operators", ())):
         at = text.find("OperatorId = '%s'" % turret)
         start = text.rfind("TCosmeticTurretOperatorDesc", 0, at)
         end = matching(text, text.index("(", start))

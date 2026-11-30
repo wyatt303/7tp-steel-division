@@ -393,6 +393,31 @@ armor_rear = 4
 armor_top = "Toit_Lourd"
 optics = 60                        # jak R35 w grze (załoga dwuosobowa)
 
+# Renault FT z armatą 37 mm SA 18 (we wrześniu 1939 r. w kompaniach czołgów wolnobieżnych i w
+# pociągach pancernych). Model ze Steel Division 2 (scripts/build_ft17.py). Dane jednostki z
+# polskiego Cromwella, broń i wygląd w bitwie z R35 z gry: ta sama armata, bez karabinu maszynowego.
+[units.FT17_POL]
+model = "FT17"
+asset_folder = "POL/Char"
+unit_base = "Cromwell_V_POL"
+weapon_base = "R35_GER"
+layout = "vehicle"
+keep_turrets = [0]                 # sama armata (51 + 51 nabojów jak w R35); FT z armatą nie miał km
+remove_operators = ["tourelle4"]   # model nie ma węzłów sprzężonego km
+name = "FT17POL"
+alias = "Renault FT"
+price = 20                         # R35 w grze: 40
+year = 1919
+speed_kmh = 8                      # prawdziwy: ok. 8 km/h; R35 w grze 15 / 50
+road_speed_kmh = 16
+strength = 6
+concealment = 1.5
+armor_front = 2                    # 16-22 mm; 7TP (17 mm) ma w modzie 2
+armor_sides = 2
+armor_rear = 1
+armor_top = "Toit_Lourd"
+optics = 60                        # jak R35
+
 # Lekki bombowiec PZL.43A (eksportowy Karaś z silnikiem Gnome-Rhône; we wrześniu 1939 r. kilka
 # samolotów z zamówienia bułgarskiego latało w 41 Eskadrze). Model ze Steel Division 2, robi go
 # scripts/build_pzl43.py przy instalacji. Dane jednostki z polskiego Hurricane'a z bombami, broń
@@ -630,6 +655,7 @@ Bofors40 = "40mm Bofors wz.36"
 LAZIK = "Fiat 508 Łazik"
 RkmWz28 = "7.92mm rkm wz.28"
 R35POL = "Renault R35"
+FT17POL = "Renault FT"
 MOZ81 = "81mm wz.31 mortar"
 Mozdz81 = "81mm wz.31 Stokes-Brandt"
 ARM75 = "75mm wz.1897 field gun"

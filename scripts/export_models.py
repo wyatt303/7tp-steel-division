@@ -33,6 +33,8 @@ MODELS = {
     "MOZ81": ("../build/generated/MOZ81", "POL/Canon"),
     # 75 mm wz. 1897: made from the Steel Division 2 Modding Assets by build_arm75.py, with Boites_ARM75.
     "ARM75": ("../build/generated/ARM75", "POL/Canon"),
+    # Renault FT: made from Steel Division 2 by build_ft17.py (game data).
+    "FT17": ("../build/generated/FT17", "POL/Char"),
     # Renault R35: made from the game's captured one by build_r35.py (game data).
     "R35": ("../build/generated/R35", "POL/Char"),
     # PZL.43A: made from Steel Division 2 by build_pzl43.py (game data), with PZL43A_train.

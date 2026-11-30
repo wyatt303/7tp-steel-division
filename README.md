@@ -84,6 +84,7 @@ Projekt leży w `D:\Mod\Wrzesien1939` (do 26 listopada 2026 r. `D:\Mod\7TP`). Mo
 - [Haubica 100 mm wz. 14/19](docs/MODEL_HOW100.md)
 - [Moździerz 81 mm wz. 31](docs/MODEL_MOZ81.md) (instalacja wymaga Steel Division 2)
 - [Armata polowa 75 mm wz. 1897](docs/MODEL_ARM75.md) (instalacja wymaga paczki Steel Division 2 Modding Assets)
+- [Renault FT](docs/MODEL_FT17.md) (instalacja wymaga Steel Division 2)
 - [Renault R35](docs/MODEL_R35.md)
 - [PZL.43A](docs/MODEL_PZL43A.md) (instalacja wymaga Steel Division 2)
 - [Polski Fiat 508 Łazik](docs/MODEL_LAZIK.md) (instalacja wymaga Steel Division 2)
