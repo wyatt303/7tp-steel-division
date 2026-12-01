@@ -62,6 +62,19 @@ Wpis `UR39_POL`: dwóch żołnierzy, zamiennik obsady PIAT-a z gry (`PIAT_POL`),
 - **W rękach** model niemieckiego PzB 39 z gry, podobny do Ura, ale nie ten sam. Efekt strzału jak z Mausera, bo gra nie ma efektu karabinu ppanc dla piechoty.
 - `salvos` w `units.toml` ustawia zapas wprost w seriach gry, w kolejności broni bazy.
 
+## Dowódca plutonu 1939 (1 grudnia 2026 r.)
+
+Wpis `DOW39_POL`: czteroosobowa drużyna dowodzenia, kopia polskiej drużyny dowódcy strzelców z gry (`Rifle_Leader_POL`).
+
+| Co | Wartość |
+|---|---|
+| Broń | 4 × kb Mauser (w grze Steny i Lee-Enfieldy), kb ppanc Ur zamiast PIAT-a, granaty |
+| Wytrzymałość, optyka, maskowanie | 4, 120, 4,0 (jak w grze) |
+| Cena i paczka | 20, zakładka piechoty, 1 drużyna na kartę, 3 karty |
+| Transport | Fiat 508 Łazik bez broni (`LAZIKT_POL`) |
+
+- **Figurki** to przemalowani strzelcy. Oficer i podoficer z gry nie są jeszcze przemalowani na 1939 r., więc dowódca wygląda jak strzelec.
+
 ## Zwiadowcy 1939 (30 listopada 2026 r.)
 
 Wpis `ZWIAD39_POL`: dwuosobowy patrol z lornetkami, rozpoznanie battlegroupy. Dane, rola i animacje z polskich zmotoryzowanych zwiadowców z gry (`Scout_Small_POL`).

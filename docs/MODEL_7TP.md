@@ -36,6 +36,10 @@ Nasz własny model dwuwieżowy zostaje bez zmian w `models/`.
 | Mid | 4722 | 1024 × 1024 |
 | Low | 623 | 256 × 256 |
 
+## 7TP dowódcy plutonu (1 grudnia 2026 r.)
+
+Wpis `TP7_DOW_POL`: ten sam model, uzbrojenie i wartości co 7TP jednowieżowy, ale dane jednostki z polskiego Stuarta dowodzenia z gry (`Stuart_M3A3_Command_POL`), więc jest jednostką dowodzenia. Cena 55 (zwykły 7TP 45), paczka w zakładce czołgów: 1 czołg na kartę, 2 karty. W grze niesprawdzone.
+
 ## Warianty
 
 | | Jednowieżowy | Dwuwieżowy |

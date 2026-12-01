@@ -292,7 +292,6 @@ def build(name, cfg):
     main = T.material_main()
     chassis = build_chassis(cfg, main)
     build_axis(cfg, main, chassis)
-    build_rider(cfg, main, chassis)
     build_gun(cfg, main, chassis)
     build_wheels(cfg, main)
     helper("Tireur", S.TIREUR, chassis)

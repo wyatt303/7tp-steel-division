@@ -75,3 +75,21 @@ Skrypty `texture_tk.py` i `finalize_tk.py` obsługują teraz różne pojazdy, a 
 | Trójkąty Low | 460 | 452 | 639 |
 
 Wszystkie sześć plików przechodzi eksport wtyczką. Wtyczka zgłasza tylko brak gąsienic, co jest oczekiwane.
+
+## Jednostki w modzie (1 grudnia 2026 r.)
+
+Wpisy `WZ34_CKM_POL` i `WZ34_37_POL` w `data/units.toml`, układ `vehicle`.
+
+| Co | wz. 34 z ckm | wz. 34 z armatą 37 mm |
+|---|---|---|
+| Dane jednostki | polski Humber Mk IV (`Humber_Mk4_POL`): rozpoznanie, nie przewozi piechoty | to samo |
+| Broń i wygląd w bitwie | SdKfz 221: jeden karabin w wieży | polski Humber Mk IV: armata 37 mm w wieży, bez jego karabinu |
+| Uzbrojenie | ckm wz. 25, 2000 nabojów | 37 mm wz. 18 Puteaux (amunicja SA 18 z gry, jak Renault FT), 40 ppanc + 56 odłamkowych |
+| Prędkość | 16 / 54 km/h | 16 / 54 km/h |
+| Pancerz, wytrzymałość | 1 / 1 / 1, 6 | 1 / 1 / 1, 6 |
+| Optyka | 160 | 160 |
+| Cena i paczka | 20, rozpoznanie, 2 na kartę, 2 karty | 30, rozpoznanie, 1 na kartę, 2 karty |
+
+- Prędkość w terenie jest niska, bo wz. 34 miał napęd tylko na tylną oś (SdKfz 221 w grze: 30 / 85 km/h).
+- Efekt i dźwięk strzału są z broni bazy (MG 34, armata 37 mm M6).
+- W grze niesprawdzone.

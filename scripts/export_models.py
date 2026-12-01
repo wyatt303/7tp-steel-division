@@ -26,6 +26,13 @@ MODELS = {
     # stays in models/7TP_dwuwiezowy_wz30.
     "TP7_DW": ("../build/generated/TP7_DW", "POL/Char"),
     "TKS20": ("TKS20", "POL/Char"),
+    # Tankettes with the ckm wz. 25 and the wz. 34 and wz. 28 armoured cars: our own models.
+    "TK3": ("TK3", "POL/Char"),
+    "TKS": ("TKS", "POL/Char"),
+    "WZ34_CKM": ("WZ34_CKM", "POL/Vehicule"),
+    "WZ34_37": ("WZ34_37", "POL/Vehicule"),
+    "WZ28_CKM": ("WZ28_CKM", "POL/Vehicule"),
+    "WZ28_37": ("WZ28_37", "POL/Vehicule"),
     "P11C": ("P11C", "POL/Avion"),  # with P11C_train (landing-gear points)
     # 37 mm wz. 36 Bofors: made from Steel Division 2 by build_wz36_sd2.py (game data), with
     # Boites_WZ36_BOFORS (crew positions). Our own earlier model stays in models/WZ36_BOFORS.
@@ -47,6 +54,7 @@ MODELS = {
     "R35": ("../build/generated/R35", "POL/Char"),
     # PZL.43A: made from Steel Division 2 by build_pzl43.py (game data), with PZL43A_train.
     "PZL43A": ("../build/generated/PZL43A", "POL/Avion"),
+    "PZL37B": ("PZL37B", "POL/Avion"),  # PZL.37B Los, with PZL37B_train (landing gear)
     "SOKOL1000": ("SOKOL1000", "POL/Vehicule"),  # Sokol 1000 with sidecar (carries the scouts)
     "C2P": ("C2P", "POL/Vehicule"),  # C2P tracked tractor (tows the 40 mm wz. 36)
     # 40 mm wz. 36 Bofors: made from the game's Bofors by build_bofors40.py, kept in build/ (game data).

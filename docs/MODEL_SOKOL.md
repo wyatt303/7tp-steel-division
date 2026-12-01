@@ -8,7 +8,6 @@ Układ węzłów skopiowano z BMW R75 z wózkiem od Eugen (`GER/Vehicule.zip`), 
 |---|---|---|
 | `Chassis` | siatka | rama, silnik V2, zbiornik, siodło, błotnik tylny, wózek z ramą i błotnikiem |
 | `Axis` | siatka, dziecko `Chassis` | skręcająca część: widelec trapezowy, kierownica, reflektor, błotnik przedni; oś obrotu w główce ramy |
-| `Motard` | siatka, dziecko `Chassis` | kierowca w mundurze i hełmie wz. 31 |
 | `Tourelle_01` → `Axe_Canon_01` → `Canon_01` | siatki | sworzeń na wózku, rkm Browning wz. 28 i jego lufa |
 | `Roue_Droite_01`, `Roue_03`, `Roue_02` | siatki bez rodzica | koło przednie (skrętne), tylne i koło wózka |
 | `Roue_Gauche_01` | pomocnik pod `Canon_01` | skopiowany z R75; jego rola jest nieznana |
@@ -22,7 +21,7 @@ Jak w R75, motocykl jest po lewej, a wózek po prawej. R75 nie ma atrap broni `T
 |---|---:|---|
 | Długość | 2,23 m (model 2,35 m z lufą rkm) | Muzeum Inżynierii i Techniki w Krakowie |
 | Szerokość | 1,68 m (model 1,69 m) | jw. |
-| Wysokość | 1,23 m (model 1,11 m bez kierowcy, 1,53 m z kierowcą) | jw. |
+| Wysokość | 1,23 m (model 1,11 m; kierowcy nie ma) | jw. |
 | Rozstaw osi | 1,464 m | rysunek w trzech rzutach |
 | Koła | Ø 0,69 m (opony 4.40-19), koło wózka Ø 0,68 m | rysunek, opis opon na modelu 3D |
 | Długość samego motocykla | 2,22 m | rysunek, zgodna z danymi muzeum |
@@ -33,7 +32,7 @@ Jak w R75, motocykl jest po lewej, a wózek po prawej. R75 nie ma atrap broni `T
 - Motocykl odtworzono według rysunku w trzech rzutach z the-blueprints.com z wymiarem rozstawu osi 1464 mm (2,614 mm na piksel), dostarczonego przez autora. Pomocniczo użyto ilustracji bocznej i modelu 3D, które też dostarczył autor. Zdjęcia z Wikimedia Commons obejrzano w przeglądarce, bez pobierania. Zdjęcie z boku z muzeum (Sokół1000 MSPO14 DSC02336) posłużyło do ustalenia rozstawu osi (około dwóch średnic koła) oraz wysokości zbiornika, siodła, kierownicy i reflektora. Zdjęcia wojskowe („Rkm wz.28 na motocyklu Sokół”, „CWS M111 z ckm wz. 30”) pokazują wysoki sworzeń rkm i koło zapasowe na dziobie wózka.
 - Układ wózka pochodzi z instrukcji malowania modelu kartonowego CWS M-111 z wózkiem, którą dostarczył autor. Instrukcja ma widok z przodu, z tyłu, z obu boków i z góry. Na tej podstawie kokpit jest z przodu, koło zapasowe leży płasko na tylnym pokładzie, kanister jest na ramie wózka, a na bagażniku motocykla jest poduszka dla pasażera.
 - Wózek ma kształt łódki, jak na rysunku i w egzemplarzu muzealnym. Jedno ze zdjęć wojskowych pokazuje wózek skrzyniowy, więc wersje wojskowe mogły się różnić.
-- Kierowca jest uproszczoną postacią z brył. W R75 ma osobny materiał z teksturą żołnierza, a tu jest na wspólnej teksturze, malowany przez `paint_color` w `spec_sokol.py`.
+- Kierowcy model nie ma (usunięty 1 grudnia 2026 r.). Funkcja `build_rider` została w `build_sokol.py`, ale nie jest wywoływana.
 - Malowanie to jednolity khaki, bo motocykle zwykle nie miały kamuflażu z 1936 r.
 - R75 ma osobną teksturę z przezroczystością na szprychy, a tutaj szprychy są geometrią w wersji High.
 - Model nie ma wpisu jednostki i w grze nie był sprawdzany.
@@ -78,5 +77,6 @@ Wpis `SOKOL_POL` w `data/units.toml`: transport zwiadowców z 1939 r. (`ZWIAD39_
 | Wytrzymałość, optyka | 3 (R75 i Jeep: 4), 80 (jak Jeep) |
 | Cena | 10 (Jeep z karabinem 15, R75 jako rozpoznanie 30) |
 
-- **Strzelec** w wózku nie ma figurki: gra ma dla motocykla tylko niemieckiego strzelca, więc wpis go usuwa. Kierowca jest częścią naszego modelu.
+- **Strzelec** w wózku nie ma figurki: gra ma dla motocykla tylko niemieckiego strzelca, więc wpis go usuwa. Kierowcy też nie ma, motocykl jedzie pusty.
+- **Znikanie:** od 1 grudnia 2026 r. Sokół ma `vanish_when_empty`, czyli te same umiejętności co transporty bez broni w grze (`Capacite_Autodestruction_camion`, `Capacite_Debarque_camion`, `Capacite_Ordre_Unload_NonArmes`): po wysadzeniu zwiadowców znika z bitwy. W grze niesprawdzone; pojazd z bronią i tymi umiejętnościami w grze nie występuje.
 - **Miejsca pasażerów** są z Jeepa; model nie ma węzłów `Transport_0x`, jak R75.

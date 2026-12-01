@@ -69,3 +69,21 @@ $out = 'build\wz28_ckm'
 | Trójkąty Low | 536 | 528 | — |
 
 Wszystkie sześć plików przechodzi eksport wtyczką bez ostrzeżeń. Gąsienica ma na razie teksturę stalowych ogniw z tankietek, a nie gumowej taśmy.
+
+## Jednostki w modzie (1 grudnia 2026 r.)
+
+Wpisy `WZ28_CKM_POL` i `WZ28_37_POL` w `data/units.toml`, układ `vehicle`.
+
+| Co | wz. 28 z ckm | wz. 28 z armatą 37 mm |
+|---|---|---|
+| Dane jednostki | polski Humber Mk IV (`Humber_Mk4_POL`): rozpoznanie, nie przewozi piechoty | to samo |
+| Broń i wygląd w bitwie | SdKfz 250/1: przedni karabin, bez figurki strzelca | SdKfz 250/10: armata 37 mm, bez karabinu |
+| Obrót broni | 360° (wieża wz. 28; w bazie 90°) | 360° (w bazie 15°) |
+| Uzbrojenie | ckm wz. 25, 2000 nabojów | 37 mm wz. 18 Puteaux (SA 18 z gry), 40 ppanc + 56 odłamkowych |
+| Prędkość | 18 / 32 km/h | 18 / 32 km/h |
+| Pancerz, wytrzymałość | 1 / 1 / 1, 6 | 1 / 1 / 1, 6 |
+| Cena i paczka | 15, rozpoznanie, 2 na kartę, 1 karta | 25, rozpoznanie, 1 na kartę, 1 karta |
+
+- We wrześniu 1939 r. wz. 28 były już w większości przebudowane na wz. 34, dlatego paczki są małe.
+- Wygląd bazy ma miejsca dla siedzących żołnierzy i hak; jednostka nikogo nie przewozi, więc zostają puste.
+- W grze niesprawdzone.

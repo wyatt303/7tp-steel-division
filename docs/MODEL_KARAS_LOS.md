@@ -60,3 +60,21 @@ $out = 'build\karas'          # albo 'build\los'
 & $blender --background --factory-startup --python scripts\texture_tk.py -- $out
 & $blender --background --factory-startup --python scripts\finalize_tk.py -- $out
 ```
+
+## PZL.37B Łoś jako jednostka w modzie (1 grudnia 2026 r.)
+
+Wpis `PZL37B_POL` w `data/units.toml`, układ `aircraft`.
+
+| Co | Wartość |
+|---|---|
+| Dane jednostki | polski Mosquito z gry (`Mosquito_110_POL`): bombowiec z komorą bombową, bez walki powietrznej |
+| Broń i wygląd w bitwie | Ju 88 S z gry (`Ju_88_S_50`), pod którego węzły zbudowano model |
+| Uzbrojenie | 12 bomb 50 kg w jednym nalocie (wartości bomb SD 70 z gry), karabin obronny km wz. 37 z 400 nabojami |
+| Prędkość | 760 (412 km/h), w walce 495; Ju 88 S w grze 1200 |
+| Wytrzymałość, pancerz | 10; przód `Avion_Lourd`, reszta `Avion` |
+| Cena i paczka | 150, zakładka lotnictwa, 1 samolot na kartę, 1 karta |
+
+- **Karabin obronny:** Ju 88 ma jeden ruchomy karabin na węźle `Tourelle_01`. W naszym modelu to karabin w nosie, więc karabin grzbietowy i brzuszny (`Tourelle_02`, `Tourelle_03`) się nie ruszają i nie strzelają.
+- **Załoga:** polski pilot i drugi członek załogi, trzeci jest brytyjski, bo gra nie ma trzeciej polskiej figurki.
+- **Śmigła:** promień 325 jednostek gry (1,60 m) zamiast 350.
+- W grze niesprawdzone.

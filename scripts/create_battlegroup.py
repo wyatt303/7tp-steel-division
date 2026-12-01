@@ -81,6 +81,17 @@ PACKS = [  # name, unit, phase, experience (0-3), units in the pack, cards, fact
     ("Descriptor_Deck_Pack_POL_PF621LZ_A", "PF621LZ_POL", 0, 0, 1, 2, "Support"),
     ("Descriptor_Deck_Pack_POL_PF621LZ_B", "PF621LZ_POL", 1, 0, 2, 3, "Support"),
     ("Descriptor_Deck_Pack_POL_PF621LZ_C", "PF621LZ_POL", 2, 0, 3, 3, "Support"),
+    # Commanders: a platoon leader's 7TP (tank tab, as the game's command Stuart) and an infantry
+    # platoon leader's squad with its car (infantry tab, as the game's rifle leaders).
+    ("Descriptor_Deck_Pack_POL_TP7_DOW", "TP7_DOW_POL", 0, 1, 1, 2, "Tank"),
+    ("Descriptor_Deck_Pack_POL_DOW39", "DOW39_POL", 0, 1, 1, 3, "Infanterie"),
+    # Tankettes and armoured cars of the reconnaissance units.
+    ("Descriptor_Deck_Pack_POL_TK3", "TK3_POL", 0, 0, 3, 2, "Reco"),
+    ("Descriptor_Deck_Pack_POL_TKS", "TKS_POL", 0, 0, 3, 2, "Reco"),
+    ("Descriptor_Deck_Pack_POL_WZ34_CKM", "WZ34_CKM_POL", 0, 0, 2, 2, "Reco"),
+    ("Descriptor_Deck_Pack_POL_WZ34_37", "WZ34_37_POL", 0, 0, 1, 2, "Reco"),
+    ("Descriptor_Deck_Pack_POL_WZ28_CKM", "WZ28_CKM_POL", 0, 0, 2, 1, "Reco"),
+    ("Descriptor_Deck_Pack_POL_WZ28_37", "WZ28_37_POL", 0, 0, 1, 1, "Reco"),
     # Scouts of 1939 on Sokol 1000 motorcycles: one patrol per card, three cards.
     ("Descriptor_Deck_Pack_POL_ZWIAD39", "ZWIAD39_POL", 0, 1, 1, 3, "Reco"),
     # Anti-tank rifle wz. 35 teams: two teams per card, three cards.
@@ -98,6 +109,8 @@ PACKS = [  # name, unit, phase, experience (0-3), units in the pack, cards, fact
     ("Descriptor_Deck_Pack_POL_ARM75", "ARM75_POL", 0, 0, 2, 2, "Art"),
     ("Descriptor_Deck_Pack_POL_R35", "R35_POL", 0, 0, 2, 2, "Tank"),
     ("Descriptor_Deck_Pack_POL_PZL43A", "PZL43A_POL", 0, 1, 1, 2, "Air"),
+    # PZL.37B Los medium bomber: one aircraft, one card.
+    ("Descriptor_Deck_Pack_POL_PZL37B", "PZL37B_POL", 0, 1, 1, 1, "Air"),
 ]
 DIVISION = "Descriptor_Deck_Division_POL_Grupa_7TP_MULTI"
 DIVISION_BASE = "Descriptor_Deck_Division_POL_1st_Armored_MULTI"
@@ -276,6 +289,12 @@ def weapon_descriptor(source, name, info):
         # (a model without the base's coaxial machine gun).
         if "keep_turrets" in info:
             kept = [turrets[i] for i in info["keep_turrets"]]
+            if "gun_traverse_deg" in info:
+                # Our model's turret turns differently from the base's mount (a full circle
+                # instead of a pintle's arc).
+                kept[0] = set_field(kept[0], "AngleRotationMax", round(math.radians(info["gun_traverse_deg"]), 6))
+            if info.get("no_gunner"):
+                kept = [re.sub(r"(?m)^[ \t]*IKIndex[ \t]*=.*\r?\n", "", turret) for turret in kept]
             text = text[:opening + 1] + "\r\n        " + ",\r\n        ".join(kept) + "\r\n    " + text[closing - 1:]
         if "salvos" in info:
             # The stocks as the game counts them (salvos), in the base's order.
@@ -294,6 +313,9 @@ def weapon_descriptor(source, name, info):
     elif layout == "tks20":
         # Panzer II: the 20 mm gun only; in the TKS it sits in a ball mount with little traverse.
         kept = [set_field(turrets[0], "AngleRotationMax", round(math.radians(info["gun_traverse_deg"]), 6))]
+    elif layout == "tk_mg":
+        # Panzer II: its coaxial machine gun alone, as the tankette's only weapon in a ball mount.
+        kept = [turret_text(turrets[1], 1, 1, 0, 1, round(math.radians(info["gun_traverse_deg"]), 6))]
     elif layout in ("aircraft", "vehicle"):
         # The base aircraft's fixed guns as they are (only the ammunition changes).
         kept = turrets
@@ -311,6 +333,7 @@ def weapon_descriptor(source, name, info):
 
 
 REMOVED_TURRETS = {"tp7_jw": ("tourelle3", "tourelle4"), "tp7_dw": ("tourelle3", "tourelle4"), "tks20": ("tourelle4",),
+                   "tk_mg": ("tourelle4",),
                    "aircraft": (), "gun": (), "truck": (), "vehicle": (), "infantry": ()}
 
 
@@ -402,6 +425,12 @@ def build_weapons():
             blocks.append("Weapons_%s is MAP\r\n[\r\n"
                           "    ( [ 'weapon_effet_tag1', 'tir_c', '1' ], Weapon_%s_weapon1_slot1 ),\r\n"
                           "    ( [ 'weapon_effet_tag2', 'tir_c', '1' ], Weapon_%s_weapon2_slot1 ),\r\n]" % ((name,) * 3))
+        elif info["layout"] == "tk_mg":
+            # Panzer II firing effect of the machine gun (its turret 4), moved to turret 1.
+            blocks.append(weapon(4).replace(base, name).replace("weapon4_slot1", "weapon1_slot1")
+                          .replace("Fx_tourelle4_tir_01", "Fx_tourelle1_tir_01").replace("TurretIndexAsString = '4'", "TurretIndexAsString = '1'"))
+            blocks.append("Weapons_%s is MAP\r\n[\r\n"
+                          "    ( [ 'weapon_effet_tag1', 'tir_c', '1' ], Weapon_%s_weapon1_slot1 ),\r\n]" % ((name,) * 2))
         elif info["layout"] == "infantry":
             # One map for the squad and one for every weapon held in the hands.
             wanted = re.compile(r"Weapons_%s(_Arme_\d+)?$" % re.escape(base))
@@ -553,9 +582,9 @@ def build_models():
             models.append("Modele_%s%s is TResourceMultiMaterialMeshWithLod\r\n(\r\n    FileName = %s\r\n    CivMask =  CivMask/MeshModding\r\n"
                           "    TypeMask = TypeMask/Char\r\n)" % (name, suffix, file_name))
         block = depiction.replace(base, name)
-        if info["layout"] == "tp7_dw":
+        if info["layout"] in ("tp7_dw", "tk_mg"):
             block = block.replace("DepictionOperator_TurretRecoil(TurretNum='1')", "DepictionOperator_TurretRecoilLightMachineGun(TurretNum='1')")
-        if info["layout"] == "tks20":
+        if info["layout"] in ("tks20", "tk_mg"):
             # A tankette moves and rocks like the game's small tracked vehicles (Universal Carrier).
             block = block.replace("_MediumTank", "_SmallTank")
         for old, new in info.get("depiction_replace", {}).items():
@@ -641,6 +670,16 @@ def patch_unit(text, info):
         if old not in text:
             raise RuntimeError("Tag %s not in the unit" % old)
         text = text.replace(old, new)
+    if info.get("vanish_when_empty"):
+        # As the game's unarmed transports (Jeep_POL): the vehicle leaves the battle once its
+        # passengers have got off.
+        old = "~/Capacite_Menace_Ennemi_Proche,"
+        empty = re.search(r"PostOrderSkillList = MAP \[\s*\]", text)
+        if text.count(old) != 1 or not empty:
+            raise RuntimeError("Skill lists of an armed vehicle not found in " + info["unit_base"])
+        text = (text[:empty.start()] + 'PostOrderSkillList = MAP [ ( "UnloadFromTransport", [ ~/Capacite_Ordre_Unload_NonArmes, ] ), ]'
+                + text[empty.end():])
+        text = text.replace(old, "~/Capacite_Autodestruction_camion,\r\n                        ~/Capacite_Debarque_camion,")
     if info.get("no_dogfight"):
         text = drop_dogfight(text)
     if "optics" in info:
@@ -687,13 +726,24 @@ def build_units():
         path_of("UI", "Resources", "Textures", "Generated", "TopViewTextures.ndf"),
         path_of("UI", "Resources", "Textures", "Generated", "VisualTextures.ndf"),
     ]
+    # Game units whose name ends with a base's name (Motor_Rifle_Leader_POL for Rifle_Leader_POL)
+    # are other units: their objects and lines must not be cloned with the base's.
+    game_units = set(re.findall(r"(?m)^export Descriptor_Unit_(\w+) is", read(os.path.join(GENERATED, "UniteDescriptor.ndf"))))
+    longer = {base: sorted(u for u in game_units if base in u and not u.startswith(base)) for base in UNIT_BASES}
+
+    def without_longer(base, text):
+        for unit in longer[base]:
+            text = text.replace(unit, "")
+        return text
+
     own = {base: re.compile(r"^(?!WeaponDescriptor_|Weapon_|Weapons_|Operators_|Gfx_|Modele|ModelFile)\w*" + base + r"(_\w+)?$")
            for base in UNIT_BASES}
 
     def found_in(text, path, what, optional=False):
         found = {}
         for base in UNIT_BASES:
-            found[base] = [text[start:end] for name, start, end in statements(text) if own[base].match(name)]
+            found[base] = [text[start:end] for name, start, end in statements(text)
+                           if own[base].match(name) and own[base].match(without_longer(base, name))]
             if not found[base] and not optional:
                 raise RuntimeError("No %s %s in %s" % (base, what, path))
         return found
@@ -744,7 +794,7 @@ def build_units():
         for line in lines:
             out.append(line)
             for base in UNIT_BASES:
-                if patterns[base].search(line):
+                if patterns[base].search(without_longer(base, line)):
                     for name in units_of(base):
                         out.append(line.replace(base, name))
         write(path, "\n".join(out))

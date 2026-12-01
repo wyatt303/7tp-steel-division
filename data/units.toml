@@ -490,6 +490,7 @@ layout = "vehicle"
 no_gunner = true
 depiction_replace = { "SubDepictions = DepictionSubDepiction_Tireur_Moto_GER" = "" }
 tag_replace = { '"Crew",' = '"Infanterie",' }
+vanish_when_empty = true           # jak transporty bez broni w grze: znika, gdy zwiadowcy wysiądą
 replace_ammo = { Ammo_MG34_Vehicule = "Ammo_rkm_wz28_vehicule" }
 stocks = ["Ammo_rkm_wz28_vehicule"]
 rts_texture = "Texture_RTS_H_BMW_R75"
@@ -535,6 +536,224 @@ armor_front = "Infanterie_Lourd"
 armor_sides = "Infanterie_Lourd"
 armor_rear = "Infanterie_Lourd"
 armor_top = "Infanterie_Lourd"
+
+# 7TP dowódcy plutonu: ten sam czołg i uzbrojenie co 7TP jednowieżowy, ale dane jednostki z
+# polskiego Stuarta dowodzenia z gry (Stuart_M3A3_Command_POL): jednostka dowodzenia, która daje
+# premię jednostkom w pobliżu.
+[units.TP7_DOW_POL]
+model = "TP7_JW"
+unit_base = "Stuart_M3A3_Command_POL"
+weapon_base = "Stuart_M3A3_POL"
+layout = "tp7_jw"
+stocks = ["Ammo_Bofors_wz37_AP", "Ammo_Bofors_wz37_HE", "Ammo_ckm_wz30_vehicule"]
+name = "TP7DOW"
+alias = "7TP dowodcy"
+price = 55                         # 7TP 45; Stuart dowodzenia w grze 70 przy Stuarcie 90
+year = 1939
+speed_kmh = 22
+road_speed_kmh = 58
+strength = 8
+concealment = 1.5
+armor_front = 2
+armor_sides = 2
+armor_rear = 1
+armor_top = "Toit_Lourd"
+ammo = { Ammo_Bofors_wz37_AP = 70, Ammo_Bofors_wz37_HE = 10, Ammo_ckm_wz30_vehicule = 3960 }
+
+# Dowódca plutonu piechoty z 1939 r.: czteroosobowa drużyna dowodzenia. Wszystko z polskiej drużyny
+# dowódcy strzelców z gry (Rifle_Leader_POL): dowodzenie, optyka, liczebność. Figurki strzelców
+# przemalowane na 1939 r. (oficera i podoficera z gry jeszcze nie przemalowano), Mausery zamiast
+# Stenów i Lee-Enfieldów, kb ppanc Ur zamiast PIAT-a.
+[units.DOW39_POL]
+model = "POL39"
+asset_folder = "POL/Infanterie"
+unit_base = "Rifle_Leader_POL"
+weapon_base = "Rifle_Leader_POL"
+layout = "infantry"
+transporter = "LAZIKT_POL"         # w grze transporter dowodzenia; u nas Fiat 508 Łazik
+figures = { "" = "POL39_Rifle_2", "_Secondary" = "POL39_Rifle", "_1" = "POL39_Rifle", "_2" = "POL39_Rifle_2" }
+replace_ammo = { Ammo_Sten_x2 = "Ammo_kb_wz98_x2", Ammo_Lee_Enfield_x2 = "Ammo_kb_wz98_x2", Ammo_PIAT = "Ammo_kb_ppanc_wz35" }
+depiction_replace = { "Gfx_Sten(" = "Gfx_Kar98k(", "Gfx_LeeEnf(" = "Gfx_Kar98k(", "Gfx_PIAT(" = "Gfx_PzB_39(" }
+replace_fx = { "FXInfantryWeapon_Sten_x2" = "FXInfantryWeapon_Kar98_x2", "SFXWeapon_Sten_x2" = "SFXWeapon_Kar98_x2", "Lee_Enfield_x2" = "Kar98_x2", "FXInfantryWeapon_PIAT" = "FXInfantryWeapon_Kar98_x2" }
+name = "DOW39"
+alias = "DOWODCA PLUTONU 1939"
+price = 20                         # jak w grze
+year = 1939
+speed_kmh = 17.5
+road_speed_kmh = 17.5
+strength = 4                       # liczba żołnierzy
+concealment = 4.0
+optics = 120
+armor_front = "Infanterie_Lourd"
+armor_sides = "Infanterie_Lourd"
+armor_rear = "Infanterie_Lourd"
+armor_top = "Infanterie_Lourd"
+
+# Tankietka TK-3 (1931) z ckm wz. 25 Hotchkiss w jarzmie kulistym. Nasz model (models/TK3). Dane
+# jednostki z polskiego Stuarta zwiadowczego, wygląd w bitwie (gąsienice, dźwięk) z Panzera II,
+# jak TKS z nkm 20 mm; z jego uzbrojenia zostaje sam karabin maszynowy (układ "tk_mg").
+[units.TK3_POL]
+model = "TK3"
+unit_base = "Stuart_M3A3_POL"
+weapon_base = "Panzer_II_C_Bef"
+layout = "tk_mg"
+stocks = ["Ammo_ckm_wz25_vehicule"]
+replace_ammo = { Ammo_MG34_Vehicule = "Ammo_ckm_wz25_vehicule" }
+name = "TK3"
+alias = "TK-3"
+type = "ArmoReco"
+price = 15
+year = 1931
+speed_kmh = 26                     # prawdziwa: 46 km/h po drodze
+road_speed_kmh = 60
+strength = 5
+concealment = 2.5
+optics = 160                       # TKS Orlika (as) 200, Łazik 120
+gun_traverse_deg = 40
+armor_front = 1                    # 6-8 mm
+armor_sides = 1
+armor_rear = 1
+armor_top = "Toit_Lourd"
+ammo = { Ammo_ckm_wz25_vehicule = 1800 }
+
+# Tankietka TKS (1934) z ckm wz. 25: grubszy pancerz czołowy i lepsze jarzmo niż w TK-3.
+[units.TKS_POL]
+model = "TKS"
+unit_base = "Stuart_M3A3_POL"
+weapon_base = "Panzer_II_C_Bef"
+layout = "tk_mg"
+stocks = ["Ammo_ckm_wz25_vehicule"]
+replace_ammo = { Ammo_MG34_Vehicule = "Ammo_ckm_wz25_vehicule" }
+name = "TKS"
+alias = "TKS"
+type = "ArmoReco"
+price = 20
+year = 1934
+speed_kmh = 28                     # jak TKS z nkm 20 mm
+road_speed_kmh = 65
+strength = 5
+concealment = 2.5
+optics = 160
+gun_traverse_deg = 48
+armor_front = 1                    # 8-10 mm
+armor_sides = 1
+armor_rear = 1
+armor_top = "Toit_Lourd"
+ammo = { Ammo_ckm_wz25_vehicule = 2000 }
+
+# Samochód pancerny wz. 34 z ckm wz. 25 w obrotowej wieży. Nasz model (models/WZ34_CKM) w układzie
+# węzłów SdKfz 221. Dane jednostki z polskiego Humbera Mk IV z gry (rozpoznanie, nie przewozi
+# piechoty), broń i wygląd w bitwie z SdKfz 221 (jeden karabin maszynowy w wieży).
+[units.WZ34_CKM_POL]
+model = "WZ34_CKM"
+asset_folder = "POL/Vehicule"
+unit_base = "Humber_Mk4_POL"
+weapon_base = "SdKfz_221"
+layout = "vehicle"
+keep_turrets = [0]
+no_gunner = true
+replace_ammo = { Ammo_MG34_Vehicule = "Ammo_ckm_wz25_vehicule" }
+salvos = [10]                      # 2000 nabojów w seriach po 200
+rts_texture = "Texture_RTS_H_SdKfz_221"
+name = "WZ34CKM"
+alias = "wz.34 ckm"
+price = 20                         # SdKfz 221 w grze: 20
+year = 1934
+speed_kmh = 16                     # napęd tylko na tylną oś, słaby w terenie; SdKfz 221: 30 / 85
+road_speed_kmh = 54
+strength = 6
+concealment = 1.5
+optics = 160
+armor_front = 1                    # 6-8 mm
+armor_sides = 1
+armor_rear = 1
+armor_top = "Toit_Lourd"
+
+# Samochód pancerny wz. 34 z armatą 37 mm wz. 18 Puteaux (SA 18, ta sama co w Renault FT).
+# Broń i wygląd w bitwie z polskiego Humbera Mk IV (armata 37 mm w wieży), bez jego karabinu;
+# amunicja SA 18 z gry.
+[units.WZ34_37_POL]
+model = "WZ34_37"
+asset_folder = "POL/Vehicule"
+unit_base = "Humber_Mk4_POL"
+weapon_base = "Humber_Mk4_POL"
+layout = "vehicle"
+keep_turrets = [0]
+no_gunner = true
+replace_ammo = { Ammo_Canon_L56_37mm_AP = "Ammo_SA_18L21_37mmC", Ammo_Canon_L56_37mm_HE = "Ammo_SA_18L21_37mmC_HE" }
+salvos = [40, 56]                  # ok. 96 nabojów
+rts_texture = "Texture_RTS_H_SdKfz_222"
+name = "WZ3437"
+alias = "wz.34 37mm"
+price = 30                         # Renault FT z tą armatą: 20
+year = 1934
+speed_kmh = 16
+road_speed_kmh = 54
+strength = 6
+concealment = 1.5
+optics = 160
+armor_front = 1
+armor_sides = 1
+armor_rear = 1
+armor_top = "Toit_Lourd"
+
+# Półgąsienicowy samochód pancerny wz. 28 z ckm wz. 25. Nasz model (models/WZ28_CKM) w układzie
+# węzłów SdKfz 250. Dane jednostki z polskiego Humbera Mk IV, broń i wygląd w bitwie (gąsienice,
+# koła skrętne) z SdKfz 250/1: jego przedni karabin, z obrotem dookoła jak w wieży wz. 28.
+[units.WZ28_CKM_POL]
+model = "WZ28_CKM"
+asset_folder = "POL/Vehicule"
+unit_base = "Humber_Mk4_POL"
+weapon_base = "SdKfz_250_1"
+layout = "vehicle"
+keep_turrets = [0]
+gun_traverse_deg = 360
+no_gunner = true
+depiction_replace = { "SubDepictions = [ SubDepictionTireur_VehiculeIK_GER(TurretIndex='1') ]" = "SubDepictions = [ ]" }
+replace_ammo = { Ammo_MG34_Vehicule = "Ammo_ckm_wz25_vehicule" }
+salvos = [10]
+rts_texture = "Texture_RTS_H_SdKfz_250_1"
+name = "WZ28CKM"
+alias = "wz.28 ckm"
+price = 15
+year = 1928
+speed_kmh = 18                     # prawdziwy: ok. 30 km/h po drodze
+road_speed_kmh = 32
+strength = 6
+concealment = 1.5
+optics = 160
+armor_front = 1                    # 6-8 mm
+armor_sides = 1
+armor_rear = 1
+armor_top = "Toit_Lourd"
+
+# Samochód pancerny wz. 28 z armatą 37 mm wz. 18 Puteaux. Broń i wygląd w bitwie z SdKfz 250/10
+# (armata 37 mm), bez jego karabinu, z obrotem dookoła; amunicja SA 18 z gry.
+[units.WZ28_37_POL]
+model = "WZ28_37"
+asset_folder = "POL/Vehicule"
+unit_base = "Humber_Mk4_POL"
+weapon_base = "SdKfz_250_10"
+layout = "vehicle"
+keep_turrets = [0]
+gun_traverse_deg = 360
+no_gunner = true
+replace_ammo = { Ammo_Pak35L36_37mmL_AP = "Ammo_SA_18L21_37mmC", Ammo_Pak35L36_37mmL_HE = "Ammo_SA_18L21_37mmC_HE" }
+salvos = [40, 56]
+rts_texture = "Texture_RTS_H_SdKfz_251_10"
+name = "WZ2837"
+alias = "wz.28 37mm"
+price = 25
+year = 1928
+speed_kmh = 18
+road_speed_kmh = 32
+strength = 6
+concealment = 1.5
+optics = 160
+armor_front = 1
+armor_sides = 1
+armor_rear = 1
+armor_top = "Toit_Lourd"
 
 # Polski Fiat 508 Łazik bez broni: lekki transport dla dwóch żołnierzy, odpowiednik Willysa z gry.
 # Wszystko z polskiego Jeepa transportowego (Jeep_POL). Model jak Łazik rozpoznawczy, ale bez rkm-u
@@ -644,6 +863,34 @@ armor_rear = "Avion"
 armor_top = "Avion"
 ammo = { Ammo_km_wz36_x2_AirSol = 800, Ammo_km_wz37_tourelle = 400, Ammo_Bomba_50kg_x4 = 4 }   # jak Ju 87D
 
+# PZL.37B Łoś: średni bombowiec dwusilnikowy. Dane jednostki z polskiego Mosquito z gry (bombowiec
+# z komorą bombową, bez bomb pod skrzydłami), broń i wygląd w bitwie z Ju 88 S, pod którego węzły
+# zbudowano model: bomby w komorze i jeden karabin obronny.
+[units.PZL37B_POL]
+model = "PZL37B"
+asset_folder = "POL/Avion"
+unit_base = "Mosquito_110_POL"
+weapon_base = "Ju_88_S_50"
+layout = "aircraft"
+no_dogfight = true                 # bombowiec: bez walki powietrznej i bez szukania celów w powietrzu
+train_model = true
+stocks = ["Ammo_Bomba_50kg_x12", "Ammo_km_wz37_tourelle"]
+replace_ammo = { Ammo_Bombe_SD_70kg_x12 = "Ammo_Bomba_50kg_x12", Ammo_MG131_13mm_AirAir_tourelle = "Ammo_km_wz37_tourelle" }
+# Trójłopatowe śmigła o promieniu 1,60 m (Ju 88: 350). Trzeci członek załogi w grze jest tylko brytyjski.
+depiction_replace = { "PaleLength = 350 PaleCount = 3 SousMobile = \"Bloc_Moteur_1\"" = "PaleLength = 325 PaleCount = 3 SousMobile = \"Bloc_Moteur_1\"", "PaleLength = 350 PaleCount = 3 SousMobile = \"Bloc_Moteur_2\"" = "PaleLength = 325 PaleCount = 3 SousMobile = \"Bloc_Moteur_2\"", "DepictionSubDepiction_Pilote_GER" = "DepictionSubDepiction_Pilote_POL", "DepictionSubDepiction_Pilote2_GER" = "DepictionSubDepiction_Pilote2_POL", "DepictionSubDepiction_Pilote3_GER" = "DepictionSubDepiction_Pilote3_UK" }
+name = "PZL37B"
+alias = "PZL.37B Los"
+price = 150                        # Ju 88 S z dwunastoma bombami 70 kg: 200 (dużo szybszy)
+year = 1938
+air_speed = 760                    # 412 km/h; P.11c (390 km/h): 720, PZL.43A (365 km/h): 670, Ju 88 S: 1200
+air_combat_speed = 495
+strength = 10                      # Mosquito 11, Ju 88 S 13
+armor_front = "Avion_Lourd"
+armor_sides = "Avion"
+armor_rear = "Avion"
+armor_top = "Avion"
+ammo = { Ammo_Bomba_50kg_x12 = 12, Ammo_km_wz37_tourelle = 400 }
+
 # ---------------------------------------------------------------------------------------------
 # Amunicja (broń). Wspólna dla wszystkich jednostek, które jej używają.
 # W oknie jednostki gra pokazuje:
@@ -730,6 +977,21 @@ rounds_per_salvo = 60                # trzy magazynki po 20
 shots_per_salvo = 15
 seconds_between_shots = 1.0
 seconds_between_salvos = 5.0
+
+# Ckm wz. 25 Hotchkiss tankietek i samochodów pancernych: zasilany sztywnymi taśmami, wolniejszy
+# w ogniu ciągłym niż ckm wz. 30.
+[ammo.Ammo_ckm_wz25_vehicule]
+copy_of = "Ammo_M1919_7_62mm_vehicule"
+only_by_replace_ammo = true
+name = "CkmWz25"
+caliber = "7_92mm"
+accuracy = 5
+accuracy_moving = 2
+range_m = 600
+rounds_per_salvo = 200
+shots_per_salvo = 20
+seconds_between_shots = 2.0
+seconds_between_salvos = 6.0
 
 [ammo.Ammo_ckm_wz30_vehicule]
 copy_of = "Ammo_M1919_7_62mm_vehicule"
@@ -878,6 +1140,14 @@ copy_of = "Ammo_Bombe_SC_50kg_x4"
 rounds_per_salvo = 4
 name = "Bomba50"
 
+# PZL.37B Łoś: dwanaście bomb 50 kg zrzucanych w jednym nalocie. Wartości jak dwunastu bomb SD 70
+# z Ju 88 S z gry.
+[ammo.Ammo_Bomba_50kg_x12]
+copy_of = "Ammo_Bombe_SD_70kg_x12"
+rounds_per_salvo = 12
+name = "Bomba50"
+caliber = "50kg"
+
 # ---------------------------------------------------------------------------------------------
 # Napisy widoczne w grze (token = tekst). Tokeny mają najwyżej 10 znaków.
 # ---------------------------------------------------------------------------------------------
@@ -907,6 +1177,15 @@ FT17POL = "Renault FT"
 STRZ39 = "Strzelcy 1939"
 UR39 = "kb ppanc wz.35 Ur"
 ZWIAD39 = "Zwiadowcy 1939"
+TP7DOW = "7TP dowódcy plutonu"
+DOW39 = "Dowódca plutonu 1939"
+TK3 = "TK-3"
+TKS = "TKS"
+WZ34CKM = "wz.34 ckm"
+WZ3437 = "wz.34 37mm"
+WZ28CKM = "wz.28 ckm"
+WZ2837 = "wz.28 37mm"
+CkmWz25 = "7.92mm ckm wz.25"
 SOKOL = "Sokół 1000"
 LAZIKT = "Fiat 508 Łazik"
 KbUr = "7.92mm kb ppanc wz.35"
@@ -918,6 +1197,7 @@ Mozdz81 = "81mm wz.31 Stokes-Brandt"
 ARM75 = "75mm wz.1897 field gun"
 Armata75 = "75mm Schneider wz.1897"
 PZL43A = "PZL.43A"
+PZL37B = "PZL.37B Łoś"
 KmWz36 = "7.92mm km wz.36"
 KmWz37 = "7.92mm km wz.37"
 Bomba50 = "50kg bomb"

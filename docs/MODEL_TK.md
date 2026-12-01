@@ -63,3 +63,21 @@ $out = 'build\tks'
 ```
 
 Wymiary są w `scripts/spec_tk.py`. Wynik to `TKS.blend`, `TKS_MID.blend`, `TKS_LOW.blend` z plikami `.fbx` i folderem `textures`.
+
+## Jednostki w modzie (1 grudnia 2026 r.)
+
+Wpisy `TK3_POL` i `TKS_POL` w `data/units.toml`, układ `tk_mg` w `scripts/create_battlegroup.py`.
+
+| Co | TK-3 | TKS |
+|---|---|---|
+| Dane jednostki | polski Stuart zwiadowczy (`Stuart_M3A3_POL`), rola rozpoznania pancernego | to samo |
+| Wygląd w bitwie | Panzer II z gry (gąsienice, dźwięk), ruch jak małe pojazdy gąsienicowe | to samo |
+| Uzbrojenie | ckm wz. 25 Hotchkiss, 1800 nabojów, obrót 40° | ckm wz. 25, 2000 nabojów, obrót 48° |
+| Prędkość | 26 / 60 km/h | 28 / 65 km/h |
+| Pancerz, wytrzymałość | 1 / 1 / 1, 5 | 1 / 1 / 1, 5 |
+| Optyka, maskowanie | 160, 2,5 | 160, 2,5 |
+| Cena i paczka | 15, rozpoznanie, 3 na kartę, 2 karty | 20, rozpoznanie, 3 na kartę, 2 karty |
+
+- Z uzbrojenia Panzera II zostaje sam sprzężony karabin maszynowy, przeniesiony na pierwszą wieżę (jarzmo tankietki). Efekt i dźwięk strzału są z MG 34.
+- Ckm wz. 25 (`Ammo_ckm_wz25_vehicule`) jest kopią karabinu M1919 z gry: celność 5 (w ruchu 2), zasięg 600 m, serie po 20 strzałów.
+- W grze niesprawdzone.
