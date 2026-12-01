@@ -68,13 +68,19 @@ Wpis `PZL37B_POL` w `data/units.toml`, układ `aircraft`.
 | Co | Wartość |
 |---|---|
 | Dane jednostki | polski Mosquito z gry (`Mosquito_110_POL`): bombowiec z komorą bombową, bez walki powietrznej |
-| Broń i wygląd w bitwie | Ju 88 S z gry (`Ju_88_S_50`), pod którego węzły zbudowano model |
+| Model | PZL.37B ze Steel Division 2 (`ROU/Avion/PZL_P_37_B_ROU`, rumuński), przemalowany na polski przez `scripts/build_pzl37.py`; trafia do `build/generated/PZL37B`, poza repozytorium |
+| Broń i wygląd w bitwie | Ju 88 S z gry (`Ju_88_S_50`); węzły modelu są ułożone pod niego |
 | Uzbrojenie | 12 bomb 50 kg w jednym nalocie (wartości bomb SD 70 z gry), karabin obronny km wz. 37 z 400 nabojami |
 | Prędkość | 760 (412 km/h), w walce 495; Ju 88 S w grze 1200 |
 | Wytrzymałość, pancerz | 10; przód `Avion_Lourd`, reszta `Avion` |
 | Cena i paczka | 150, zakładka lotnictwa, 1 samolot na kartę, 1 karta |
 
-- **Karabin obronny:** Ju 88 ma jeden ruchomy karabin na węźle `Tourelle_01`. W naszym modelu to karabin w nosie, więc karabin grzbietowy i brzuszny (`Tourelle_02`, `Tourelle_03`) się nie ruszają i nie strzelają.
+- **Karabin obronny:** Ju 88 ma jeden ruchomy karabin na węźle `Tourelle_01`. Skrypt robi z niego karabin grzbietowy; karabin w nosie i brzuszny są nieruchomą częścią kadłuba i nie strzelają.
+- **Stery kierunku:** dwa węzły `Rudder_1` i `Rudder_2`, więc wygląd używa zestawu `DepictionOperator_Airfoil_WingsAndDoubleStabilizersAirplane`.
+- **Malowanie:** khaki z wierzchu, jasny błękit od spodu, szachownice na skrzydłach (z góry i z dołu) i na zewnętrznych stronach stateczników. Rumuńskie krzyże, żółte pasy i numery są usunięte.
+- **Podwozie:** siatki goleni i kół z SD2 w pliku `PZL37B_train`.
+- **Współrzędne tekstury:** w paczkach SD2 współrzędna V jest zapisana na 10 bitach i wartość 1,0 wraca jako 0,0. Skrypt przesuwa takie wierzchołki z powrotem (funkcja `unwrap`), inaczej część trójkątów rozciąga się przez całą teksturę.
+- **Własny model** z `models/PZL37B` (`build_los.py`) zostaje w repozytorium, ale mod go nie używa.
 - **Załoga:** polski pilot i drugi członek załogi, trzeci jest brytyjski, bo gra nie ma trzeciej polskiej figurki.
 - **Śmigła:** promień 325 jednostek gry (1,60 m) zamiast 350.
 - W grze niesprawdzone.

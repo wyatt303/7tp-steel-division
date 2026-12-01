@@ -863,9 +863,10 @@ armor_rear = "Avion"
 armor_top = "Avion"
 ammo = { Ammo_km_wz36_x2_AirSol = 800, Ammo_km_wz37_tourelle = 400, Ammo_Bomba_50kg_x4 = 4 }   # jak Ju 87D
 
-# PZL.37B Łoś: średni bombowiec dwusilnikowy. Dane jednostki z polskiego Mosquito z gry (bombowiec
-# z komorą bombową, bez bomb pod skrzydłami), broń i wygląd w bitwie z Ju 88 S, pod którego węzły
-# zbudowano model: bomby w komorze i jeden karabin obronny.
+# PZL.37B Łoś: średni bombowiec dwusilnikowy. Model ze Steel Division 2 (rumuński, przemalowany;
+# scripts/build_pzl37.py). Dane jednostki z polskiego Mosquito z gry (bombowiec z komorą bombową,
+# bez bomb pod skrzydłami), broń i wygląd w bitwie z Ju 88 S: bomby w komorze i jeden karabin
+# obronny, u nas grzbietowy. Dwa stery kierunku (Rudder_1, Rudder_2) zamiast jednego.
 [units.PZL37B_POL]
 model = "PZL37B"
 asset_folder = "POL/Avion"
@@ -877,7 +878,7 @@ train_model = true
 stocks = ["Ammo_Bomba_50kg_x12", "Ammo_km_wz37_tourelle"]
 replace_ammo = { Ammo_Bombe_SD_70kg_x12 = "Ammo_Bomba_50kg_x12", Ammo_MG131_13mm_AirAir_tourelle = "Ammo_km_wz37_tourelle" }
 # Trójłopatowe śmigła o promieniu 1,60 m (Ju 88: 350). Trzeci członek załogi w grze jest tylko brytyjski.
-depiction_replace = { "PaleLength = 350 PaleCount = 3 SousMobile = \"Bloc_Moteur_1\"" = "PaleLength = 325 PaleCount = 3 SousMobile = \"Bloc_Moteur_1\"", "PaleLength = 350 PaleCount = 3 SousMobile = \"Bloc_Moteur_2\"" = "PaleLength = 325 PaleCount = 3 SousMobile = \"Bloc_Moteur_2\"", "DepictionSubDepiction_Pilote_GER" = "DepictionSubDepiction_Pilote_POL", "DepictionSubDepiction_Pilote2_GER" = "DepictionSubDepiction_Pilote2_POL", "DepictionSubDepiction_Pilote3_GER" = "DepictionSubDepiction_Pilote3_UK" }
+depiction_replace = { "DepictionOperator_Airfoil_WingsAndStabilizersAirplane" = "DepictionOperator_Airfoil_WingsAndDoubleStabilizersAirplane", "PaleLength = 350 PaleCount = 3 SousMobile = \"Bloc_Moteur_1\"" = "PaleLength = 325 PaleCount = 3 SousMobile = \"Bloc_Moteur_1\"", "PaleLength = 350 PaleCount = 3 SousMobile = \"Bloc_Moteur_2\"" = "PaleLength = 325 PaleCount = 3 SousMobile = \"Bloc_Moteur_2\"", "DepictionSubDepiction_Pilote_GER" = "DepictionSubDepiction_Pilote_POL", "DepictionSubDepiction_Pilote2_GER" = "DepictionSubDepiction_Pilote2_POL", "DepictionSubDepiction_Pilote3_GER" = "DepictionSubDepiction_Pilote3_UK" }
 name = "PZL37B"
 alias = "PZL.37B Los"
 price = 150                        # Ju 88 S z dwunastoma bombami 70 kg: 200 (dużo szybszy)

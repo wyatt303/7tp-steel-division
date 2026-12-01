@@ -61,6 +61,8 @@ def material(stem, folder):
     bsdf.inputs["Base Color"].default_value = (0.0, 0.0, 0.0, 1)
     bsdf.inputs["Roughness"].default_value = 0.05
     bsdf.inputs["Alpha"].default_value = 76 / 255.0
+    # The preview renders (Workbench) show this colour: dark and see-through, as in the game.
+    mat.diffuse_color = (0.03, 0.04, 0.05, 76 / 255.0)
     if hasattr(mat, "surface_render_method"):
         mat.surface_render_method = "BLENDED"
     # Keep the pictures in the .blend so that the exporter finds and copies them.

@@ -103,6 +103,7 @@ Invoke-Blender 'build_wz36_sd2.py' 'WZ36_DONE' @((Join-Path $Project 'build\gene
 Invoke-Blender 'build_lazik.py' 'LAZIK_DONE' @((Join-Path $Project 'build\generated\LAZIK'))
 Invoke-Blender 'build_lazik.py' 'LAZIK_DONE' @((Join-Path $Project 'build\generated\LAZIKT'), 'transport')
 Invoke-Blender 'build_pzl43.py' 'PZL43_DONE' @((Join-Path $Project 'build\generated\PZL43A'))
+Invoke-Blender 'build_pzl37.py' 'PZL37_DONE' @((Join-Path $Project 'build\generated\PZL37B'))
 
 Step 'Eksport modeli wtyczka'
 Invoke-Blender 'export_models.py' 'EXPORT_DONE' @($Project, $ModDir)

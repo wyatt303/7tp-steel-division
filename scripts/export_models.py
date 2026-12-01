@@ -54,7 +54,9 @@ MODELS = {
     "R35": ("../build/generated/R35", "POL/Char"),
     # PZL.43A: made from Steel Division 2 by build_pzl43.py (game data), with PZL43A_train.
     "PZL43A": ("../build/generated/PZL43A", "POL/Avion"),
-    "PZL37B": ("PZL37B", "POL/Avion"),  # PZL.37B Los, with PZL37B_train (landing gear)
+    # PZL.37B Los: made from Steel Division 2 by build_pzl37.py (game data), with PZL37B_train
+    # (landing gear). Our own earlier model stays in models/PZL37B.
+    "PZL37B": ("../build/generated/PZL37B", "POL/Avion"),
     "SOKOL1000": ("SOKOL1000", "POL/Vehicule"),  # Sokol 1000 with sidecar (carries the scouts)
     "C2P": ("C2P", "POL/Vehicule"),  # C2P tracked tractor (tows the 40 mm wz. 36)
     # 40 mm wz. 36 Bofors: made from the game's Bofors by build_bofors40.py, kept in build/ (game data).
