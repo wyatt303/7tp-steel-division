@@ -48,6 +48,8 @@ HELPERS = {"fx_tourelle2_tir_01": "Fx_tourelle1_tir_01", "fx_stress_01": "Fx_Str
            "fx_vortex_d": "FX_Vortex_D", "fx_vortex_g": "FX_Vortex_G", "pilot": "Pilot", "pilot2": "Pilot2",
            "pilot3": "Pilot3"}
 PROPS = ("Helice_LS_1", "Helice_LS_2")
+FACING_BACK = ("Pilot2",)  # the dorsal gunner looks along his gun, to the rear
+TURNED = (-1.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 1.0)
 LUMA = np.array([0.299, 0.587, 0.114], np.float32)
 BLADE = np.array([0.20, 0.20, 0.205], np.float32)
 
@@ -279,6 +281,8 @@ def build(suffix, textures):
         obj.empty_display_size = 0.05
         bpy.context.collection.objects.link(obj)
         obj.location = where[label]
+        if name in FACING_BACK:
+            obj["eug_tm"] = TURNED
         objects[name] = obj
     bpy.context.view_layer.update()
     for name, obj in objects.items():

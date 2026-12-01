@@ -76,6 +76,7 @@ Wpis `PZL37B_POL` w `data/units.toml`, układ `aircraft`.
 | Cena i paczka | 150, zakładka lotnictwa, 1 samolot na kartę, 1 karta |
 
 - **Karabin obronny:** Ju 88 ma jeden ruchomy karabin na węźle `Tourelle_01`. Skrypt robi z niego karabin grzbietowy; karabin w nosie i brzuszny są nieruchomą częścią kadłuba i nie strzelają.
+- **Strzelec grzbietowy** (`Pilot2`) jest obrócony do tyłu, w stronę karabinu (`eug_tm`, jak strzelec w PZL.43A).
 - **Stery kierunku:** dwa węzły `Rudder_1` i `Rudder_2`, więc wygląd używa zestawu `DepictionOperator_Airfoil_WingsAndDoubleStabilizersAirplane`.
 - **Malowanie:** khaki z wierzchu, jasny błękit od spodu, szachownice na skrzydłach (z góry i z dołu) i na zewnętrznych stronach stateczników. Rumuńskie krzyże, żółte pasy i numery są usunięte.
 - **Podwozie:** siatki goleni i kół z SD2 w pliku `PZL37B_train`.
