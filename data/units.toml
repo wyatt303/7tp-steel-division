@@ -25,11 +25,12 @@ road_speed_kmh = 58              # prędkość na drodze
 strength = 8                     # wytrzymałość (MaxDamages)
 concealment = 1.5                # maskowanie: 1.0 = Very bad, 1.5 = Bad (jak lekkie czołgi w grze)
 # Pancerz (dws-xip.com): kadłub z przodu 17 mm (dolna płyta 10 mm), wieża 15 mm, strop 10 mm,
-# nad silnikiem 5 mm. W grze ok. 14,5 mm = 2, 20-25 mm = 3, 30 mm = 4-5 (Panzer II C, Luchs, Stuart).
-# Gra nie ma osobnego pancerza wieży, tylko przód, boki, tył i dach.
-armor_front = 2                  # pancerz: liczby na tarczach w oknie jednostki
+# nad silnikiem 5 mm, tył 9,5-13 mm. Gra nie ma osobnego pancerza wieży, tylko przód, boki, tył i dach.
+# Skala gry (baza jednostek, 7 grudnia 2026 r.): Panzer I B 13 mm dookoła = 2/2/2, Tetrarch 14 mm
+# i Humber 15 mm = 3/1/1, Locust 25 mm = 3/2/2, Panzer II C = 4/2/2. Tył 1 mają tylko transportery.
+armor_front = 3                  # pancerz: liczby na tarczach w oknie jednostki
 armor_sides = 2
-armor_rear = 1
+armor_rear = 2
 armor_top = "Toit_Lourd"         # dach: Toit_Lourd = zamknięty (Top: Enclosed)
 # Zapas amunicji w nabojach (dzielony przez rounds_per_salvo z sekcji [ammo...]).
 # Źródło: derela.pl, opis 7TP: 80 nabojów do Boforsa, 3960 do ckm (12 taśm po 330).
@@ -51,9 +52,9 @@ road_speed_kmh = 58
 strength = 8
 concealment = 1.5
 # Pancerz (dws-xip.com): kadłub jak w jednowieżowym, wieżyczki 13 mm, strop 5 mm.
-armor_front = 2
+armor_front = 3
 armor_sides = 2
-armor_rear = 1
+armor_rear = 2
 armor_top = "Toit_Lourd"
 # Zapas na JEDEN z dwóch ckm. Źródło: derela.pl, ok. 6000 nabojów na oba karabiny.
 ammo = { Ammo_ckm_wz30_vehicule = 2970 }
@@ -86,8 +87,9 @@ armor_sides = 1
 armor_rear = 1
 armor_top = "Toit_Lourd"
 # Zapas: TKS z nkm 20 mm przewoził standardowo 80 nabojów w 16 magazynkach po 5 (zbiam.pl, opis TKS
-# z nkm FK-A). Ile miał Orlik pod Pociechą, nie wiadomo. W grze: 16 serii (magazynków) po 5.
-ammo = { Ammo_nkm_wz38_AP = 80 }
+# z nkm FK-A). Ile miał Orlik pod Pociechą, nie wiadomo. Historycznie 16 serii (magazynków) po 5.
+# Dla asa podwojony zapas (decyzja z 7 grudnia 2026 r.): 160 nabojów, 32 magazynki.
+ammo = { Ammo_nkm_wz38_AP = 160 }
 
 # Myśliwiec PZL P.11c. Wszystko (dane, broń, wygląd w locie) z polskiego Hurricane'a z gry;
 # cztery działka 20 mm Hispano zamienione na cztery km wz. 33 kal. 7,92 mm (Browning, jak .303
@@ -554,9 +556,9 @@ speed_kmh = 22
 road_speed_kmh = 58
 strength = 8
 concealment = 1.5
-armor_front = 2
+armor_front = 3
 armor_sides = 2
-armor_rear = 1
+armor_rear = 2
 armor_top = "Toit_Lourd"
 ammo = { Ammo_Bofors_wz37_AP = 70, Ammo_Bofors_wz37_HE = 10, Ammo_ckm_wz30_vehicule = 3960 }
 
@@ -906,13 +908,17 @@ copy_of = "Ammo_Canon_M5_37mmL_AP"   # wpis gry, z którego kopiujemy resztę p�
 name = "Bofors37"                    # token napisu z sekcji [texts]
 caliber = "37mm"
 penetration = 6                      # przebicie (AP)
+# Przygniecenie ogniem idzie w grze za przebiciem: AP 5 = 293, AP 7 = 354, AP 8 = 390; dla AP 6 ok. 323.
+set = { SuppressDamages = "323.0" }
 accuracy = 4                         # celność na postoju (ACC)
 accuracy_moving = 1                  # celność w ruchu
 range_m = 1000                       # zasięg w metrach, jak w oknie jednostki
 rounds_per_salvo = 1                 # naboje pokazywane na jedną serię
 shots_per_salvo = 1                  # strzały w serii
-seconds_between_shots = 6.0          # ok. 10 strz./min w praktyce (dobroni.pl)
-seconds_between_salvos = 6.0
+# Historycznie ok. 10 strz./min (dobroni.pl), ale w grze każde działo czołgowe 37-50 mm ma 8 s
+# (Stuart, 39H, 2-funtówka); 5 s ma tylko holowany Pak 36.
+seconds_between_shots = 8.0
+seconds_between_salvos = 8.0
 
 [ammo.Ammo_Bofors_wz37_HE]
 copy_of = "Ammo_Canon_M5_37mmL_HE"
@@ -923,8 +929,8 @@ accuracy_moving = 1
 range_m = 1000
 rounds_per_salvo = 1
 shots_per_salvo = 1
-seconds_between_shots = 6.0
-seconds_between_salvos = 6.0
+seconds_between_shots = 8.0
+seconds_between_salvos = 8.0
 
 # Armata ppanc wz. 36: ta sama lufa i amunicja co w 7TP, ale z ziemi strzelała szybciej
 # (12-14 strz./min, Wikipedia). Przebicie jak w 7TP; M3 37 mm w grze ma 8, działo Stuarta 7.
@@ -933,6 +939,7 @@ copy_of = "Ammo_CanonTracte_M3_37mmL_AP"
 name = "Bofors36"
 caliber = "37mm"
 penetration = 6
+set = { SuppressDamages = "323.0" }  # jak Bofors w 7TP; M3 (AP 8) ma 390
 accuracy = 5                         # jak M3 w grze
 accuracy_moving = 1
 range_m = 1000

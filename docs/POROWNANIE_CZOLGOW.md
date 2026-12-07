@@ -8,8 +8,8 @@ W SD44 nie ma czeskich czołgów Panzer 35(t) ani 38(t). Na podwoziu 38(t) są t
 
 | Jednostka | Cena | Rok | Prędkość teren / droga | Pancerz przód / bok / tył | Dach | Maskowanie | Optyka |
 |---|---:|---:|---|---|---|---:|---:|
-| **7TP jednowieżowy (Bofors)** | **45** | 1939 | **22 / 58** | **2 / 2 / 1** | zamknięty | **1,5** | 60 |
-| **7TP dwuwieżowy (2 × ckm)** | **30** | 1939 | **22 / 58** | **2 / 2 / 1** | zamknięty | **1,5** | 60 |
+| **7TP jednowieżowy (Bofors)** | **45** | 1939 | **22 / 58** | **3 / 2 / 2** | zamknięty | **1,5** | 60 |
+| **7TP dwuwieżowy (2 × ckm)** | **30** | 1939 | **22 / 58** | **3 / 2 / 2** | zamknięty | **1,5** | 60 |
 | Panzer I Ausf. B | 30 | 1943 | 22 / 60 | 2 / 2 / 2 | zamknięty | 1,5 | 60 |
 | Panzer II C dowódczy | 55 | 1943 | 30 / 65 | 4 / 2 / 2 | zamknięty | 1,5 | 60 |
 | Panzer II C zwiadowczy (DLC) | 110 | 1943 | 30 / 65 | 4 / 2 / 2 | zamknięty | 1,5 | 200 |
@@ -30,7 +30,7 @@ Maskowanie: wyższa wartość to lepsze ukrycie. Gra pokazuje 1,0 jako „Very b
 
 | Jednostka | Broń | Przebicie AP | Celność | Zasięg | ROF | Zapas |
 |---|---|---:|---:|---:|---:|---:|
-| **7TP jednowieżowy** | **Bofors 37 mm** | **6** | 4 | 1000 | **10** | 70 AP + 10 HE |
+| **7TP jednowieżowy** | **Bofors 37 mm** | **6** | 4 | 1000 | **7,5** | 70 AP + 10 HE |
 | | **ckm wz. 30** | | 5 | 600 | **341** | 3960 |
 | **7TP dwuwieżowy** | **2 × ckm wz. 30** | | 5 | 600 | **341** | 2 × 2970 |
 | Panzer I B | 2 × MG34 | | 5 | 600 | 638 (para) | 3000 |
@@ -54,3 +54,11 @@ Maskowanie: wyższa wartość to lepsze ukrycie. Gra pokazuje 1,0 jako „Very b
 Wartości 7TP zmienia się w `data\units.toml`, a potem uruchamia `zainstaluj_mod.bat`. Maskowania i optyki nie ma jeszcze w tym pliku.
 
 **Zastosowano 26 listopada 2026 r.:** prędkość 7TP 22/58 km/h, ckm wz. 30 z przerwą 2 s (341 strz./min, taśmy po 330 bez zmian) i maskowanie 1,5 w obu wariantach. Tabele wyżej pokazują już nowe wartości. Ceny zostały bez zmian (45 i 30).
+
+**Zastosowano 7 grudnia 2026 r.** po porównaniu z pełną bazą jednostek gry (arkusz `Steel_Division_Normandy_44_pelna_baza.xlsx`, dane z SteelDivisionDB):
+
+- **Pancerz 7TP 3 / 2 / 2** zamiast 2 / 2 / 1 (wszystkie trzy warianty). Tył 1 mają w grze tylko transportery; Panzer I B z 13 mm dookoła ma 2 / 2 / 2, Tetrarch (14 mm) i Humber (15 mm) mają z przodu 3, a 7TP miał 17 mm.
+- **Bofors w czołgu strzela co 8 s** zamiast co 6 s (ROF 7,5), jak każde działo czołgowe 37–50 mm w grze. Uwaga z punktu 4 o szybkostrzelności 10 jest już nieaktualna. Holowana armata wz. 36 zostaje przy 5 s, jak Pak 36.
+- **Przygniecenie ogniem pocisku ppanc 323** zamiast 354 (także armata wz. 36, wcześniej 390). Gra wiąże je z przebiciem: AP 5 = 293, AP 7 = 354, AP 8 = 390.
+- **Etykieta jednostki:** generator wpisuje `PlatingValue` (pancerz przodu) i `APValueForGhost` (najlepsze przebicie) z naszych ustawień. Wcześniej zostawały po wzorcu, np. 7 i 11 po Cromwellu. Dotyczy wszystkich naszych jednostek z pancerzem liczbowym.
+- Ceny bez zmian (45, 30, dowódcy 55). W grze niesprawdzone.

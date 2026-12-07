@@ -637,6 +637,15 @@ def patch_unit(text, info):
         text = set_field(text, "ArmorDescriptor" + side,
                          "ArmorDescriptor_Blindage_%d" % value if isinstance(value, int) else "ArmorDescriptor_" + value)
     text = set_field(text, "ArmorDescriptorTop", "ArmorDescriptor_" + info["armor_top"])
+    # The label's armour and gun numbers: in the game's armoured units PlatingValue is the front armour
+    # and APValueForGhost the best penetration (Stuart 5 and 7, H39 4 and 5). Without this they stay
+    # as in the copied unit (7 and 11 from the Cromwell on the 7TP).
+    if isinstance(info["armor_front"], int) and re.search(r"(?m)^\s*PlatingValue\s*=", text):
+        text = set_field(text, "PlatingValue", info["armor_front"])
+    own = list(info.get("stocks", [])) + list(info.get("replace_ammo", {}).values())
+    penetration = [AMMO[a]["penetration"] for a in own if "penetration" in AMMO.get(a, {})]
+    if penetration and re.search(r"(?m)^\s*APValueForGhost\s*=", text):
+        text = set_field(text, "APValueForGhost", max(penetration))
     text = set_field(text, "MaxDamages", str(float(info["strength"])))
     # In every game unit MaxHPForHUD equals MaxDamages, and so does NbSoldiers where there is one
     # (infantry and towed guns); the unit panel shows NbSoldiers as Strength for those.

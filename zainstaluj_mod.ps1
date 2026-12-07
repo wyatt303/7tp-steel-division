@@ -2,6 +2,12 @@
 #
 #   zainstaluj_mod.bat                      (dwuklik albo z wiersza polecen)
 #   powershell -ExecutionPolicy Bypass -File zainstaluj_mod.ps1 [-ModName Mod_Wrzesien1939] [-NoActivate] [-Yes]
+#   powershell -ExecutionPolicy Bypass -File zainstaluj_mod.ps1 -OnlyStats     (albo tylko_statystyki.bat)
+#
+# -OnlyStats: szybka instalacja po zmianie liczb w data\units.toml (ceny, pancerz, bron, zapasy, karty
+# battlegroupy). W istniejacym modzie przywraca czyste pliki danych gry, dodaje jednostki od nowa
+# i generuje mod. Modele, karty i ikony zostaja z ostatniej pelnej instalacji, wiec po dodaniu nowej
+# jednostki albo zmianie modelu czy grafiki potrzebna jest pelna instalacja.
 #
 # Kroki:
 #   1. sprawdza, czy gra jest zamknieta i czy sa gra, Blender i jego Python,
@@ -23,7 +29,8 @@ param(
     [string]$ModName = 'Mod_Wrzesien1939',
     [switch]$NoActivate,
     [switch]$Yes,
-    [switch]$OnlyGenerate   # tylko wlasne grafiki z graphic i GenerateMod.bat w istniejacym modzie
+    [switch]$OnlyGenerate,  # tylko wlasne grafiki z graphic i GenerateMod.bat w istniejacym modzie
+    [switch]$OnlyStats      # tylko jednostki z data\units.toml i GenerateMod.bat w istniejacym modzie
 )
 
 $ErrorActionPreference = 'Stop'
@@ -67,6 +74,42 @@ if ($OnlyGenerate) {
     if (-not (Test-Path (Join-Path $ModDir "GenerateMod.bat"))) { Fail "Nie ma moda $ModDir. Uruchom pelna instalacje." }
     Step "Wlasne grafiki z folderu graphic (bez reinstalacji)"
     Invoke-Python "apply_graphics.py" "GRAPHICS_DONE" @($Project, $ModDir)
+} elseif ($OnlyStats) {
+    if (-not (Test-Path (Join-Path $ModDir "GenerateMod.bat"))) { Fail "Nie ma moda $ModDir. Uruchom pelna instalacje." }
+    $icons = Join-Path $Project 'build\unit_icons'
+    if (-not (Test-Path $icons)) { Fail "Nie ma ikon w $icons. Uruchom pelna instalacje." }
+
+    Step 'Czyste pliki danych gry (modele, karty i ikony zostaja)'
+    # The same files CreateNewMod.bat puts into a new mod: the loose files of Mods\ModData\GameData,
+    # base.zip and the DLC archives. Our scripts only change these; what they add stays in place.
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    function Expand-Over([string]$Zip, [string]$Target) {
+        $archive = [IO.Compression.ZipFile]::OpenRead($Zip)
+        try {
+            foreach ($entry in $archive.Entries) {
+                if (-not $entry.Name) { continue }  # a folder
+                $path = Join-Path $Target $entry.FullName
+                New-Item -ItemType Directory -Force (Split-Path $path) | Out-Null
+                [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $path, $true)
+            }
+            return $archive.Entries.Count
+        } finally { $archive.Dispose() }
+    }
+    Copy-Item (Join-Path $Mods 'ModData\GameData') $ModDir -Recurse -Force
+    $count = Expand-Over (Join-Path $Mods 'ModData\base.zip') $ModDir
+    Get-ChildItem $Mods -Directory -Filter 'ModDataDLC_*' | ForEach-Object {
+        $count += Expand-Over (Join-Path $_.FullName 'base.zip') (Join-Path $ModDir 'GameData')
+    }
+    Write-Host "   Przywrocono $count plikow."
+
+    Step 'Jednostki i battlegroupa'
+    Invoke-Python 'create_battlegroup.py' 'BATTLEGROUP_DONE' @($ModDir)
+
+    Step 'Ikony jednostek i obrazki broni (z ostatniej pelnej instalacji)'
+    Invoke-Python 'patch_unit_icons.py' 'ICONS_PATCHED' @($ModDir, $icons, (Join-Path $BackupRoot "${Stamp}_ikony"))
+
+    Step 'Wlasne grafiki z folderu graphic'
+    Invoke-Python 'apply_graphics.py' 'GRAPHICS_DONE' @($Project, $ModDir)
 } else {
 
 if (Test-Path $ModDir) {
@@ -131,7 +174,7 @@ Step 'Generowanie moda (GenerateMod.bat), to potrwa kilka minut'
 $meshPack = Join-Path $ModDir 'Gen\PC\Mesh\Pack\GfxDescriptor\Mesh_Mod.spk'
 $started = Get-Date
 function Test-NewOutput {
-    if ($OnlyGenerate) {
+    if ($OnlyGenerate -or $OnlyStats) {
         return [bool](Get-ChildItem (Join-Path $ModDir 'Gen\PC') -Recurse -File -ErrorAction SilentlyContinue |
             Where-Object { $_.LastWriteTime -gt $started } | Select-Object -First 1)
     }
@@ -157,7 +200,7 @@ while (-not $gen.HasExited) {
 }
 Get-Content $log -ErrorAction SilentlyContinue | Select-Object -Last 3 | ForEach-Object { Write-Host "   $_" }
 if (-not $stopped -and $gen.ExitCode -ne 0) { Fail "GenerateMod.bat zakonczyl sie kodem $($gen.ExitCode). Log: $log" }
-if (-not $OnlyGenerate -and -not (Test-NewOutput)) { Fail "GenerateMod.bat nie zbudowal modeli moda. Log: $log" }
+if (-not $OnlyGenerate -and -not $OnlyStats -and -not (Test-NewOutput)) { Fail "GenerateMod.bat nie zbudowal modeli moda. Log: $log" }
 
 if ($NoActivate) {
     Step 'Mod nie zostal wlaczony (-NoActivate)'

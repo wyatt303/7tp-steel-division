@@ -49,6 +49,23 @@ Opcja `-OnlyGenerate` wstawia tylko Twoje grafiki z `graphic\` i generuje istnie
 powershell -ExecutionPolicy Bypass -File D:\Mod\Wrzesien1939\zainstaluj_mod.ps1 -OnlyGenerate
 ```
 
+## Szybka instalacja po zmianie statystyk
+
+Po zmianie samych liczb w `data\units.toml` (ceny, pancerz, prędkość, broń, zapasy amunicji) albo kart battlegroupy wystarczy dwuklik na `tylko_statystyki.bat`, czyli:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File D:\Mod\Wrzesien1939\zainstaluj_mod.ps1 -OnlyStats
+```
+
+Ten tryb działa na istniejącym modzie i pomija budowanie modeli, eksport, karty i ikony, które zajmują większość czasu pełnej instalacji:
+
+1. Przywraca czyste pliki danych gry w folderze moda (te same, które wkłada tam `CreateNewMod.bat`). Wyeksportowane modele i grafiki zostają.
+2. Dodaje jednostki i battlegroupę od nowa (`create_battlegroup.py`).
+3. Podpina ikony z ostatniej pełnej instalacji (`build\unit_icons`) i własne grafiki z `graphic\`.
+4. Generuje mod i włącza go w `Config.ini`.
+
+Pełna instalacja jest potrzebna po dodaniu nowej jednostki albo broni z własnym obrazkiem, po zmianie modelu, karty lub ikony i przy pierwszej instalacji. Stary mod nie jest w tym trybie przenoszony do kopii.
+
 ## Czego mod jeszcze nie zawiera
 
 Pozostałe modele z `models\` (bombowiec PZL.23B Karaś) nie są jeszcze jednostkami w battlegroupie. Gdy powstaną dla nich wpisy w `create_battlegroup.py`, trzeba je też dopisać do listy `MODELS` w `scripts\export_models.py`.
