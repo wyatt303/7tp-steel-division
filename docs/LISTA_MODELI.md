@@ -49,7 +49,7 @@ Wszystkie modele mają wersje High, Mid i Low, tekstury i eksport wtyczką bez b
 | Renault FT | `FT17`, generowany ze Steel Division 2 do `build/` | FT z SD2 (bez krzyży), broń R35 z gry | 9915 / 2225 / 1054 | [MODEL_FT17](MODEL_FT17.md) |
 | Renault R35 | `R35`, generowany z modelu gry do `build/` | zdobyczny R35 z gry (przemalowany), broń bez zmian | 5907 / 2027 / 614 | [MODEL_R35](MODEL_R35.md) |
 | PZL.43A | `PZL43A`, generowany ze Steel Division 2 do `build/` | PZL.43A z SD2 (przemalowany), broń jak Ju 87D | 11 032 / 3839 / 1048 | [MODEL_PZL43A](MODEL_PZL43A.md) |
-| PZL.37B Łoś | `PZL37B`, generowany ze Steel Division 2 do `build/` | PZL.37B z SD2 (przemalowany), dane polskiego Mosquito, broń i wygląd jak Ju 88 S | 7088 / 2695 / 1213 | [MODEL_KARAS_LOS](MODEL_KARAS_LOS.md) |
+| PZL.37B Łoś | `PZL37B`, generowany ze Steel Division 2 do `build/` | PZL.37B z SD2 (przemalowany), dane polskiego Mosquito, broń i wygląd jak Ju 88 S | 7088 / 2184 / 745 | [MODEL_KARAS_LOS](MODEL_KARAS_LOS.md) |
 | Haubica 100 mm wz. 14/19 | `HOW100` + `Boites_HOW100`, generowana z modelu gry do `build/` | leFH 14/19(t) z gry (przemalowana) | 5862 / 1987 / 598 | [MODEL_HOW100](MODEL_HOW100.md) |
 | Armata ppanc 37 mm wz. 36 (Bofors) | `WZ36_BOFORS` + `Boites_WZ36_BOFORS`, od 30.11.2026 generowany ze Steel Division 2 do `build/` (własny model: 1780 / 1036 / 264) | Bofors z SD2, osie i animacje M3 37 mm | 8758 / 3768 / 296 | [MODEL_WZ36](MODEL_WZ36.md) |
 

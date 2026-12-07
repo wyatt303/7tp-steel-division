@@ -33,8 +33,14 @@ TEX = os.path.join(OUT, "textures")
 BASE = r"assets\3d\units\rou\avion\pzl_p_37_b_rou"
 SOURCE = BASE + r"\pzl_p_37_b_rou.ase2ndfbin"
 TRAIN = BASE + r"\pzl_p_37_b_rou_train.ase2ndfbin"
-# Suffix: (triangles without the glass, texture size).
-VERSIONS = {"": (7200, 2048), "_MID": (2600, 1024), "_LOW": (800, 256)}
+# Mid and Low are the meshes of SD2 itself (decimating High to their size tears the wings off).
+# Mid has a texture layout of its own; Low is drawn on the sheet all Romanian aircraft share at
+# that distance, which stays at its full size because the Los takes only a part of it.
+SOURCES = {"": SOURCE, "_MID": BASE + r"_mid\pzl_p_37_b_rou_mid.ase2ndfbin",
+           "_LOW": r"assets\3d\units\rou\avion\lods\pzl_p_37_b_rou_low.ase2ndfbin"}
+PAINT = {"": BASE, "_MID": BASE + "_mid", "_LOW": r"assets\3d\units\rou\avion\lods"}
+# Suffix: texture size (0: as it is).
+VERSIONS = {"": 2048, "_MID": 1024, "_LOW": 0}
 # Node of the compiled skeleton -> object. The dorsal gun (the second turret in SD2) is the first here.
 OBJECTS = {"chassis": "Chassis", "aileron_d": "Aileron_D", "aileron_g": "Aileron_G",
            "bloc_moteur_1": "Bloc_Moteur_1", "helice_ls_1": "Helice_LS_1", "bloc_moteur_2": "Bloc_Moteur_2",
@@ -67,10 +73,10 @@ def normals_object(objects):
         uv = src.uv_layers.active.data
         corners = src.corner_normals
         verts, faces, coords = [], [], []
-        for tri in src.loop_triangles:
+        for tri in sorted(src.loop_triangles, key=lambda t: t.normal.z):
             faces.append(tuple(range(len(verts), len(verts) + 3)))
             for loop in tri.loops:
-                verts.append(tuple(corners[loop].vector))
+                corner = corners[loop].vector; verts.append(tuple(tri.normal if tri.normal.z > 0.3 and corner.z < 0.15 else corner))
                 coords.append(tuple(uv[loop].uv))
         me = bpy.data.meshes.new("n_" + obj.name)
         me.from_pydata(verts, [], faces)
@@ -230,11 +236,12 @@ def unwrap(parts):
     return parts
 
 
-def read():
-    """Objects of the model at full detail."""
-    parts, nodes = SD2.read_model(ARCHIVES, SOURCE)
+def read(suffix):
+    """Objects of one version of the model. Low has no gun: its nodes come from High, empty."""
+    parts, nodes = SD2.read_model(ARCHIVES, SOURCES[suffix])
     unwrap(parts)
-    where = {label: np.array(position) for label, _, position in nodes}
+    where = {label: np.array(position) for label, _, position in SD2.read_model(ARCHIVES, SOURCE)[1]}
+    where.update({label: np.array(position) for label, _, position in nodes})
     names = [label for label, _, _ in nodes]
     objects, panes, fixed = {}, None, []
     for part in parts:
@@ -253,29 +260,34 @@ def read():
         obj.select_set(True)
     bpy.context.view_layer.objects.active = objects["Chassis"]
     bpy.ops.object.join()
+    for label, name in OBJECTS.items():
+        if name not in objects:
+            objects[name] = bpy.data.objects.new(name, bpy.data.meshes.new(name))  # the exporter wants gun nodes as meshes
+            objects[name].data.uv_layers.new(name="UVMap")
+            bpy.context.collection.objects.link(objects[name])
+            objects[name].location = where[label]
     bpy.context.view_layer.update()
     return objects, panes, where
 
 
 def build(suffix, textures):
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    objects, panes, where = read()
-    target, size = VERSIONS[suffix]
+    objects, panes, where = read(suffix)
+    meshes = [o for o in objects.values() if o.type == "MESH"]
+    size = VERSIONS[suffix]
+    textures = textures.setdefault(PAINT[suffix], {})
     if not textures:
-        diffuse, specular, glossiness, normal = B.pictures(ARCHIVES, BASE)
+        diffuse, specular, glossiness, normal = B.pictures(ARCHIVES, PAINT[suffix])
         if not os.environ.get("PZL37_ORIGINAL"):  # set: keep the paint of SD2, to compare
-            diffuse, specular, glossiness = repaint(diffuse, (specular, glossiness), list(objects.values()))
+            diffuse, specular, glossiness = repaint(diffuse, (specular, glossiness), [o for o in meshes if o.data.polygons])
         textures.update({"": diffuse, "_SC": specular, "_GLO": glossiness, "_NM": normal})
     for kind, picture in textures.items():
-        B.save_png(TEX, STEM + suffix + kind + ".png", shrink(picture, size))
+        B.save_png(TEX, STEM + suffix + kind + ".png", shrink(picture, size) if size else picture)
     mat = B.main_material(STEM, TEX, suffix)
-    for obj in objects.values():
+    for obj in meshes:
         obj.data.materials.clear()
         obj.data.materials.append(mat)
-    B.decimate(list(objects.values()), target)
     panes.data.materials.append(glass.material(STEM, TEX))
-    if suffix:
-        B.decimate([panes], {"_MID": 110, "_LOW": 60}[suffix])
     for label, name in HELPERS.items():
         obj = bpy.data.objects.new(name, None)
         obj.empty_display_size = 0.05

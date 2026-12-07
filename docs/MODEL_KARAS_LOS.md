@@ -79,6 +79,7 @@ Wpis `PZL37B_POL` w `data/units.toml`, układ `aircraft`.
 - **Strzelec grzbietowy** (`Pilot2`) jest obrócony do tyłu, w stronę karabinu (`eug_tm`, jak strzelec w PZL.43A).
 - **Stery kierunku:** dwa węzły `Rudder_1` i `Rudder_2`, więc wygląd używa zestawu `DepictionOperator_Airfoil_WingsAndDoubleStabilizersAirplane`.
 - **Malowanie:** khaki z wierzchu, jasny błękit od spodu, szachownice na skrzydłach (z góry i z dołu) i na zewnętrznych stronach stateczników. Rumuńskie krzyże, żółte pasy i numery są usunięte.
+- **Poziomy szczegółowości:** Mid i Low to gotowe siatki z SD2 (2184 i 745 trójkątów), bo upraszczanie siatki High do tej wielkości urywało skrzydła. Mid ma własny układ tekstury, a Low jest narysowany na wspólnym arkuszu wszystkich rumuńskich samolotów (`ROU/Avion/LODs`), więc każdy poziom jest przemalowywany osobno, a tekstura Low zostaje w pełnym rozmiarze. Low nie ma karabinu; jego węzły są pustymi siatkami, bo eksporter wymaga siatek.
 - **Podwozie:** siatki goleni i kół z SD2 w pliku `PZL37B_train`.
 - **Współrzędne tekstury:** w paczkach SD2 współrzędna V jest zapisana na 10 bitach i wartość 1,0 wraca jako 0,0. Skrypt przesuwa takie wierzchołki z powrotem (funkcja `unwrap`), inaczej część trójkątów rozciąga się przez całą teksturę.
 - **Własny model** z `models/PZL37B` (`build_los.py`) zostaje w repozytorium, ale mod go nie używa.
