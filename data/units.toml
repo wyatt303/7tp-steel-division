@@ -339,6 +339,33 @@ armor_rear = "Infanterie_Lourd"
 armor_top = "Infanterie_Lourd"
 ammo = { Ammo_ckm_wz1910 = 2500 }  # 10 taśm po 250, jak Vickers w grze
 
+# Ckm wz. 30: podstawowy ciężki karabin maszynowy Wojska Polskiego, polskie rozwinięcie Browninga
+# M1917 (7,92 mm, lufa 720 mm, taśma parciana na 330 nabojów). Model robi scripts/build_ckm30.py z
+# Browninga M1917 z gry (dłuższa lufa z chłodnicą, tłumik płomienia, khaki), więc wygląd, animacje i
+# broń są z amerykańskiego M1917 z gry, a dane jednostki z polskiego Vickersa.
+[units.CKM30_POL]
+model = "CKM30"
+asset_folder = "POL/Canon"
+unit_base = "HMG_Vickers_POL"
+weapon_base = "HMG_M1917_Browning_US"
+layout = "gun"
+stocks = ["Ammo_ckm_wz30"]
+rts_texture = "Texture_RTS_H_HMG_M1917_Browning"
+name = "CKM30"
+alias = "ckm wz.30"
+price = 20                         # jak Vickers i M1917 w grze
+year = 1930
+speed_kmh = 15
+road_speed_kmh = 15
+strength = 4
+concealment = 4.0
+gun_traverse_deg = 120             # jak ckm-y w grze
+armor_front = "Infanterie_Lourd"
+armor_sides = "Infanterie_Lourd"
+armor_rear = "Infanterie_Lourd"
+armor_top = "Infanterie_Lourd"
+ammo = { Ammo_ckm_wz30 = 3300 }    # 10 taśm po 330
+
 # Moździerz 81 mm wz. 31 (Stokes-Brandt na licencji). Model ze Steel Division 2
 # (scripts/build_moz81.py). Wszystko poza modelem z polskiego moździerza 3-calowego z gry, który
 # sam pokazuje amerykański moździerz 81 mm M1, też Brandta: dane, polska obsługa, animacje.
@@ -574,9 +601,9 @@ weapon_base = "Rifle_Leader_POL"
 layout = "infantry"
 transporter = "LAZIKT_POL"         # w grze transporter dowodzenia; u nas Fiat 508 Łazik
 figures = { "" = "POL39_Rifle_2", "_Secondary" = "POL39_Rifle", "_1" = "POL39_Rifle", "_2" = "POL39_Rifle_2" }
-replace_ammo = { Ammo_Sten_x2 = "Ammo_kb_wz98_x2", Ammo_Lee_Enfield_x2 = "Ammo_kb_wz98_x2", Ammo_PIAT = "Ammo_kb_ppanc_wz35" }
-depiction_replace = { "Gfx_Sten(" = "Gfx_Kar98k(", "Gfx_LeeEnf(" = "Gfx_Kar98k(", "Gfx_PIAT(" = "Gfx_PzB_39(" }
-replace_fx = { "FXInfantryWeapon_Sten_x2" = "FXInfantryWeapon_Kar98_x2", "SFXWeapon_Sten_x2" = "SFXWeapon_Kar98_x2", "Lee_Enfield_x2" = "Kar98_x2", "FXInfantryWeapon_PIAT" = "FXInfantryWeapon_Kar98_x2" }
+replace_ammo = { Ammo_Sten_x2 = "Ammo_pm_Mors_x2", Ammo_Lee_Enfield_x2 = "Ammo_kb_wz98_x2", Ammo_PIAT = "Ammo_kb_ppanc_wz35" }
+depiction_replace = { "Gfx_Sten(" = "Gfx_Mors(", "Gfx_LeeEnf(" = "Gfx_Kar98k(", "Gfx_PIAT(" = "Gfx_PzB_39(" }
+replace_fx = { "Lee_Enfield_x2" = "Kar98_x2", "FXInfantryWeapon_PIAT" = "FXInfantryWeapon_Kar98_x2" }
 name = "DOW39"
 alias = "DOWODCA PLUTONU 1939"
 price = 20                         # jak w grze
@@ -1075,6 +1102,13 @@ copy_of = "Ammo_Kar98_x2"
 only_by_replace_ammo = true
 name = "KbWz98"
 
+# Pistolet maszynowy wz. 39 Mors (9 mm Parabellum, magazynek 24 naboje). Wszystkie wartości jak
+# dwa Steny z gry; ma go tylko drużyna dowódcy plutonu (DOW39_POL). Wyprodukowano ok. 39 sztuk.
+[ammo.Ammo_pm_Mors_x2]
+copy_of = "Ammo_Sten_x2"
+only_by_replace_ammo = true
+name = "PmMors"
+
 # Kb ppanc wz. 35 "Ur". Wpis kopiuje PIAT-a, żeby zachować zachowanie piechoty przeciwpancernej
 # (zmiana broni w rękach, animacja), a wartości są jak brytyjskiego karabinu ppanc Boys z gry
 # (przebicie 3, pocisk zamiast granatu, przebicie spada z odległością), z zasięgiem 300 m.
@@ -1109,6 +1143,14 @@ copy_of = "Ammo_HMG_Vickers_courte_portee"
 name = "CkmWz1910"
 caliber = "7_92mm"
 rounds_per_salvo = 250
+
+# Ckm wz. 30 na trójnogu: wszystkie wartości jak w Browningu M1917 z gry, polska nazwa, kaliber
+# i taśma na 330 nabojów.
+[ammo.Ammo_ckm_wz30]
+copy_of = "Ammo_Browning_M1917"
+name = "CkmWz30"
+caliber = "7_92mm"
+rounds_per_salvo = 330
 
 # Moździerz 81 mm wz. 31: granaty odłamkowe i dymne, wszystkie wartości jak w moździerzu 3-calowym z gry.
 [ammo.Ammo_Mozdzierz_wz31]
@@ -1160,7 +1202,15 @@ caliber = "50kg"
 # Napisy widoczne w grze (token = tekst). Tokeny mają najwyżej 10 znaków.
 # ---------------------------------------------------------------------------------------------
 
+# Własna broń ręczna piechoty: model (scripts/build_mors.py, eksport do POL/Armes) i szablon
+# wyglądu skopiowany z broni gry. Drużyna bierze ją przez depiction_replace ("Gfx_Sten(" = "Gfx_Mors(").
+[hand_weapons.Mors]
+model = "MORS"
+asset_folder = "POL/Armes"
+copy_of = "Sten"
+
 [texts]
+PmMors = "9mm pm wz.39 Mors"
 TP7JW = "7TP 37mm Bofors"
 TP7DW = "7TP twin-turret"
 Bofors37 = "37mm Bofors wz.37"
@@ -1199,6 +1249,7 @@ LAZIKT = "Fiat 508 Łazik"
 KbUr = "7.92mm kb ppanc wz.35"
 KbWz98 = "7.92mm kb wz.98a"
 MAXIM = "ckm wz.1910 Maxim"
+CKM30 = "ckm wz.30"
 CkmWz1910 = "7.92mm ckm wz.1910/28"
 MOZ81 = "81mm wz.31 mortar"
 Mozdz81 = "81mm wz.31 Stokes-Brandt"

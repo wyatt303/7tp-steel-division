@@ -103,6 +103,8 @@ PACKS = [  # name, unit, phase, experience (0-3), units in the pack, cards, fact
     # Renault R35 of the 21st Light Tank Battalion: two tanks per card, two cards.
     # Maxim wz. 1910 heavy machine gun: two guns per card, two cards.
     ("Descriptor_Deck_Pack_POL_MAXIM", "MAXIM_POL", 0, 0, 2, 2, "Infanterie"),
+    # Ckm wz. 30, the standard heavy machine gun: two guns per card, three cards.
+    ("Descriptor_Deck_Pack_POL_CKM30", "CKM30_POL", 0, 0, 2, 3, "Infanterie"),
     # 81 mm wz. 31 mortar: two mortars per card, carried by their crews, two cards.
     ("Descriptor_Deck_Pack_POL_MOZ81", "MOZ81_POL", 0, 0, 2, 2, "Art"),
     # 75 mm wz. 1897 field gun: two guns with Fiat tractors per card, two cards.
@@ -514,6 +516,32 @@ def build_infantry():
             lines.append("export ModelFile_%s%s is 'GameData:Assets\\3D\\Units\\%s\\%s%s.Ase2NdfBin'"
                          % (name, suffix, folder, figure, "_LOW" if low else ""))
     append(files, ["\r\n".join(lines)])
+
+    # Our own hand weapons ([hand_weapons] in data/units.toml): the model file and a depiction
+    # template copied from a game weapon's. The squads ask for them by depiction_replace
+    # ("Gfx_Sten(" -> "Gfx_Mors("). The mesh is a mod file, so its template has
+    # CivMask/MeshModding whatever mask the squad passes.
+    weapons = SETTINGS.get("hand_weapons", {})
+    if weapons:
+        append(files, ["\r\n".join("export ModelFile_%s is 'GameData:Assets\\3D\\Units\\%s\\%s\\%s.Ase2NdfBin'"
+                                    % (name, "\\".join(w["asset_folder"].split("/")), w["model"], w["model"])
+                                    for name, w in weapons.items())])
+        path = os.path.join(GENERATED, "Infanterie", "GeneratedDepictionInfantryWeapons.ndf")
+        text = read(path)
+        blocks = []
+        for name, w in weapons.items():
+            base = w["copy_of"]
+            for kind in ("TemplateMeshDescriptor_", "Gfx_"):
+                start = re.search(r"(?m)^template %s%s\s*\[" % (kind, re.escape(base)), text)
+                if not start:
+                    raise RuntimeError("No template %s%s for the hand weapon %s" % (kind, base, name))
+                end = matching(text, text.index("(", matching(text, text.index("[", start.start()))))
+                block = text[start.start():end]
+                block = re.sub(r"\b(TemplateMeshDescriptor_|Gfx_|ModelFile_)%s\b" % re.escape(base), r"\g<1>" + name, block)
+                if kind == "TemplateMeshDescriptor_":
+                    block = set_field(block, "CivMask", "CivMask/MeshModding")
+                blocks.append(block)
+        append(path, blocks)
 
     effects = os.path.join(GENERATED, "Infanterie", "GeneratedInfanterieWeaponsUnites.ndf")
     text = read(effects)

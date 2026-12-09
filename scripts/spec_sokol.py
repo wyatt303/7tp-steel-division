@@ -2,7 +2,7 @@
 
 Faces +Y, right +X, ground Z=0. The motorcycle sits on the left and the sidecar on the
 right, as on the game's BMW R75, whose node layout this copies:
-Chassis, Axis (steering: fork, handlebar, front mudguard, headlamp), Motard (rider),
+Chassis, Axis (steering: fork, handlebar, front mudguard, headlamp), no Motard (rider),
 Tourelle_01 -> Axe_Canon_01 -> Canon_01 (the gun on the sidecar mount), wheels
 Roue_Droite_01 (front, steered), Roue_03 (rear), Roue_02 (sidecar) without parents,
 helpers Roue_Gauche_01, Tireur, Fx_Stress_01/02 and FX_Fumee_Roue_D1/G1.
@@ -38,24 +38,43 @@ HEADLAMP = (BIKE_X, 0.55, 1.01)
 
 # Sidecar body: plan stations (Y, half width, bottom Z, top Z), nose to tail.
 SIDECAR = [(0.80, 0.04, 0.46, 0.54), (0.55, 0.20, 0.32, 0.68), (0.20, 0.29, 0.27, 0.73), (-0.30, 0.30, 0.27, 0.75),
-           (-0.70, 0.27, 0.30, 0.73), (-0.88, 0.16, 0.38, 0.66)]
+           (-0.70, 0.27, 0.30, 0.73), (-0.88, 0.16, 0.38, 0.66), (-0.94, 0.06, 0.46, 0.58)]
 SEAT_OPENING = (0.30, -0.25)           # Y range of the sidecar cockpit
+TUB_RATIO = 0.72                       # cockpit width as a share of the body width
+TUB_FLOOR = 0.10                       # cockpit floor above the body's bottom
 
 MOUNT = (SIDE_X + 0.06, 0.40, 1.00)    # gun pivot on the tall sidecar pintle
 MUZZLE_Y = MOUNT[1] + 0.78
-SPARE = (SIDE_X, -0.60, 0.81)          # spare wheel lying flat on the rear deck
+SPARE = (SIDE_X, -0.60)                # spare wheel lying flat on the rear deck
+CANISTER = (SIDE_X + 0.37, 0.38, 0.40) # fuel canister on the sidecar frame
 TIREUR = (SIDE_X, -0.05, 0.55)
 TURRETS = {1: {"center": MOUNT, "mount": MOUNT, "muzzle_y": MUZZLE_Y}}
 
 MUFFLER = (BIKE_X + 0.14, -0.80, 0.16)
 
-# Paint: Polish army khaki on the machine; rider in khaki uniform with a wz. 31 helmet.
-PART_RIDER, PART_SKIN = 5, 6
-PART_IDS = {"Motard": PART_RIDER}
-KHAKI = (0.27, 0.27, 0.18)
-UNIFORM = (0.33, 0.31, 0.21)
-LEATHER = (0.12, 0.08, 0.05)
-METAL = (0.22, 0.22, 0.21)
+# Paint. build_sokol.py gives every face one of these numbers (face attribute paint_id) and
+# texture_tk.py passes it to paint_color as the part. 1 and 2 are taken (tyres and tracks).
+P_KHAKI, P_ALU, P_IRON, P_EXHAUST, P_LEATHER, P_BAG, P_WOOD, P_GUN, P_RUBBER, P_GLASS, P_RED, P_DARK, P_PLATE, P_SPARE = range(10, 24)
+PART_RIDER = 5
+KHAKI = (0.39, 0.38, 0.24)             # Polish army khaki, as it reads next to the game's vehicles
+PAINT = {
+    P_KHAKI: KHAKI,
+    P_ALU: (0.56, 0.56, 0.53),         # crankcase, gearbox, caps
+    P_IRON: (0.15, 0.15, 0.15),        # cylinders, springs, chain case, footboards
+    P_EXHAUST: (0.24, 0.20, 0.17),
+    P_LEATHER: (0.17, 0.11, 0.07),     # saddle, pads, sidecar seat
+    P_BAG: (0.40, 0.25, 0.12),         # saddlebags
+    P_WOOD: (0.36, 0.22, 0.11),        # butt, fore-end and grip of the rkm
+    P_GUN: (0.11, 0.11, 0.12),
+    P_RUBBER: (0.09, 0.09, 0.09),
+    P_GLASS: (0.60, 0.62, 0.58),       # lamp lenses
+    P_RED: (0.50, 0.06, 0.05),         # tail lamp
+    P_DARK: (0.23, 0.23, 0.17),        # wheel rims, hubs, spokes
+    P_PLATE: (0.07, 0.07, 0.07),       # number plates: black, white edge
+}
+AO_FLOOR = 0.50      # thin tubes shade each other; the tankettes' 0.32 leaves the frame almost black
+TYRE_TREAD = 46      # tread blocks round a tyre
+TYRE_INNER = 0.80    # the rubber starts here (share of the radius); inside are the rim and spokes
 
 
 def is_tyre(name):
@@ -68,24 +87,41 @@ def is_tyre(name):
 
 def paint_color(pos, nrm, np, part=None):
     color = np.tile(np.array(KHAKI, np.float32), (len(pos), 1))
-    # Bare metal engine and exhaust area of the motorcycle.
-    engine = (np.abs(pos[:, 0] - BIKE_X) < 0.16) & (pos[:, 2] < 0.60) & (pos[:, 2] > 0.14) & (np.abs(pos[:, 1]) < 0.36)
-    color[engine] = METAL
-    saddle = (np.abs(pos[:, 0] - BIKE_X) < 0.15) & (np.abs(pos[:, 1] + 0.23) < 0.16) & (pos[:, 2] > 0.72) & (pos[:, 2] < 0.82)
-    color[saddle] = LEATHER
-    bags = (np.abs(np.abs(pos[:, 0] - BIKE_X) - 0.17) < 0.06) & (np.abs(pos[:, 1] + 0.85) < 0.17) & (pos[:, 2] > 0.44) & (pos[:, 2] < 0.72)
-    color[bags] = (0.40, 0.22, 0.10)
-    pad = (np.abs(pos[:, 0] - BIKE_X) < 0.10) & (np.abs(pos[:, 1] + 0.85) < 0.14) & (pos[:, 2] > 0.85)
-    color[pad] = LEATHER
-    if part is not None:
-        rider = part == PART_RIDER
-        color[rider] = UNIFORM
-        boots = rider & (pos[:, 2] < 0.42)
-        color[boots] = LEATHER
-        face = rider & (pos[:, 2] > 1.26) & (pos[:, 2] < 1.39) & (nrm[:, 1] > 0.3)
-        color[face] = (0.62, 0.47, 0.37)
-        hands = rider & (np.abs(pos[:, 1] - GRIP_Y) < 0.06) & (pos[:, 2] > 0.90) & (pos[:, 2] < 1.05)
-        color[hands] = (0.62, 0.47, 0.37)
+    if part is None:
+        return color
+    for number, rgb in PAINT.items():
+        color[part == number] = rgb
+    color[part == 1] = PAINT[P_DARK]   # wheels: rim, hub and spokes; texture_tk.py adds the rubber
+    # Cooling fins on the cylinders: light and dark rings.
+    iron = (part == P_IRON) & (pos[:, 2] > 0.38) & (pos[:, 2] < 0.61) & (np.abs(pos[:, 1] - 0.03) < 0.24) & (np.abs(pos[:, 0] - BIKE_X) < 0.09)
+    fins = 0.75 + 0.5 * (np.sin(pos[iron, 2] * 2 * np.pi / 0.022) > 0)
+    color[iron] = color[iron] * fins[:, None]
+    # Dark cockpit floor and walls of the sidecar.
+    inside = ((part == P_KHAKI) & (np.abs(pos[:, 0] - SIDE_X) < 0.215) & (pos[:, 1] < SEAT_OPENING[0] - 0.003)
+              & (pos[:, 1] > SEAT_OPENING[1] + 0.003) & (pos[:, 2] < 0.69) & (pos[:, 2] > 0.33) & (nrm[:, 2] > -0.5))
+    wall = inside & ((np.abs(nrm[:, 0]) > 0.5) | (nrm[:, 2] > 0.5) | (np.abs(nrm[:, 1]) > 0.5))
+    inner = wall & (np.abs(pos[:, 0] - SIDE_X) < 0.212)
+    color[inner] = color[inner] * 0.55
+    # Spare wheel: the disc inside the tyre is painted as rim, crossed spokes and hub on black.
+    spare = part == P_SPARE
+    if spare.any():
+        dx, dy = pos[spare, 0] - SPARE[0], pos[spare, 1] - SPARE[1]
+        radius, angle = np.hypot(dx, dy), np.arctan2(dy, dx)
+        rim = (SIDE_WHEEL_R - 0.01) * 0.76
+        shade = np.full(len(radius), 0.03, np.float32)
+        for slant in (-0.5, 0.5):
+            phase = (angle + slant * (1 - radius / rim)) * 9 / np.pi + (0.5 if slant > 0 else 0.0)
+            across = np.abs(phase - np.round(phase)) * 2 * np.pi / 18 * radius   # metres from the spoke's axis
+            shade[across < 0.0045] = 0.42
+        shade[radius < 0.075] = 0.30
+        shade[radius < 0.03] = 0.15
+        shade[radius > rim - 0.035] = 0.33
+        color[spare] = shade[:, None] * np.array((1.0, 1.0, 0.82), np.float32)
+    # White edge of the number plates.
+    plate = part == P_PLATE
+    rear = plate & (pos[:, 1] < -0.9)
+    edge = rear & ((np.abs(pos[:, 0] - BIKE_X) > 0.088) | (np.abs(nrm[:, 1]) < 0.5))
+    color[edge] = (0.75, 0.75, 0.72)
     return color
 
 

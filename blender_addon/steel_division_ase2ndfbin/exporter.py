@@ -44,9 +44,15 @@ def validate(objects):
             if obj.type == "MESH" and obj.data.uv_layers.active is None:
                 errors.append("%s has no UV map" % obj.name)
         return errors, warnings
-    if by_name.get("Chassis") is None or by_name["Chassis"].type != "MESH":
+    # A hand weapon of the infantry (the game's Sten, MP40...): one mesh Arme_1 and the muzzle
+    # flash helper Fx_Tir_01, no Chassis, turrets or tracks.
+    weapon = "Chassis" not in by_name and by_name.get("Arme_1") is not None and by_name["Arme_1"].type == "MESH"
+    if weapon:
+        if "Fx_Tir_01" not in by_name:
+            warnings.append("No Fx_Tir_01 (muzzle flash) under Arme_1")
+    elif by_name.get("Chassis") is None or by_name["Chassis"].type != "MESH":
         errors.append("The scene needs a mesh named Chassis")
-    if "Tourelle_01" not in by_name:
+    if "Tourelle_01" not in by_name and not weapon:
         warnings.append("No Tourelle_01. Turreted units expect Tourelle_01 to Tourelle_04")
     for number in range(1, 5):
         tag = "%02d" % number
@@ -70,7 +76,7 @@ def validate(objects):
         if values and (min(values) < -0.001 or max(values) > 1.001):
             errors.append("%s has UVs outside 0-1. This crashed the game in testing" % obj.name)
     for name in TRACKS:
-        if name not in by_name:
+        if name not in by_name and not weapon:
             warnings.append("%s not found" % name)
     return errors, warnings
 

@@ -150,7 +150,7 @@ def tm_of(node):
 
 def build_mesh(name, mesh_obj, origin, slots):
     m = fields(mesh_obj)
-    verts = [to_blender(fields(v)["Vector"]) - origin for v in items(m.get("VertexList"))]
+    verts = [to_blender(fields(v).get("Vector", (0.0, 0.0, 0.0))) - origin for v in items(m.get("VertexList"))]
     faces, sub_ids = [], []
     for face in items(m.get("FaceList")):
         f = fields(face)
@@ -162,7 +162,8 @@ def build_mesh(name, mesh_obj, origin, slots):
     ok = len(me.polygons) == len(faces)
     # UVs: one triple of TVertex indices per face.
     t_faces = [fields(t)["TripleInteger"] for t in map_list(m.get("TFaceMap"))]
-    t_verts = [fields(t)["Vector"] for t in map_list(m.get("TVertexMap"))]
+    # A zero vector is left out of the file (seen in the infantry's hand weapons).
+    t_verts = [fields(t).get("Vector", (0.0, 0.0, 0.0)) for t in map_list(m.get("TVertexMap"))]
     if ok and t_faces and len(t_faces) == len(faces):
         layer = me.uv_layers.new(name="UVMap")
         for poly, triple in zip(me.polygons, t_faces):

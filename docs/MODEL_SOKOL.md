@@ -35,7 +35,22 @@ Jak w R75, motocykl jest po lewej, a wózek po prawej. R75 nie ma atrap broni `T
 - Kierowcy model nie ma (usunięty 1 grudnia 2026 r.). Funkcja `build_rider` została w `build_sokol.py`, ale nie jest wywoływana.
 - Malowanie to jednolity khaki, bo motocykle zwykle nie miały kamuflażu z 1936 r.
 - R75 ma osobną teksturę z przezroczystością na szprychy, a tutaj szprychy są geometrią w wersji High.
-- Model nie ma wpisu jednostki i w grze nie był sprawdzany.
+- Fotel i wnętrze wózka, kanister, sakwy i układ rur ramy wózka są zrobione z ogólnej wiedzy o motocyklach z wózkiem z tego okresu, bez rysunku tego konkretnego wózka.
+
+## Druga wersja modelu (9 grudnia 2026 r.)
+
+Po porównaniu z BMW R75 z gry (te same widoki, skala i światło) model przebudowano:
+
+- **Rury zamiast belek:** rama, widelec, kierownica, bagażnik i rama wózka to okrągłe rury (funkcja `rod` w `build_sokol.py`), wcześniej belki o kwadratowym przekroju.
+- **Silnik:** skrzynia korbowa, dwa cylindry z żebrami, prądnica, gaźnik, skrzynia biegów, osłona łańcucha pierwotnego, łańcuch i dwie rury wydechowe do tłumika z końcówką „rybi ogon”.
+- **Błotniki** o przekroju w kształcie litery C (pół elipsy, 16 odcinków po łuku w wersji High), z podpórkami. Przez nie wersja High ma 7536 trójkątów, ponad około 7000 z instrukcji; R75 z gry ma 8440 bez kierowcy.
+- **Wózek** ma otwarty kokpit z podłogą, siedziskiem, oparciem i wałkiem wokół otworu; rama z rur, resory, błotnik z lampką, kanister przed kołem, koło zapasowe z oponą na tylnym pokładzie, ze szprychami namalowanymi w teksturze. Podnóżki leżą na dwóch rurach poprzecznych pod ramą.
+- **Rkm wz. 28:** komora zamkowa, drewniana kolba, łoże i chwyt, magazynek, dwójnóg, rura gazowa, muszka.
+- **Drobiazgi:** szkło reflektora, sygnał, prędkościomierz, korki zbiornika, dźwignia biegów, tablice, lampa tylna, klamry sakw.
+- **Kolory:** każda ściana dostaje w `build_sokol.py` numer farby (atrybut `paint_id`), a `spec_sokol.PAINT` zamienia go na kolor: khaki, aluminium, żeliwo, wydech, skóra, drewno, stal broni, guma, szkło. Wcześniej kolory wyznaczały prostopadłościany w przestrzeni. Khaki jest jaśniejsze, a cieniowanie zagłębień słabsze (`AO_FLOOR`), bo cienkie rury wychodziły prawie czarne.
+- **Opony** mają bieżnik w teksturze (`TYRE_TREAD`).
+
+Wersja z 1 grudnia miała 4042 trójkąty. Renderów porównawczych z R75 nie ma w repozytorium, bo zawierają model z gry.
 
 ## Budowanie
 
@@ -58,9 +73,9 @@ $out = 'build\sokol'
 
 | | Sokół 1000 | BMW R75 (Eugen) |
 |---|---:|---:|
-| Trójkąty High | 4450 | 10 883 |
-| Trójkąty Mid | 2956 | 2728 |
-| Trójkąty Low | 1096 | 802 |
+| Trójkąty High | 7536 | 10 883 (8440 bez kierowcy) |
+| Trójkąty Mid | 3468 | 2728 |
+| Trójkąty Low | 1136 | 802 |
 
 Wszystkie trzy pliki przechodzą eksport wtyczką. Wtyczka zgłasza tylko brak gąsienic, co jest oczekiwane.
 

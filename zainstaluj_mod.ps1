@@ -141,6 +141,7 @@ Invoke-Blender 'build_arm75.py' 'ARM75_DONE' @((Join-Path $Project 'build\genera
 Invoke-Blender 'build_moz81.py' 'MOZ81_DONE' @((Join-Path $Project 'build\generated\MOZ81'))
 Invoke-Blender 'build_ft17.py' 'FT17_DONE' @((Join-Path $Project 'build\generated\FT17'))
 Invoke-Blender 'build_maxim.py' 'MAXIM_DONE' @((Join-Path $Project 'build\generated\MAXIM'))
+Invoke-Blender 'build_ckm30.py' 'CKM30_DONE' @((Join-Path $Project 'build\generated\CKM30'))
 Invoke-Blender 'build_r35.py' 'R35_DONE' @((Join-Path $Project 'build\generated\R35'))
 Invoke-Blender 'build_wz36_sd2.py' 'WZ36_DONE' @((Join-Path $Project 'build\generated\WZ36_BOFORS'))
 Invoke-Blender 'build_lazik.py' 'LAZIK_DONE' @((Join-Path $Project 'build\generated\LAZIK'))

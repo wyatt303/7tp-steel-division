@@ -44,6 +44,8 @@ MODELS = {
     "LAZIKT": ("../build/generated/LAZIKT", "POL/Vehicule"),  # the unarmed transport
     # Maxim wz. 1910: made from the Steel Division 2 Modding Assets by build_maxim.py, with Boites_MAXIM.
     "MAXIM": ("../build/generated/MAXIM", "POL/Canon"),
+    # Ckm wz. 30: made from the game's Browning M1917 by build_ckm30.py (game data), with Boites_CKM30.
+    "CKM30": ("../build/generated/CKM30", "POL/Canon"),
     # 81 mm wz. 31 mortar: made from Steel Division 2 by build_moz81.py (game data), with Boites_MOZ81.
     "MOZ81": ("../build/generated/MOZ81", "POL/Canon"),
     # 75 mm wz. 1897: made from the Steel Division 2 Modding Assets by build_arm75.py, with Boites_ARM75.
@@ -65,14 +67,19 @@ MODELS = {
     "HOW100": ("../build/generated/HOW100", "POL/Canon"),  # with Boites_HOW100
 }
 
+# Hand weapons of the infantry: one file each, no _MID / _LOW (as the game's own).
+WEAPONS = {
+    "MORS": ("MORS", "POL/Armes"),  # pistolet maszynowy wz. 39 Mors (scripts/build_mors.py)
+}
+
 # folder in build/generated -> folder in the game's asset tree
 COPIED = {"POL39": "POL/Infanterie"}
 
 failed = 0
-for stem, (folder, kind) in MODELS.items():
+for stem, (folder, kind) in list(MODELS.items()) + list(WEAPONS.items()):
     target = os.path.join(MOD, "GameData", "Assets", "3D", "Units", *kind.split("/"), stem)
     os.makedirs(target, exist_ok=True)
-    suffixes = ["", "_MID", "_LOW"]
+    suffixes = [""] if stem in WEAPONS else ["", "_MID", "_LOW"]
     if os.path.exists(os.path.join(ROOT, "models", folder, stem + "_train.blend")):
         suffixes.append("_train")  # aircraft landing-gear file (see create_battlegroup.py, train_model)
     files = [stem + suffix for suffix in suffixes]

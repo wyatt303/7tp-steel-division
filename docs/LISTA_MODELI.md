@@ -33,13 +33,15 @@ Wszystkie modele mają wersje High, Mid i Low, tekstury i eksport wtyczką bez b
 
 | Model | Folder | Wzór z gry | Trójkąty | Opis |
 |---|---|---|---|---|
-| Motocykl Sokół 1000 z wózkiem i rkm wz. 28 | `SOKOL1000` | BMW R75 | 4450 / 2956 / 1096 | [MODEL_SOKOL](MODEL_SOKOL.md) |
+| Motocykl Sokół 1000 z wózkiem i rkm wz. 28 | `SOKOL1000` | BMW R75 | 7536 / 3468 / 1136 | [MODEL_SOKOL](MODEL_SOKOL.md) |
 | Ciężarówka Polski Fiat 621L z plandeką i bez | `PF621L`, `PF621L_OPEN` | Opel Blitz | 5296 / 2712 / 1124 (bez plandeki 5064 / 2684 / 1104) | [MODEL_PF621](MODEL_PF621.md) |
 | Ciągnik gąsienicowy C2P | `C2P` | Loyd Carrier (podwozie z naszej TKS) | 9376 / 1840 / 604 | [MODEL_C2P](MODEL_C2P.md) |
 | Armata plot 40 mm wz. 36 (Bofors) | `B40WZ36` + `Boites_B40WZ36`, generowany z modelu gry do `build/` | Bofors 40 mm z gry (przemalowany) | 6766 / 1703 / 595 | [MODEL_B40WZ36](MODEL_B40WZ36.md) |
 | Polski Fiat 508 Łazik transportowy | `LAZIKT`, generowany ze Steel Division 2 do `build/` | Fiat 508 z SD2 bez rkm-u, jednostka jak Jeep transportowy | 7324 / 2914 / 622 | [MODEL_LAZIK](MODEL_LAZIK.md) |
 | Polski Fiat 508 Łazik z rkm wz. 28 | `LAZIK`, generowany ze Steel Division 2 do `build/` | Fiat 508 z SD2 (przemalowany), jednostka jak Jeep | 8483 / 3171 / 615 | [MODEL_LAZIK](MODEL_LAZIK.md) |
 | Ckm Maxim wz. 1910 | `MAXIM` + `Boites_MAXIM`, generowany z paczki SD2 Modding Assets do `build/` | Maxim z SD2, osie i animacje Browninga M1919A3, broń Vickersa | 2354 / 839 / 284 | [MODEL_MAXIM](MODEL_MAXIM.md) |
+| Ckm wz. 30 | `CKM30` + `Boites_CKM30`, generowany z paczki Steel Division Modding Assets do `build/` | Browning M1917 z gry: węzły, animacje i broń | 1476 / 606 / 263 | [MODEL_CKM30](MODEL_CKM30.md) |
+| Pistolet maszynowy wz. 39 Mors | `MORS` (broń ręczna, jeden plik) | Budowa jak Sten z gry: `Arme_1` i `Fx_Tir_01` | 328 | [MODEL_MORS](MODEL_MORS.md) |
 | Moździerz 81 mm wz. 31 | `MOZ81` + `Boites_MOZ81`, generowany ze Steel Division 2 do `build/` | Brandt 81 mm z SD2, osie i animacje M1 81 mm | 2637 / 1183 / 316 | [MODEL_MOZ81](MODEL_MOZ81.md) |
 | Armata polowa 75 mm wz. 1897 | `ARM75` + `Boites_ARM75`, generowany z paczki SD2 Modding Assets do `build/` | M1897 z SD2 (przemalowany), osie i animacje sIG 33, broń FK 18 | 7496 / 3006 / 326 | [MODEL_ARM75](MODEL_ARM75.md) |
 | Dowódca plutonu 1939 | figurki `POL39`, broń z gry | drużyna dowódcy strzelców z gry | siatki gry | [PIECHOTA_1939](PIECHOTA_1939.md) |

@@ -27,7 +27,7 @@ CARDS = (("../build/generated/TP7_JW", "TP7_JW"), ("../build/generated/TP7_DW", 
          ("../build/generated/LAZIK", "LAZIK"), ("../build/generated/LAZIKT", "LAZIKT"), ("../build/generated/PZL43A", "PZL43A"), ("../build/generated/PZL37B", "PZL37B"),
          ("../build/generated/R35", "R35"), ("../build/generated/ARM75", "ARM75"),
          ("../build/generated/MOZ81", "MOZ81"), ("../build/generated/FT17", "FT17"),
-         ("../build/generated/MAXIM", "MAXIM"), ("../build/generated/POL39", "POL39"))
+         ("../build/generated/MAXIM", "MAXIM"), ("../build/generated/CKM30", "CKM30"), ("../build/generated/POL39", "POL39"))
 LUMA = np.array([0.299, 0.587, 0.114], np.float32)
 
 

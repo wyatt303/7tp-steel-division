@@ -43,6 +43,7 @@ WEAPONS = {  # ammunition -> texture
     "Ammo_Bofors_wz37_AP": "Texture_Interface_Weapon_TP7_Bofors37",
     "Ammo_Bofors_wz37_HE": "Texture_Interface_Weapon_TP7_Bofors37",
     "Ammo_ckm_wz30_vehicule": "Texture_Interface_Weapon_TP7_CkmWz30",
+    "Ammo_ckm_wz30": "Texture_Interface_Weapon_TP7_CkmWz30",
     "Ammo_nkm_wz38_AP": "Texture_Interface_Weapon_TKS20_Nkm20",
     "Ammo_nkm_wz38_HE": "Texture_Interface_Weapon_TKS20_Nkm20",
     "Ammo_Bofors_wz36_AP": "Texture_Interface_Weapon_WZ36_Bofors37",

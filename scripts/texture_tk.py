@@ -102,11 +102,13 @@ def collect_triangles(objects):
         elif obj.name.startswith("Roue_") and obj.name[6:].isdigit() and 2 <= int(obj.name[6:]) <= 1 + len(S.ROAD_Y):
             part = 1
         center = matrix.translation
+        # Faces may carry their own paint number (build_sokol.py); tyres keep part 1.
+        paint = mesh.attributes.get("paint_id") if part != 1 else None
         for tri in mesh.loop_triangles:
             positions.append([tuple(matrix @ mesh.vertices[v].co) for v in tri.vertices])
             normals.append(tuple((rotation @ tri.normal).normalized()))
             uvs.append([tuple(layer[l].uv) for l in tri.loops])
-            parts.append(part)
+            parts.append((paint.data[tri.polygon_index].value or part) if paint else part)
             centers.append((center.y, center.z, radius))
     return (np.array(positions, np.float32), np.array(normals, np.float32), np.array(uvs, np.float32),
             np.array(parts, np.int8), np.array(centers, np.float32))
@@ -406,8 +408,14 @@ def paint_atlas(res, suffix, objects, material):
     if road.any():
         radial = np.hypot(pos[road, 1] - center[road, 0], pos[road, 2] - center[road, 1])
         r = center[road, 2]
-        rubber = smooth(r * 0.56, r * 0.61, radial)
+        inner = getattr(S, "TYRE_INNER", 0.585)  # where the rubber starts, as a share of the radius
+        rubber = smooth(r * (inner - 0.025), r * (inner + 0.025), radial)
         selected = np.flatnonzero(road)
+        if hasattr(S, "TYRE_TREAD"):
+            # Tread blocks on the running surface: darker grooves round the tyre.
+            angle = np.arctan2(pos[road, 2] - center[road, 1], pos[road, 1] - center[road, 0])
+            groove = (np.sin(angle * S.TYRE_TREAD + pos[road, 0] * 120.0) > 0.2) & (radial > r * 0.93)
+            color[selected[groove]] *= 0.55
         color[selected] = color[selected] * (1 - rubber[..., None]) + RUBBER * rubber[..., None]
         gloss_adjust[selected] -= 0.08 * rubber
     mx, my, mz = getattr(S, "MUFFLER", (99.0, 99.0, 99.0))
@@ -429,7 +437,8 @@ def paint_atlas(res, suffix, objects, material):
         gloss_adjust[painted] += 0.35
     cavity = np.clip(-height / 0.004, 0, 1)
     color *= (1 - 0.55 * cavity)[..., None]
-    color *= (0.32 + 0.68 * ao ** 1.15)[..., None]
+    ao_floor = getattr(S, "AO_FLOOR", 0.32)
+    color *= (ao_floor + (1 - ao_floor) * ao ** 1.15)[..., None]
 
     gloss = (0.075 + 0.075 * mottle + 0.38 * wear - 0.05 * dust + gloss_adjust) * (0.45 + 0.55 * ao)
     spec = (0.055 + 0.045 * mottle + 0.22 * wear - 0.025 * dust) * (0.45 + 0.55 * ao)

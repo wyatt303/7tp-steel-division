@@ -68,7 +68,7 @@ Wpis `DOW39_POL`: czteroosobowa drużyna dowodzenia, kopia polskiej drużyny dow
 
 | Co | Wartość |
 |---|---|
-| Broń | 4 × kb Mauser (w grze Steny i Lee-Enfieldy), kb ppanc Ur zamiast PIAT-a, granaty |
+| Broń | 2 × pm wz. 39 Mors (w grze Steny; od 9 grudnia 2026 r., zob. [MODEL_MORS](MODEL_MORS.md)), 2 × kb Mauser (w grze Lee-Enfieldy), kb ppanc Ur zamiast PIAT-a, granaty |
 | Wytrzymałość, optyka, maskowanie | 4, 120, 4,0 (jak w grze) |
 | Cena i paczka | 20, zakładka piechoty, 1 drużyna na kartę, 3 karty |
 | Transport | Fiat 508 Łazik bez broni (`LAZIKT_POL`) |
