@@ -422,39 +422,9 @@ armor_rear = "Canon_Ultra_Lourd"
 armor_top = "Canon_Ultra_Lourd"
 ammo = { Ammo_Armata75_wz1897 = 60 }   # jak FK 18
 
-# Polski Fiat 508 Łazik z rkm wz. 28. Model ze Steel Division 2 (scripts/build_lazik.py czyta go
-# z zainstalowanej gry, wynik w build/), przemalowany w kamuflaż z 1936 r. Dane, broń i ruch kół
-# z polskiego Jeepa z karabinem (Jeep_MMG_POL). Bez figurki strzelca, model SD2 jej nie ma.
-[units.LAZIK_POL]
-model = "LAZIK"
-asset_folder = "POL/Vehicule"
-unit_base = "Jeep_MMG_POL"
-weapon_base = "Jeep_MMG_POL"
-layout = "vehicle"
-no_gunner = true
-depiction_replace = { " + [ SubDepictionTireur_VehiculeIK_POL(TurretIndex='1') ]" = "" }
-replace_ammo = { Ammo_M1919_7_62mm_vehicule = "Ammo_rkm_wz28_vehicule" }
-stocks = ["Ammo_rkm_wz28_vehicule"]
-rts_texture = "Texture_RTS_H_Jeep_MMG"
-name = "LAZIK"
-alias = "Fiat 508 Lazik"
-price = 15                         # jak Jeep z karabinem
-year = 1938
-speed_kmh = 25                     # Jeep z gry: 27 / 105 km/h
-road_speed_kmh = 80                # jak w SD2
-strength = 4
-concealment = 2.5
-optics = 120                       # lepsza niż u Jeepa (80), gorsza niż u TKS-a zwiadowczego (200)
-armor_front = "Vehicule"
-armor_sides = "Vehicule"
-armor_rear = "Vehicule"
-armor_top = "Toit"
-ammo = { Ammo_rkm_wz28_vehicule = 1020 }   # SD2: 1050
+# Fiat 508 Łazik z rkm wz. 28 (LAZIK_POL) usunięty 20 grudnia 2026 r.: jego karabin przeszedł na
+# Sokoła 1000 (scripts/build_sokol_rkm.py). Został Łazik bez broni, LAZIKT_POL, jako transport.
 
-# Renault R35 (21 Batalion Czołgów Lekkich; 50 czołgów przyszło z Francji w lipcu 1939 r.).
-# Dane jednostki z polskiego Cromwella, broń, zapas amunicji i wygląd w bitwie bez zmian z
-# niemieckiego zdobycznego R35 z gry (armata 37 mm SA 18 i km Reibel, czyli uzbrojenie fabryczne).
-# Model robi scripts/build_r35.py z modelu gry przy instalacji.
 [units.R35_POL]
 model = "R35"
 asset_folder = "POL/Char"
@@ -1228,7 +1198,6 @@ PF621LZ = "Fiat 621L zaopatrzenie"
 C2P = "C2P tractor"
 B40WZ36 = "40mm wz.36 Bofors"
 Bofors40 = "40mm Bofors wz.36"
-LAZIK = "Fiat 508 Łazik"
 RkmWz28 = "7.92mm rkm wz.28"
 R35POL = "Renault R35"
 FT17POL = "Renault FT"

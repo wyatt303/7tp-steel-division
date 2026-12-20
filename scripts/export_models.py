@@ -40,7 +40,6 @@ MODELS = {
     "PF621L": ("PF621L", "POL/Vehicule"),  # Polski Fiat 621L with the tilt (tractor of the wz. 36)
     "PF621L_OPEN": ("PF621L_OPEN", "POL/Vehicule"),  # without the tilt (tractor of the 40 mm wz. 36)
     # Fiat 508 Lazik: made from Steel Division 2 by build_lazik.py (game data).
-    "LAZIK": ("../build/generated/LAZIK", "POL/Vehicule"),
     "LAZIKT": ("../build/generated/LAZIKT", "POL/Vehicule"),  # the unarmed transport
     # Maxim wz. 1910: made from the Steel Division 2 Modding Assets by build_maxim.py, with Boites_MAXIM.
     "MAXIM": ("../build/generated/MAXIM", "POL/Canon"),
@@ -59,7 +58,9 @@ MODELS = {
     # PZL.37B Los: made from Steel Division 2 by build_pzl37.py (game data), with PZL37B_train
     # (landing gear). Our own earlier model stays in models/PZL37B.
     "PZL37B": ("../build/generated/PZL37B", "POL/Avion"),
-    "SOKOL1000": ("SOKOL1000", "POL/Vehicule"),  # Sokol 1000 with sidecar (carries the scouts)
+    # Sokol 1000 with sidecar (carries the scouts): our model with the rkm wz. 28 of Steel Division 2's
+    # Fiat 508 put on it by build_sokol_rkm.py (game data, so in build/).
+    "SOKOL1000": ("../build/generated/SOKOL1000", "POL/Vehicule"),
     "C2P": ("C2P", "POL/Vehicule"),  # C2P tracked tractor (tows the 40 mm wz. 36)
     # 40 mm wz. 36 Bofors: made from the game's Bofors by build_bofors40.py, kept in build/ (game data).
     "B40WZ36": ("../build/generated/B40WZ36", "POL/Canon"),  # with Boites_B40WZ36

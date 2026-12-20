@@ -52,6 +52,25 @@ Po porównaniu z BMW R75 z gry (te same widoki, skala i światło) model przebud
 
 Wersja z 1 grudnia miała 4042 trójkąty. Renderów porównawczych z R75 nie ma w repozytorium, bo zawierają model z gry.
 
+## Rkm wz. 28 z Fiata 508 (20 grudnia 2026 r.)
+
+Karabin na Sokole pochodzi teraz z Fiata 508 Łazik ze Steel Division 2: to model rkm wz. 28 Eugen, dokładniejszy od naszego z prostopadłościanów. Przenosi go `scripts/build_sokol_rkm.py` przy każdej instalacji moda, po zbudowaniu Łazika (`build/generated/LAZIK`):
+
+- węzły `Axe_Canon_01` i `Canon_01` z Fiata zastępują nasze; sworzeń `Tourelle_01`, osie obrotu i pomocniki zostają z Sokoła,
+- uchwyt samochodowy (`Tourelle_01` Fiata) nie jest przenoszony,
+- tekstura karabinu to kilka wysp z atlasu całego auta (2048 px), więc skrypt wypala je do własnej małej tekstury `SOKOL1000_rkm` (512 / 256 / 128 px) z nowymi współrzędnymi UV, bez mapy normalnych,
+- pomocnik błysku strzału stoi na wylocie nowej lufy.
+
+Wynik trafia do `build/generated/SOKOL1000` i stamtąd bierze go eksport, karty i ikony. **Zawiera dane gry, więc nie wchodzi do repozytorium.** W `models/SOKOL1000` zostaje nasz model z własnym karabinem jako źródło.
+
+| Wersja | Trójkąty razem | W tym karabin |
+|---|---:|---:|
+| High | 8327 | 1075 |
+| Mid | 3497 | 213 |
+| Low | 1082 | 38 |
+
+Wersja High przekracza „około 7000” z instrukcji moddingu (R75 z gry: 8440 bez kierowcy). Instalacja wymaga przez to Steel Division 2 także dla Sokoła.
+
 ## Budowanie
 
 ```powershell

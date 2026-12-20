@@ -146,6 +146,8 @@ Invoke-Blender 'build_r35.py' 'R35_DONE' @((Join-Path $Project 'build\generated\
 Invoke-Blender 'build_wz36_sd2.py' 'WZ36_DONE' @((Join-Path $Project 'build\generated\WZ36_BOFORS'))
 Invoke-Blender 'build_lazik.py' 'LAZIK_DONE' @((Join-Path $Project 'build\generated\LAZIK'))
 Invoke-Blender 'build_lazik.py' 'LAZIK_DONE' @((Join-Path $Project 'build\generated\LAZIKT'), 'transport')
+# Sokol 1000 z rkm wz. 28 z Fiata 508 (potrzebuje build\generated\LAZIK z kroku wyzej).
+Invoke-Blender 'build_sokol_rkm.py' 'SOKOL_RKM_DONE' @($Project, (Join-Path $Project 'build\generated\SOKOL1000'))
 Invoke-Blender 'build_pzl43.py' 'PZL43_DONE' @((Join-Path $Project 'build\generated\PZL43A'))
 Invoke-Blender 'build_pzl37.py' 'PZL37_DONE' @((Join-Path $Project 'build\generated\PZL37B'))
 

@@ -1,5 +1,7 @@
 # Polski Fiat 508 Łazik
 
+> **20 grudnia 2026 r.:** jednostka z rkm-em (`LAZIK_POL`) została usunięta z battlegroupy, a jej rkm wz. 28 przeszedł na Sokoła 1000 (zob. [MODEL_SOKOL](MODEL_SOKOL.md)). W modzie został Łazik bez broni, `LAZIKT_POL`. Model `LAZIK` nadal powstaje przy instalacji, bo z niego brany jest karabin. Opis jednostki z rkm-em poniżej jest historyczny.
+
 Model pochodzi ze Steel Division 2 (`POL/Vehicule/Fiat_508_Lazik_POL`), przemalowany w kamuflaż z 1936 r. Instalator czyta go z zainstalowanej gry przy każdej instalacji moda, więc **do instalacji potrzebne jest Steel Division 2** (inny folder niż domyślny: zmienna `SD2_DIR`). Wynik trafia do `build/generated/LAZIK` i nie wchodzi do repozytorium.
 
 Model nie pochodzi z oficjalnej paczki do modowania, tylko z archiwów gry. Zgodę twórców na takie użycie potwierdził właściciel projektu; warunków licencji nie sprawdzano osobno.
