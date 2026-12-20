@@ -668,9 +668,9 @@ armor_sides = 1
 armor_rear = 1
 armor_top = "Toit_Lourd"
 
-# Samochód pancerny wz. 34 z armatą 37 mm wz. 18 Puteaux (SA 18, ta sama co w Renault FT).
+# Samochód pancerny wz. 34 z armatą 37 mm Puteaux wz. SA (odmiana samochodowa SA 18).
 # Broń i wygląd w bitwie z polskiego Humbera Mk IV (armata 37 mm w wieży), bez jego karabinu;
-# amunicja SA 18 z gry.
+# amunicja: własny wpis Puteaux wz. SA (Ammo_Puteaux_wzSA_*).
 [units.WZ34_37_POL]
 model = "WZ34_37"
 asset_folder = "POL/Vehicule"
@@ -679,7 +679,7 @@ weapon_base = "Humber_Mk4_POL"
 layout = "vehicle"
 keep_turrets = [0]
 no_gunner = true
-replace_ammo = { Ammo_Canon_L56_37mm_AP = "Ammo_SA_18L21_37mmC", Ammo_Canon_L56_37mm_HE = "Ammo_SA_18L21_37mmC_HE" }
+replace_ammo = { Ammo_Canon_L56_37mm_AP = "Ammo_Puteaux_wzSA_AP", Ammo_Canon_L56_37mm_HE = "Ammo_Puteaux_wzSA_HE" }
 salvos = [40, 56]                  # ok. 96 nabojów
 rts_texture = "Texture_RTS_H_SdKfz_222"
 name = "WZ3437"
@@ -726,8 +726,8 @@ armor_sides = 1
 armor_rear = 1
 armor_top = "Toit_Lourd"
 
-# Samochód pancerny wz. 28 z armatą 37 mm wz. 18 Puteaux. Broń i wygląd w bitwie z SdKfz 250/10
-# (armata 37 mm), bez jego karabinu, z obrotem dookoła; amunicja SA 18 z gry.
+# Samochód pancerny wz. 28 z armatą 37 mm Puteaux wz. SA. Broń i wygląd w bitwie z SdKfz 250/10
+# (armata 37 mm), bez jego karabinu, z obrotem dookoła; amunicja Puteaux wz. SA.
 [units.WZ28_37_POL]
 model = "WZ28_37"
 asset_folder = "POL/Vehicule"
@@ -737,7 +737,7 @@ layout = "vehicle"
 keep_turrets = [0]
 gun_traverse_deg = 360
 no_gunner = true
-replace_ammo = { Ammo_Pak35L36_37mmL_AP = "Ammo_SA_18L21_37mmC", Ammo_Pak35L36_37mmL_HE = "Ammo_SA_18L21_37mmC_HE" }
+replace_ammo = { Ammo_Pak35L36_37mmL_AP = "Ammo_Puteaux_wzSA_AP", Ammo_Pak35L36_37mmL_HE = "Ammo_Puteaux_wzSA_HE" }
 salvos = [40, 56]
 rts_texture = "Texture_RTS_H_SdKfz_251_10"
 name = "WZ2837"
@@ -928,6 +928,22 @@ rounds_per_salvo = 1
 shots_per_salvo = 1
 seconds_between_shots = 8.0
 seconds_between_salvos = 8.0
+
+# 37 mm Puteaux wz. SA: działko samochodów pancernych (Peugeot, wz. 28, wz. 29 Ursus, wz. 34),
+# osobna pozycja od SA 18 czołgów (Renault FT, R35), które zostają przy wpisie gry. Broń wsparcia
+# piechoty o małej skuteczności przeciwpancernej, wyraźnie słabsza od Boforsa 37 mm z 7TP
+# (przebicie 4 wobec 6). Wartości bez zmian z SA 18 z gry: przebicie 4, zasięg 1000 m, strzał co 8 s.
+[ammo.Ammo_Puteaux_wzSA_AP]
+copy_of = "Ammo_SA_18L21_37mmC"
+only_by_replace_ammo = true          # tylko samochody pancerne; FT i R35 mają SA 18 z gry
+name = "PuteauxSA"
+caliber = "37mm"
+
+[ammo.Ammo_Puteaux_wzSA_HE]
+copy_of = "Ammo_SA_18L21_37mmC_HE"
+only_by_replace_ammo = true
+name = "PuteauxSA"
+caliber = "37mm"
 
 # Armata ppanc wz. 36: ta sama lufa i amunicja co w 7TP, ale z ziemi strzelała szybciej
 # (12-14 strz./min, Wikipedia). Przebicie jak w 7TP; M3 37 mm w grze ma 8, działo Stuarta 7.
@@ -1184,6 +1200,7 @@ PmMors = "9mm pm wz.39 Mors"
 TP7JW = "7TP 37mm Bofors"
 TP7DW = "7TP twin-turret"
 Bofors37 = "37mm Bofors wz.37"
+PuteauxSA = "37mm Puteaux wz. SA"
 CkmWz30 = "7.92mm ckm wz.30"
 TKS20Orl = "TKS 20mm Roman Orlik"
 Nkm20 = "20mm nkm wz.38 FK"
