@@ -71,6 +71,7 @@ MODELS = {
 # Hand weapons of the infantry: one file each, no _MID / _LOW (as the game's own).
 WEAPONS = {
     "MORS": ("MORS", "POL/Armes"),  # pistolet maszynowy wz. 39 Mors (scripts/build_mors.py)
+    "UR35": ("UR35", "POL/Armes"),  # karabin przeciwpancerny wz. 35 Ur (scripts/build_ur.py)
 }
 
 # folder in build/generated -> folder in the game's asset tree

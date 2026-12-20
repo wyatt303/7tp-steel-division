@@ -59,7 +59,7 @@ Wpis `UR39_POL`: dwóch żołnierzy, zamiennik obsady PIAT-a z gry (`PIAT_POL`),
 
 - **Wartości** wzorowane na brytyjskim karabinie ppanc Boys z gry (przebicie 3, strzał co 5 s). 7TP ma w modzie pancerz czołowy 2, Panzer II w grze 3, R35 5. Danych balistycznych Ura nie przeliczano.
 - **Wpis amunicji** kopiuje PIAT-a, żeby zachować zachowanie piechoty przeciwpancernej (zmiana broni w rękach, animacja), a pola pocisku są podmienione polem `set` w `units.toml`: pocisk zamiast granatu, przebicie malejące z odległością.
-- **W rękach** model niemieckiego PzB 39 z gry, podobny do Ura, ale nie ten sam. Efekt strzału jak z Mausera, bo gra nie ma efektu karabinu ppanc dla piechoty.
+- **W rękach** własny model Ura (od 20 grudnia 2026 r., zob. [MODEL_UR](MODEL_UR.md)); wcześniej niemiecki PzB 39 z gry. Efekt strzału jak z Mausera, bo gra nie ma efektu karabinu ppanc dla piechoty.
 - `salvos` w `units.toml` ustawia zapas wprost w seriach gry, w kolejności broni bazy.
 
 ## Dowódca plutonu 1939 (1 grudnia 2026 r.)

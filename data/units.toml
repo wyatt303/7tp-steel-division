@@ -572,7 +572,7 @@ layout = "infantry"
 transporter = "LAZIKT_POL"         # w grze transporter dowodzenia; u nas Fiat 508 Łazik
 figures = { "" = "POL39_Rifle_2", "_Secondary" = "POL39_Rifle", "_1" = "POL39_Rifle", "_2" = "POL39_Rifle_2" }
 replace_ammo = { Ammo_Sten_x2 = "Ammo_pm_Mors_x2", Ammo_Lee_Enfield_x2 = "Ammo_kb_wz98_x2", Ammo_PIAT = "Ammo_kb_ppanc_wz35" }
-depiction_replace = { "Gfx_Sten(" = "Gfx_Mors(", "Gfx_LeeEnf(" = "Gfx_Kar98k(", "Gfx_PIAT(" = "Gfx_PzB_39(" }
+depiction_replace = { "Gfx_Sten(" = "Gfx_Mors(", "Gfx_LeeEnf(" = "Gfx_Kar98k(", "Gfx_PIAT(" = "Gfx_Ur35(" }
 replace_fx = { "Lee_Enfield_x2" = "Kar98_x2", "FXInfantryWeapon_PIAT" = "FXInfantryWeapon_Kar98_x2" }
 name = "DOW39"
 alias = "DOWODCA PLUTONU 1939"
@@ -790,7 +790,7 @@ figures = { "" = "POL39_Rifle_2", "_Secondary" = "POL39_Rifle" }
 transporter = "LAZIKT_POL"         # obsada jedzie Łazikiem, jak obsady z gry Jeepem
 salvos = [10, 24, 99]              # serie: Mausery, kb ppanc (24 naboje; PIAT ma 6 granatów), granaty
 replace_ammo = { Ammo_Sten_x2 = "Ammo_kb_wz98_x2", Ammo_PIAT = "Ammo_kb_ppanc_wz35" }
-depiction_replace = { "Gfx_Sten(" = "Gfx_Kar98k(", "Gfx_PIAT(" = "Gfx_PzB_39(" }
+depiction_replace = { "Gfx_Sten(" = "Gfx_Kar98k(", "Gfx_PIAT(" = "Gfx_Ur35(" }
 replace_fx = { "FXInfantryWeapon_Sten_x2" = "FXInfantryWeapon_Kar98_x2", "SFXWeapon_Sten_x2" = "SFXWeapon_Kar98_x2", "FXInfantryWeapon_PIAT" = "FXInfantryWeapon_Kar98_x2" }
 name = "UR39"
 alias = "KB PPANC UR"
@@ -1194,6 +1194,12 @@ caliber = "50kg"
 model = "MORS"
 asset_folder = "POL/Armes"
 copy_of = "Sten"
+
+# Kb ppanc wz. 35 "Ur": nasz model (scripts/build_ur.py) w miejscu PzB 39 z gry.
+[hand_weapons.Ur35]
+model = "UR35"
+asset_folder = "POL/Armes"
+copy_of = "PzB_39"
 
 [texts]
 PmMors = "9mm pm wz.39 Mors"
